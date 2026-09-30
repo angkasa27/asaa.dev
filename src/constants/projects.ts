@@ -11,6 +11,17 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    title: "SUAL",
+    // "Platform digital berbasis pengetahuan yang memudahkan siapa saja untuk mengajukan pertanyaan, mencari jawaban, dan menemukan referensi ilmu dari berbagai bidang."
+    description:
+      "A digital knowledge-based platform for anyone to ask questions, search for answers, and find references from various fields.",
+    contribution:
+      "Designed and developed a knowledge-sharing platform that enables users to ask questions, provide answers, and explore curated content across multiple domains, fostering a collaborative learning environment",
+    tags: ["Q&A Platform", "Community Learning"],
+    projectUrl: "https://sual.online/",
+    highlight: false,
+  },
+  {
     title: "Kartu.me",
     description:
       "Just-works, easy-to-use yet highly customizable link-in-bio platform",
@@ -18,7 +29,7 @@ export const PROJECTS: Project[] = [
       "Designed and built a link-in-bio platform that balances simplicity and customization, allowing users to create personalized landing pages with ease while offering flexible design options to suit individual branding needs",
     tags: ["Link-in-Bio", "Personal Branding"],
     projectUrl: "https://kartu.me/",
-    highlight: true,
+    highlight: false,
   },
   {
     title: "Resummme",
@@ -60,7 +71,7 @@ export const PROJECTS: Project[] = [
       "Rebuilt the company’s public web presence from the ground up, improving how services, company information, vendor flows, and contact entry points are presented to prospects and partners",
     tags: ["Corporate Website", "B2B", "Lead Capture"],
     projectUrl: "https://dwipatelco.co.id/",
-    highlight: false,
+    highlight: true,
     imageUrl: "/projects/dwipatelco-corporate-website.jpg",
   },
   {
