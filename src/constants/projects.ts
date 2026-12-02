@@ -11,8 +11,17 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    title: "Nasab",
+    description:
+      "A family tree app that shows who your mahram are and works out each heir's share of waris under faraid, with the reasons.",
+    contribution:
+      "Designed and built a visual family tree editor with a mahram checker and a faraid inheritance calculator that explains every share, running fully in the browser so each family's data stays on their own device",
+    tags: ["Family Tree", "Islamic Inheritance"],
+    projectUrl: "https://nasab.asaa.dev/",
+    highlight: false,
+  },
+  {
     title: "SUAL",
-    // "Platform digital berbasis pengetahuan yang memudahkan siapa saja untuk mengajukan pertanyaan, mencari jawaban, dan menemukan referensi ilmu dari berbagai bidang."
     description:
       "A digital knowledge-based platform for anyone to ask questions, search for answers, and find references from various fields.",
     contribution:
