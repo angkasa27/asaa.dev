@@ -13,11 +13,12 @@ export const PROJECTS: Project[] = [
   {
     title: "Nasab",
     description:
-      "A family tree app that shows who your mahram are and works out each heir's share of waris under faraid, with the reasons.",
+      "An open-source family tree app that shows who your mahram are and works out each heir's share of waris under faraid, with the reasons.",
     contribution:
       "Designed and built a visual family tree editor with a mahram checker and a faraid inheritance calculator that explains every share, running fully in the browser so each family's data stays on their own device",
     tags: ["Family Tree", "Islamic Inheritance"],
     projectUrl: "https://nasab.asaa.dev/",
+    githubUrl: "https://github.com/angkasa27/nasab",
     highlight: false,
   },
   {
