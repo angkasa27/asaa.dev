@@ -11,6 +11,16 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    title: "Madiun Runners",
+    description:
+      "A community website for runners in Madiun, Indonesia, providing event information, schedules, and contact details",
+    contribution:
+      "Designed and developed a community website that aggregates running events, schedules, and contact information, with an admin interface for managing content and auto-scraping events from social media",
+    tags: ["Community Website", "Event Aggregator"],
+    projectUrl: "https://madiunrunners.id/",
+    highlight: true,
+  },
+  {
     title: "Nasab",
     description:
       "An open-source family tree app that shows who your mahram are and works out each heir's share of waris under faraid, with the reasons.",
@@ -81,7 +91,7 @@ export const PROJECTS: Project[] = [
       "Rebuilt the company’s public web presence from the ground up, improving how services, company information, vendor flows, and contact entry points are presented to prospects and partners",
     tags: ["Corporate Website", "B2B", "Lead Capture"],
     projectUrl: "https://dwipatelco.co.id/",
-    highlight: true,
+    highlight: false,
     imageUrl: "/projects/dwipatelco-corporate-website.jpg",
   },
   {
@@ -90,7 +100,6 @@ export const PROJECTS: Project[] = [
       "Community website that showcases GitHub projects from students, teachers, and alumni of SMK Telkom Malang",
     contribution:
       "Built a browsable project showcase that aggregates repositories through the GitHub API, making community work easier to explore and discover",
-    // tags: ["Community Platform", "GitHub API", "Project Showcase"],
     tags: ["Community Platform", "GitHub API"],
     projectUrl: "https://dev.moklet.org/",
     githubUrl: "https://github.com/mokletdev/mokletdev",
@@ -108,18 +117,18 @@ export const PROJECTS: Project[] = [
     highlight: true,
     imageUrl: "/projects/timotius-muliawan-portfolio.jpg",
   },
-  {
-    title: "MeteoID",
-    description:
-      "Weather dashboard concept focused on presenting forecast information in a clear and compact interface",
-    contribution:
-      "Built a responsive weather UI that emphasizes quick-glance metrics, forecast cards, and a polished dashboard layout for everyday usability",
-    tags: ["Dashboard UI", "Weather App"],
-    projectUrl: "https://meteoid.vercel.app/",
-    githubUrl: "https://github.com/angkasa27/meteoid",
-    highlight: false,
-    imageUrl: "/projects/meteoid.jpg",
-  },
+  // {
+  //   title: "MeteoID",
+  //   description:
+  //     "Weather dashboard concept focused on presenting forecast information in a clear and compact interface",
+  //   contribution:
+  //     "Built a responsive weather UI that emphasizes quick-glance metrics, forecast cards, and a polished dashboard layout for everyday usability",
+  //   tags: ["Dashboard UI", "Weather App"],
+  //   projectUrl: "https://meteoid.vercel.app/",
+  //   githubUrl: "https://github.com/angkasa27/meteoid",
+  //   highlight: false,
+  //   imageUrl: "/projects/meteoid.jpg",
+  // },
   {
     title: "Visual JSON Schema Editor",
     description:
@@ -139,7 +148,6 @@ export const PROJECTS: Project[] = [
     contribution:
       "Built landing pages that translate enterprise service offerings, certifications, and nationwide coverage into a clearer digital experience for prospective customers",
     tags: ["Enterprise Website", "Corporate Landing Page"],
-    // tags: ["Enterprise Website", "Corporate Landing Page", "B2B"],
     projectUrl: "https://neucentrix.telkom.co.id/en/",
     highlight: false,
     imageUrl: "/projects/neucentrix-corporate-website.jpg",
@@ -169,30 +177,30 @@ export const PROJECTS: Project[] = [
     highlight: false,
     imageUrl: "/projects/mycomplaint.jpg",
   },
-  {
-    title: "Socied",
-    description:
-      "Concept social platform for education, designed during a web design competition with a pandemic-learning theme",
-    contribution:
-      "Built a pure HTML, CSS, and JavaScript prototype in a 40-hour competition setting, translating the idea of a professional-network-style platform into an education-focused product concept",
-    // tags: ["Competition Project", "Educational Platform", "HTML CSS JS"],
-    tags: ["Competition Project", "Educational Platform"],
-    projectUrl: "https://socied.web.app/",
-    githubUrl: "https://github.com/angkasa27/PD_hiedescom_final",
-    highlight: false,
-    imageUrl: "/projects/socied.jpg",
-  },
-  {
-    title: "Traveline",
-    description:
-      "Tourism landing page concept created for a web design competition themed around destinations in Indonesia",
-    contribution:
-      "Built a pure HTML, CSS, and JavaScript promotional website that presents Indonesian travel destinations through a clean, campaign-style landing page experience",
-    // tags: ["Competition Project", "Tourism Website", "HTML CSS JS"],
-    tags: ["Competition Project", "Tourism Website"],
-    projectUrl: "https://traveline.web.app/",
-    githubUrl: "https://github.com/angkasa27/PD-hiedescom2k20",
-    highlight: false,
-    imageUrl: "/projects/traveline.jpg",
-  },
+  // {
+  //   title: "Socied",
+  //   description:
+  //     "Concept social platform for education, designed during a web design competition with a pandemic-learning theme",
+  //   contribution:
+  //     "Built a pure HTML, CSS, and JavaScript prototype in a 40-hour competition setting, translating the idea of a professional-network-style platform into an education-focused product concept",
+  //   // tags: ["Competition Project", "Educational Platform", "HTML CSS JS"],
+  //   tags: ["Competition Project", "Educational Platform"],
+  //   projectUrl: "https://socied.web.app/",
+  //   githubUrl: "https://github.com/angkasa27/PD_hiedescom_final",
+  //   highlight: false,
+  //   imageUrl: "/projects/socied.jpg",
+  // },
+  // {
+  //   title: "Traveline",
+  //   description:
+  //     "Tourism landing page concept created for a web design competition themed around destinations in Indonesia",
+  //   contribution:
+  //     "Built a pure HTML, CSS, and JavaScript promotional website that presents Indonesian travel destinations through a clean, campaign-style landing page experience",
+  //   // tags: ["Competition Project", "Tourism Website", "HTML CSS JS"],
+  //   tags: ["Competition Project", "Tourism Website"],
+  //   projectUrl: "https://traveline.web.app/",
+  //   githubUrl: "https://github.com/angkasa27/PD-hiedescom2k20",
+  //   highlight: false,
+  //   imageUrl: "/projects/traveline.jpg",
+  // },
 ];
