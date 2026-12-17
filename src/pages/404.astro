@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
 ---
 
 <BaseLayout title="404 - Page Not Found" description="Page not found">
@@ -9,11 +10,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <p class="text-center text-muted-foreground max-w-md">
       Sorry, the page you're looking for doesn't exist or has been moved.
     </p>
-    <a
-      href="/"
-      class="mt-4 px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90"
-    >
-      Go Back Home
-    </a>
+    <Button href="/" primary>Go Back Home</Button>
   </main>
 </BaseLayout>

@@ -1,0 +1,25 @@
+---
+// One row of a `.items` list. Styles are in page.css, shared with ProjectCard.
+interface Props {
+  title: string;
+  /** small text on the right, e.g. the dates */
+  label?: string;
+  /** slug of the DetailDialog that a click opens */
+  dialog?: string;
+  /** image shown next to the mouse: a company logo or a screenshot */
+  logo?: string;
+  shot?: string;
+}
+
+const { title, label, dialog, logo, shot } = Astro.props;
+---
+
+<li class="item" data-logo={logo} data-shot={shot}>
+  <div class="top">
+    <h3>
+      {dialog ? <button type="button" data-dialog={dialog} aria-haspopup="dialog">{title}</button> : title}
+    </h3>
+    {label && <span class="label">{label}</span>}
+  </div>
+  <slot />
+</li>

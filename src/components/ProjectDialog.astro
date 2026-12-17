@@ -1,0 +1,20 @@
+---
+import DetailDialog from "./DetailDialog.astro";
+import type { Project } from "@/constants/projects";
+import { projectScreenshots, toSlug } from "@/lib/projects";
+
+const { project } = Astro.props as { project: Project };
+---
+
+<DetailDialog
+  slug={toSlug(project.title)}
+  title={project.title}
+  short={project.description.replace(/\.?$/, ".")}
+  long={project.contribution}
+  tags={project.tags}
+  images={projectScreenshots(project)}
+  links={[
+    { label: "Source", href: project.githubUrl },
+    { label: "Visit site", href: project.projectUrl },
+  ]}
+/>

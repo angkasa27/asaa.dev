@@ -1,0 +1,37 @@
+---
+interface Props {
+  /** also the link target: /#contact */
+  id: string;
+  title: string;
+  /** a link on the right of the title */
+  link?: { href: string; label: string };
+}
+
+const { id, title, link } = Astro.props;
+---
+
+<section id={id} aria-labelledby={`${id}-title`}>
+  <div class="head">
+    <h2 id={`${id}-title`}>{title}</h2>
+    {link && <a href={link.href}>{link.label}</a>}
+  </div>
+  <slot />
+</section>
+
+<style>
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  a {
+    font-size: 14px;
+    color: var(--muted-foreground);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  a:hover {
+    color: var(--foreground);
+  }
+</style>

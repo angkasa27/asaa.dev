@@ -41,7 +41,7 @@
       <a
         href={link.href}
         aria-current={current === link.href ? "page" : undefined}
-        class="aria-[current=page]:font-semibold"
+        class="aria-[current=page]:font-bold"
       >{link.label}</a>
     {/each}
   </div>

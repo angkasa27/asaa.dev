@@ -7,8 +7,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Navigation from "../components/navigation/Navigation.astro";
 import Footer from "../components/Footer.svelte";
 import DetailDialog from "../components/DetailDialog.astro";
+import Button from "../components/Button.astro";
+import Section from "../components/Section.astro";
+import Row from "../components/Row.astro";
 import HoverTip from "../components/HoverTip.astro";
 import "../styles/page.css";
+import { EMAIL_URL, LINKEDIN_URL } from "@/constants/links";
 import { EXPERIENCE, EDUCATION, RECOGNITION } from "@/constants/resume";
 import { PROJECTS } from "@/constants/projects";
 import { toSlug } from "@/lib/projects";
@@ -114,24 +118,21 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
           <div><dt>Status</dt><dd class="status">Open to work</dd></div>
         </dl>
         <div class="actions">
-          {hasCv && <a class="btn primary" href="/cv.pdf" download>Download CV ↓</a>}
-          <a class:list={["btn", !hasCv && "primary"]} href="mailto:mas.angkasa27@gmail.com">Email</a>
-          <a class="btn" href="https://www.linkedin.com/in/dimasangkasa" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          {hasCv && <Button href="/cv.pdf" primary download>Download CV ↓</Button>}
+          <Button href={EMAIL_URL} primary={!hasCv}>Email</Button>
+          <Button href={LINKEDIN_URL}>LinkedIn</Button>
         </div>
       </header>
 
-      <section aria-labelledby="experience">
-        <h2 id="experience">Experience</h2>
+      <Section id="experience" title="Experience">
         <ul class="items">
           {
             experience.map((job) => (
-              <li class="item" data-logo={job.logoUrl}>
-                <div class="top">
-                  <h3>{job.company}</h3>
-                  {job.roles.length === 1 && range(job.startDate, job.endDate) && (
-                    <span class="label">{range(job.startDate, job.endDate)}</span>
-                  )}
-                </div>
+              <Row
+                title={job.company}
+                label={job.roles.length === 1 ? range(job.startDate, job.endDate) : undefined}
+                logo={job.logoUrl}
+              >
                 <ul class="meta" data-logo-end={job.summary ? undefined : ""}>
                   {job.roles.map((role) => (
                     <li>
@@ -169,48 +170,38 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
                     </ul>
                   </details>
                 )}
-              </li>
+              </Row>
             ))
           }
         </ul>
-      </section>
+      </Section>
 
-      <section aria-labelledby="education">
-        <h2 id="education">Education</h2>
+      <Section id="education" title="Education">
         <ul class="items">
           {
             education.map((school) => (
-              <li class="item" data-logo={school.logoUrl}>
-                <div class="top">
-                  <h3>{school.school}</h3>
-                  <span class="label">{range(school.startDate, school.endDate)}</span>
-                </div>
+              <Row title={school.school} label={range(school.startDate, school.endDate)} logo={school.logoUrl}>
                 <p class="meta" data-logo-end>
                   {school.degree}
                   {school.gpa && ` · GPA ${school.gpa}`}
                 </p>
-              </li>
+              </Row>
             ))
           }
         </ul>
-      </section>
+      </Section>
 
-      <section aria-labelledby="recognition">
-        <h2 id="recognition">Published &amp; awards</h2>
+      <Section id="recognition" title="Published & awards">
         <ul class="items">
           {
             recognition.map((item) => (
-              <li class="item" data-shot={item.preview}>
-                <div class="top">
-                  <h3><button type="button" data-dialog={item.slug} aria-haspopup="dialog">{item.title}</button></h3>
-                  <span class="label">{item.date}</span>
-                </div>
+              <Row title={item.title} label={item.date} dialog={item.slug} shot={item.preview}>
                 <p class="meta">{item.source}</p>
-              </li>
+              </Row>
             ))
           }
         </ul>
-      </section>
+      </Section>
     </main>
     <Footer client:visible />
   </Navigation>
@@ -256,7 +247,7 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
     color: var(--muted-foreground);
   }
   .summary b {
-    font-weight: 500;
+    font-weight: 600;
     color: var(--foreground);
   }
   .projects {

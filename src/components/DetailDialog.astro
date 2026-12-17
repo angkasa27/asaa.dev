@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import Button from "./Button.astro";
+import Tags from "./Tags.astro";
 
 interface Props {
   slug: string;
@@ -60,13 +62,13 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
       <div class="scroll">
         <p class="short">{short}</p>
         {long && <p class="long">{sentence(long)}</p>}
-        {tags.length > 0 && <ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>}
+        {tags.length > 0 && <Tags tags={tags} />}
       </div>
       {
         shownLinks.length > 0 && (
           <div class="links">
             {shownLinks.map((link, i) => (
-              <a class:list={[i === shownLinks.length - 1 && "primary"]} href={link.href} target="_blank" rel="noreferrer">{link.label} <span aria-hidden="true">↗</span></a>
+              <Button href={link.href!} primary={i === shownLinks.length - 1}>{link.label}</Button>
             ))}
           </div>
         )
@@ -76,7 +78,7 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
 </dialog>
 
 <script>
-  // Every dialog has its own link: /projects#slug opens it.
+  // Every dialog has its own link: #slug opens it, e.g. /projects#nasab.
   const setHash = (hash: string) =>
     history.replaceState(null, "", location.pathname + location.search + hash);
 
@@ -234,7 +236,7 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
   h2 {
     padding: 18px 64px 12px 24px;
     font-size: 24px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.25;
     letter-spacing: -0.02em;
   }
@@ -255,19 +257,8 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
     line-height: 1.65;
     color: var(--muted-foreground);
   }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+  .scroll :global(.tags) {
     margin-top: 20px;
-  }
-  .tags li {
-    padding: 1px 6px;
-    border-radius: 4px;
-    background: var(--soft);
-    font-family: "Geist Mono", ui-monospace, monospace;
-    font-size: 11px;
-    color: var(--muted-foreground);
   }
   .links {
     display: flex;
@@ -277,26 +268,8 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
     background: var(--background);
   }
   /* two links share the width 50/50, one takes all of it */
-  .links a {
+  .links :global(a) {
     flex: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    height: 44px;
-    padding: 0 14px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 500;
-  }
-  .links a:hover {
-    background: var(--soft);
-  }
-  .links a.primary {
-    border-color: var(--foreground);
-    background: var(--foreground);
-    color: var(--background);
   }
 
   @media (max-width: 767px) {

@@ -1,23 +1,198 @@
 ---
+import { Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navigation from "../components/navigation/Navigation.astro";
-import Hero from "../components/sections/Hero.astro";
-import Bio from "../components/sections/Bio.astro";
-import Stack from "../components/sections/Stack.astro";
-import Project from "../components/sections/Project.astro";
-import Contact from "../components/sections/Contact.astro";
 import Footer from "../components/Footer.svelte";
+import Button from "../components/Button.astro";
+import Section from "../components/Section.astro";
+import Row from "../components/Row.astro";
+import HoverTip from "../components/HoverTip.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import ProjectDialog from "../components/ProjectDialog.astro";
+import avatar from "../assets/avatar.jpeg";
+import { EMAIL_URL, GITHUB_URL, LINKEDIN_URL } from "@/constants/links";
+import { EXPERIENCE } from "@/constants/resume";
+import { PROJECTS } from "@/constants/projects";
+import { STACK } from "@/constants/stack";
+import "../styles/page.css";
+
+const logos = import.meta.glob<ImageMetadata>(
+  "/src/assets/companies/*.{png,jpg,jpeg,webp,svg}",
+  { eager: true, import: "default" },
+);
+const icons = import.meta.glob<string>("/src/assets/stack/*.svg", {
+  eager: true,
+  query: "?raw",
+  import: "default",
+});
+
+const featured = PROJECTS.filter((project) => project.highlight);
+
+const experience = await Promise.all(
+  EXPERIENCE.map(async (job) => {
+    const logo = logos[`/src/assets/companies/${job.logo}`];
+    return {
+      ...job,
+      logoUrl: logo && (await getImage({ src: logo, format: "webp", width: 440 })).src,
+    };
+  }),
+);
+
+const stack = STACK.map(({ icon, label }) => {
+  const svg = icons[`/src/assets/stack/${icon}.svg`];
+  if (!svg) throw new Error(`${label}: src/assets/stack/${icon}.svg not found`);
+  return { label, svg };
+});
 ---
 
 <BaseLayout>
   <Navigation>
-    <main class="space-y-14">
-      <Hero />
-      <Bio />
-      <Stack />
-      <Project />
-      <Contact />
+    <main class="page">
+      <header>
+        <div class="id">
+          <Image
+            src={avatar}
+            alt=""
+            width={112}
+            height={112}
+            densities={[1, 2, 3]}
+            format="webp"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <div>
+            <h1>Dimas Angkasa</h1>
+            <p class="job">Software Engineer in Jakarta</p>
+            <p class="job">#OpenToWork</p>
+          </div>
+        </div>
+        <p class="lede">
+          I build enterprise web apps end to end, from system design to
+          deployment. Outside of work I make polished websites and open-source
+          tools.
+        </p>
+        <div class="actions">
+          <Button href={EMAIL_URL} primary>Email</Button>
+          <Button href={LINKEDIN_URL}>LinkedIn</Button>
+          <Button href={GITHUB_URL}>GitHub</Button>
+        </div>
+      </header>
+
+      <Section id="projects" title="Projects" link={{ href: "/projects", label: "All projects" }}>
+        <ul class="items cards">
+          {
+            featured.map((project, i) => (
+              <ProjectCard project={project} width={i === 0 ? 624 : 187} class={i === 0 ? "lead" : undefined} />
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section id="experience" title="Experience" link={{ href: "/about", label: "More about me" }}>
+        <ul class="items">
+          {
+            experience.map((job) => (
+              <Row title={job.company} label={`${job.startDate} — ${job.endDate}`} logo={job.logoUrl}>
+                <p class="meta">{job.roles[0].title}</p>
+              </Row>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section id="stack" title="Stack">
+        <ul class="stack">
+          {
+            stack.map(({ label, svg }) => (
+              <li>
+                <span class="icon" aria-hidden="true" set:html={svg} />
+                {label}
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section id="contact" title="Say hello">
+        <p class="text">
+          Have a project in mind, or an idea you want to talk through? Send me
+          an email or find me on LinkedIn.
+        </p>
+        <div class="actions">
+          <Button href={EMAIL_URL} primary>Email</Button>
+          <Button href={LINKEDIN_URL}>LinkedIn</Button>
+        </div>
+      </Section>
     </main>
     <Footer client:visible />
   </Navigation>
+
+  {featured.map((project) => <ProjectDialog project={project} />)}
+  <HoverTip />
 </BaseLayout>
+
+<style>
+  .id {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  /* as tall as the three lines next to it */
+  .id img {
+    flex: none;
+    width: 112px;
+    height: 112px;
+    border-radius: 10px;
+  }
+  .id h1 {
+    margin-bottom: 4px;
+    line-height: 1;
+  }
+  .job {
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
+
+  /* one large card, three small ones under it */
+  .page .cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px 32px;
+  }
+  .cards > :global(.lead) {
+    grid-column: 1 / -1;
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    font-size: 14px;
+  }
+  .stack li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon :global(svg) {
+    display: block;
+    width: 16px;
+    height: 16px;
+  }
+
+  .text {
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
+
+  @media (max-width: 639px) {
+    .id {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .page .cards {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>

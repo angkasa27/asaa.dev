@@ -1,4 +1,4 @@
-/* shared by /about and /projects, so spacing and hover stay the same on both */
+/* shared by /, /about and /projects, so spacing and hover stay the same on both */
 .page {
   display: grid;
   gap: 64px;
@@ -15,7 +15,7 @@
 }
 .page .lede strong {
   color: var(--foreground);
-  font-weight: 500;
+  font-weight: 600;
 }
 .page .facts {
   display: grid;
@@ -32,7 +32,7 @@
 .page .facts dd {
   margin-top: 2px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
 }
 .page .actions {
   display: flex;
@@ -40,28 +40,10 @@
   gap: 8px;
   margin-top: 24px;
 }
-.page .btn {
-  display: inline-flex;
-  align-items: center;
-  height: 44px;
-  padding: 0 18px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
-}
-.page .btn:hover {
-  background: var(--soft);
-}
-.page .btn.primary {
-  background: var(--foreground);
-  border-color: var(--foreground);
-  color: var(--background);
-}
 .page h2 {
   margin-bottom: 20px;
   font-size: 24px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.02em;
 }
@@ -87,7 +69,7 @@
 }
 .page .item h3 {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.4;
 }
 .page .item .meta {

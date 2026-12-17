@@ -1,0 +1,25 @@
+---
+const { tags } = Astro.props as { tags: string[] };
+---
+
+<ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>
+
+<style>
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  li {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--soft);
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  /* the hovered row already has the --soft background */
+  :global(.item:hover) li {
+    background: var(--border);
+  }
+</style>

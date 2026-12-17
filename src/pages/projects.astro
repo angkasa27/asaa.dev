@@ -1,27 +1,30 @@
 ---
-import { Image, getImage } from "astro:assets";
+import { getImage } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navigation from "../components/navigation/Navigation.astro";
 import Footer from "../components/Footer.svelte";
+import Button from "../components/Button.astro";
+import Section from "../components/Section.astro";
+import Row from "../components/Row.astro";
 import HoverTip from "../components/HoverTip.astro";
-import DetailDialog from "../components/DetailDialog.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import ProjectDialog from "../components/ProjectDialog.astro";
+import { GITHUB_URL } from "@/constants/links";
 import { PROJECTS } from "@/constants/projects";
-import { projectCover, projectScreenshots, toSlug } from "@/lib/projects";
+import { projectCover, toSlug } from "@/lib/projects";
 import "../styles/page.css";
 
-const projects = await Promise.all(
-  PROJECTS.map(async (project) => {
+const featured = PROJECTS.filter((project) => project.highlight);
+const more = await Promise.all(
+  PROJECTS.filter((project) => !project.highlight).map(async (project) => {
     const cover = projectCover(project);
     return {
       ...project,
       slug: toSlug(project.title),
-      cover,
       preview: cover && (await getImage({ src: cover, format: "webp", width: 640 })).src,
     };
   }),
 );
-const featured = projects.filter((project) => project.highlight);
-const more = projects.filter((project) => !project.highlight);
 ---
 
 <BaseLayout
@@ -37,74 +40,43 @@ const more = projects.filter((project) => !project.highlight);
           and open-source side projects, from first sketch to deploy.
         </p>
         <dl class="facts">
-          <div><dt>Projects</dt><dd>{projects.length}</dd></div>
-          <div><dt>Open source</dt><dd>{projects.filter((p) => p.githubUrl).length}</dd></div>
+          <div><dt>Projects</dt><dd>{PROJECTS.length}</dd></div>
+          <div><dt>Open source</dt><dd>{PROJECTS.filter((p) => p.githubUrl).length}</dd></div>
         </dl>
         <div class="actions">
-          <a class="btn" href="https://github.com/angkasa27" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <Button href={GITHUB_URL}>GitHub</Button>
         </div>
       </header>
 
-      <section aria-labelledby="featured">
-        <h2 id="featured">Featured</h2>
+      <Section id="featured" title="Featured">
         <ul class="items featured">
           {
-            featured.map((project) => (
-              <li class="item">
-                {project.cover && (
-                  <Image
-                    src={project.cover}
-                    alt=""
-                    widths={[400, 820]}
-                    sizes="(max-width: 639px) 100vw, 296px"
-                    format="webp"
-                  />
-                )}
-                <h3><button type="button" data-dialog={project.slug} aria-haspopup="dialog">{project.title}</button></h3>
-                <p class="meta">{project.description}</p>
-                <ul class="tags">{project.tags.map((tag) => <li>{tag}</li>)}</ul>
-              </li>
-            ))
+            featured.map((project) => <ProjectCard project={project} width={296} />)
           }
         </ul>
-      </section>
+      </Section>
 
-      <section aria-labelledby="more">
-        <h2 id="more">More projects</h2>
+      <Section id="more" title="More projects">
         <ul class="items">
           {
             more.map((project) => (
-              <li class="item" data-shot={project.preview}>
-                <div class="top">
-                  <h3><button type="button" data-dialog={project.slug} aria-haspopup="dialog">{project.title}</button></h3>
-                  {project.githubUrl && <span class="label">open source</span>}
-                </div>
+              <Row
+                title={project.title}
+                label={project.githubUrl && "open source"}
+                dialog={project.slug}
+                shot={project.preview}
+              >
                 <p class="meta">{project.description}</p>
-              </li>
+              </Row>
             ))
           }
         </ul>
-      </section>
+      </Section>
     </main>
     <Footer client:visible />
   </Navigation>
 
-  {
-    projects.map((project) => (
-      <DetailDialog
-        slug={project.slug}
-        title={project.title}
-        short={project.description.replace(/\.?$/, ".")}
-        long={project.contribution}
-        tags={project.tags}
-        images={projectScreenshots(project)}
-        links={[
-          { label: "Source", href: project.githubUrl },
-          { label: "Visit site", href: project.projectUrl },
-        ]}
-      />
-    ))
-  }
+  {PROJECTS.map((project) => <ProjectDialog project={project} />)}
   <HoverTip />
 </BaseLayout>
 
@@ -113,35 +85,9 @@ const more = projects.filter((project) => !project.highlight);
     grid-template-columns: 1fr 1fr;
     gap: 16px 32px;
   }
-  .featured img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    margin-bottom: 12px;
-    object-fit: cover;
-    object-position: top;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-  }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 8px;
-  }
-  .tags li {
-    padding: 1px 6px;
-    border-radius: 4px;
-    background: var(--soft);
-    font-family: "Geist Mono", ui-monospace, monospace;
-    font-size: 11px;
-    color: var(--muted-foreground);
-  }
-  .item:hover .tags li {
-    background: var(--border);
-  }
 
   @media (max-width: 639px) {
-    .label {
+    .page :global(.label) {
       display: none;
     }
     .page .featured {

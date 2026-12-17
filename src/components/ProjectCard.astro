@@ -1,0 +1,46 @@
+---
+import { Image } from "astro:assets";
+import Tags from "./Tags.astro";
+import type { Project } from "@/constants/projects";
+import { projectCover, toSlug } from "@/lib/projects";
+
+interface Props {
+  project: Project;
+  /** CSS width of the card on desktop */
+  width: number;
+  class?: string;
+}
+
+const { project, width, class: className } = Astro.props;
+const cover = projectCover(project);
+---
+
+<li class:list={["item", className]}>
+  {cover && (
+    <Image
+      src={cover}
+      alt=""
+      widths={[400, 820, 1250]}
+      sizes={`(max-width: 639px) 100vw, ${width}px`}
+      format="webp"
+    />
+  )}
+  <h3><button type="button" data-dialog={toSlug(project.title)} aria-haspopup="dialog">{project.title}</button></h3>
+  <p class="meta">{project.description}</p>
+  <Tags tags={project.tags} />
+</li>
+
+<style>
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 12px;
+    object-fit: cover;
+    object-position: top;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .item > :global(.tags) {
+    margin-top: 8px;
+  }
+</style>
