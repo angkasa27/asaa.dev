@@ -14,7 +14,9 @@ const { id, title, color, link } = Astro.props;
 
 <section id={id} aria-labelledby={`${id}-title`}>
   <div class="head">
-    <h2 id={`${id}-title`} class={color}>{title}</h2>
+    <h2 id={`${id}-title`} class={color}>
+      <span class="mark" aria-hidden="true"><span><i></i><i></i><i></i><i></i></span></span>{title}
+    </h2>
     {link && <a href={link.href}>{link.label}</a>}
   </div>
   <slot />
@@ -28,21 +30,50 @@ const { id, title, color, link } = Astro.props;
     gap: 16px;
   }
   /* four shades of one color, dark to light, in 30deg stripes */
-  h2::before {
-    content: "";
+  .mark {
     display: inline-block;
+    width: 43px;
     height: 24px;
-    aspect-ratio: 16 / 9;
     margin-right: 10px;
     border-radius: 8px;
+    overflow: hidden;
     vertical-align: -3.5px; /* centered on the capital letters */
-    background: linear-gradient(
-      120deg,
-      oklch(calc(var(--l) - 0.2) var(--c) var(--h)) 29%,
-      oklch(var(--l) var(--c) var(--h)) 29% 50%,
-      oklch(calc(var(--l) + 0.12) calc(var(--c) * 0.65) var(--h)) 50% 71%,
-      oklch(0.94 calc(var(--c) * 0.25) var(--h)) 71%
-    );
+  }
+  .mark > span {
+    display: flex;
+    height: 100%;
+    margin: 0 -7px; /* the slanted ends stay outside the mark */
+    transform: skewX(-30deg);
+  }
+  i {
+    flex: 1 1 0;
+    background: var(--shade);
+    box-shadow: 1px 0 var(--shade); /* no gaps between the stripes */
+  }
+  i:nth-child(1) {
+    --shade: oklch(calc(var(--l) - 0.2) var(--c) var(--h));
+    flex-grow: 1.4;
+  }
+  i:nth-child(2) {
+    --shade: oklch(var(--l) var(--c) var(--h));
+  }
+  i:nth-child(3) {
+    --shade: oklch(calc(var(--l) + 0.12) calc(var(--c) * 0.65) var(--h));
+  }
+  i:nth-child(4) {
+    --shade: oklch(0.94 calc(var(--c) * 0.25) var(--h));
+    flex-grow: 1.4;
+  }
+  /* the stripe under the mouse grows, the others make room */
+  @media (hover: hover) {
+    i:nth-child(n):hover {
+      flex-grow: 2.8;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    i {
+      transition: flex-grow 0.4s cubic-bezier(0.3, 1.45, 0.5, 1);
+    }
   }
   /* lightness and chroma are set per color and theme, so all look equally strong */
   .orange {
