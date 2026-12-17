@@ -1,0 +1,28 @@
+---
+import DetailDialog from "./DetailDialog.astro";
+import type { ExperienceItem } from "@/constants/resume";
+import { PROJECTS } from "@/constants/projects";
+import { toSlug } from "@/lib/projects";
+import { findLogo, range } from "@/lib/resume";
+
+const { job } = Astro.props as { job: ExperienceItem };
+
+// one line per role; non-breaking spaces and a word joiner after the dash keep the dates together
+const roles = job.roles.map((role) => {
+  const dates = range(role.startDate ?? job.startDate, role.endDate ?? job.endDate);
+  return `${role.title}, ${dates.replaceAll(" ", "\u00a0").replace("-", "-\u2060")}`;
+});
+---
+
+<DetailDialog
+  slug={toSlug(job.company)}
+  title={job.company}
+  short={roles.join("\n")}
+  long={job.summary?.replaceAll("**", "")}
+  points={job.highlights}
+  logo={findLogo(job.logo)}
+  links={(job.projects ?? []).map((title) => ({
+    label: title,
+    href: PROJECTS.find((project) => project.title === title)?.projectUrl,
+  }))}
+/>

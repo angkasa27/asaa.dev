@@ -1,6 +1,5 @@
 ---
-import { Image, getImage } from "astro:assets";
-import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navigation from "../components/navigation/Navigation.astro";
 import Footer from "../components/Footer.svelte";
@@ -10,17 +9,16 @@ import Row from "../components/Row.astro";
 import HoverTip from "../components/HoverTip.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import ProjectDialog from "../components/ProjectDialog.astro";
+import JobDialog from "../components/JobDialog.astro";
 import avatar from "../assets/avatar.jpeg";
 import { EMAIL_URL, GITHUB_URL, LINKEDIN_URL } from "@/constants/links";
 import { EXPERIENCE } from "@/constants/resume";
 import { PROJECTS } from "@/constants/projects";
 import { STACK } from "@/constants/stack";
+import { toSlug } from "@/lib/projects";
+import { hasDetail, logoUrl, range } from "@/lib/resume";
 import "../styles/page.css";
 
-const logos = import.meta.glob<ImageMetadata>(
-  "/src/assets/companies/*.{png,jpg,jpeg,webp,svg}",
-  { eager: true, import: "default" },
-);
 const icons = import.meta.glob<string>("/src/assets/stack/*.svg", {
   eager: true,
   query: "?raw",
@@ -30,13 +28,7 @@ const icons = import.meta.glob<string>("/src/assets/stack/*.svg", {
 const featured = PROJECTS.filter((project) => project.highlight);
 
 const experience = await Promise.all(
-  EXPERIENCE.map(async (job) => {
-    const logo = logos[`/src/assets/companies/${job.logo}`];
-    return {
-      ...job,
-      logoUrl: logo && (await getImage({ src: logo, format: "webp", width: 440 })).src,
-    };
-  }),
+  EXPERIENCE.map(async (job) => ({ ...job, logoUrl: await logoUrl(job.logo) })),
 );
 
 const stack = STACK.map(({ icon, label }) => {
@@ -93,7 +85,12 @@ const stack = STACK.map(({ icon, label }) => {
         <ul class="items">
           {
             experience.map((job) => (
-              <Row title={job.company} label={`${job.startDate} - ${job.endDate}`} logo={job.logoUrl}>
+              <Row
+                title={job.company}
+                label={range(job.startDate, job.endDate)}
+                dialog={hasDetail(job) ? toSlug(job.company) : undefined}
+                logo={job.logoUrl}
+              >
                 <p class="meta">{job.roles[0].title}</p>
               </Row>
             ))
@@ -129,6 +126,7 @@ const stack = STACK.map(({ icon, label }) => {
   </Navigation>
 
   {featured.map((project) => <ProjectDialog project={project} />)}
+  {EXPERIENCE.filter(hasDetail).map((job) => <JobDialog job={job} />)}
   <HoverTip />
 </BaseLayout>
 
