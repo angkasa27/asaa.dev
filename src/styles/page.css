@@ -17,23 +17,6 @@
   color: var(--foreground);
   font-weight: 600;
 }
-.page .facts {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: start;
-  gap: 8px 32px;
-  margin-top: 24px;
-}
-.page .facts dt {
-  font-family: "Geist Mono", ui-monospace, monospace;
-  font-size: 12px;
-  color: var(--muted-foreground);
-}
-.page .facts dd {
-  margin-top: 2px;
-  font-size: 14px;
-  font-weight: 600;
-}
 .page .actions {
   display: flex;
   flex-wrap: wrap;
@@ -106,9 +89,6 @@
 }
 
 @media (max-width: 639px) {
-  .page .facts {
-    gap: 8px 24px;
-  }
   .page .item .top {
     flex-direction: column;
     gap: 2px;

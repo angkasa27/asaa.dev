@@ -39,10 +39,6 @@ const more = await Promise.all(
           <strong>Things I've built.</strong> Client websites, internal tools
           and open-source side projects, from first sketch to deploy.
         </p>
-        <dl class="facts">
-          <div><dt>Projects</dt><dd>{PROJECTS.length}</dd></div>
-          <div><dt>Open source</dt><dd>{PROJECTS.filter((p) => p.githubUrl).length}</dd></div>
-        </dl>
         <div class="actions">
           <Button href={GITHUB_URL}>GitHub</Button>
         </div>

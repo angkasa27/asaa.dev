@@ -89,15 +89,10 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
       <header>
         <h1>About</h1>
         <p class="lede">
-          <strong>Software engineer, frontend first.</strong> I build enterprise
-          web apps and go past the frontend when the product needs it: API
-          integration, system design and deployment.
+          <strong>Software engineer, frontend first.</strong> For 5+ years I've
+          built enterprise web apps, and I go past the frontend when the product
+          needs it: API integration, system design and deployment.
         </p>
-        <dl class="facts">
-          <div><dt>Experience</dt><dd>5+ years</dd></div>
-          <div><dt>Based in</dt><dd>Jakarta</dd></div>
-          <div><dt>Status</dt><dd class="status">Open to work</dd></div>
-        </dl>
         <div class="actions">
           {hasCv && <Button href="/cv.pdf" primary download>Download CV ↓</Button>}
           <Button href={EMAIL_URL} primary={!hasCv}>Email</Button>
@@ -191,17 +186,6 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
 </BaseLayout>
 
 <style>
-  .status::before {
-    content: "";
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    margin-right: 8px;
-    border-radius: 50%;
-    background: #22c55e;
-    vertical-align: middle;
-  }
-
   .summary {
     margin-top: 8px;
     font-size: 14px;
