@@ -29,7 +29,6 @@ const more = projects.filter((project) => !project.highlight);
   description="Client websites, internal tools and open-source side projects by Dimas Angkasa."
 >
   <Navigation>
-    <div class="wide">
     <main class="page">
       <header>
         <h1>Projects</h1>
@@ -57,7 +56,7 @@ const more = projects.filter((project) => !project.highlight);
                     src={project.cover}
                     alt=""
                     widths={[400, 820]}
-                    sizes="(max-width: 639px) 100vw, 410px"
+                    sizes="(max-width: 639px) 100vw, 296px"
                     format="webp"
                   />
                 )}
@@ -88,7 +87,6 @@ const more = projects.filter((project) => !project.highlight);
       </section>
     </main>
     <Footer client:visible />
-    </div>
   </Navigation>
 
   {
@@ -111,13 +109,6 @@ const more = projects.filter((project) => !project.highlight);
 </BaseLayout>
 
 <style>
-  /* wider than the site's text column, so the featured cards have room */
-  @media (min-width: 640px) {
-    .wide {
-      margin-inline: calc((100% - min(848px, 100vw - 48px)) / 2);
-    }
-  }
-
   .page .featured {
     grid-template-columns: 1fr 1fr;
     gap: 16px 32px;
