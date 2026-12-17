@@ -2,7 +2,12 @@
 	import ButtonIcon from "../ui/ButtonIcon.svelte";
 	import ThemeToggle from "../ThemeToggle.svelte";
 
-  let { class: className = "" } = $props();
+  let { class: className = "", current = "" } = $props();
+  const links = [
+    { href: "/about", label: "About" },
+    { href: "/projects", label: "Projects" },
+    { href: "/#contact", label: "Contact" },
+  ];
 </script>
 
 <div
@@ -32,9 +37,13 @@
 		</a>
 	</ButtonIcon>
   <div class="flex items-center gap-4">
-    <a href="/resume">About</a>
-    <a href="/projects">Projects</a>
-    <a href="/#contact">Contact</a>
+    {#each links as link (link.href)}
+      <a
+        href={link.href}
+        aria-current={current === link.href ? "page" : undefined}
+        class="aria-[current=page]:font-semibold"
+      >{link.label}</a>
+    {/each}
   </div>
   <ThemeToggle />
 </div>
