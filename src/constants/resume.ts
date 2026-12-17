@@ -36,6 +36,10 @@ export interface RecognitionItem {
   url?: string;
   /** a year or a year range; the list is sorted on its first year */
   date: string;
+  /** long text in the dialog */
+  description?: string;
+  /** filenames in src/assets/awards/; the first one also shows on hover */
+  images?: string[];
 }
 
 export const EXPERIENCE: ExperienceItem[] = [
@@ -67,11 +71,15 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     company: "Telkom Indonesia",
     logo: "telkom.png",
-    startDate: "",
-    endDate: "",
+    startDate: "Jun 2020",
+    endDate: "Mar 2025",
     roles: [
-      { title: "Frontend Developer" },
-      { title: "Frontend Developer (Internship)" },
+      { title: "Frontend Developer", startDate: "Jul 2021", endDate: "Mar 2025" },
+      {
+        title: "Frontend Developer (Internship)",
+        startDate: "Jun 2020",
+        endDate: "Jun 2021",
+      },
     ],
     summary:
       "Led the MyTEnS V2 migration from React to **Next.js/TypeScript**, cutting local builds from **15 to under 3 minutes**, and built its component library.",
@@ -115,6 +123,8 @@ export const RECOGNITION: RecognitionItem[] = [
     source: "ICIMTech 2025 (IEEE)",
     url: "https://ieeexplore.ieee.org/document/11265385",
     date: "2025",
+    description:
+      "Co-authored a usability study evaluating an AI-based interview platform using SUS and Concurrent Think Aloud with 100 survey respondents and 30 task-based participants.",
   },
   {
     title: "1st Non-Academic Best Graduate",
@@ -125,5 +135,7 @@ export const RECOGNITION: RecognitionItem[] = [
     title: "4× first place in web design competitions",
     source: "HIEDESCOM 2K19 and 2K20, UNIPRO V, Institut Asia Malang",
     date: "2019 — 2020",
+    description:
+      "1st place in the national web design competitions HIEDESCOM 2K19 and 2K20 (Universitas Airlangga) and UNIPRO V (Universitas Kanjuruhan Malang), and in the regional competition at Institut Asia Malang.",
   },
 ];

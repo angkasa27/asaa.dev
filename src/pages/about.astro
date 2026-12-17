@@ -6,8 +6,12 @@ import type { ImageMetadata } from "astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navigation from "../components/navigation/Navigation.astro";
 import Footer from "../components/Footer.svelte";
+import DetailDialog from "../components/DetailDialog.astro";
+import HoverTip from "../components/HoverTip.astro";
+import "../styles/page.css";
 import { EXPERIENCE, EDUCATION, RECOGNITION } from "@/constants/resume";
 import { PROJECTS } from "@/constants/projects";
+import { toSlug } from "@/lib/projects";
 
 // glob paths must be static literals
 const logos = import.meta.glob<ImageMetadata>(
@@ -16,6 +20,10 @@ const logos = import.meta.glob<ImageMetadata>(
 );
 const screenshots = import.meta.glob<ImageMetadata>(
   "/src/assets/projects/*.{png,jpg,jpeg,webp}",
+  { eager: true, import: "default" },
+);
+const awardImages = import.meta.glob<ImageMetadata>(
+  "/src/assets/awards/*.{png,jpg,jpeg,webp}",
   { eager: true, import: "default" },
 );
 
@@ -65,8 +73,22 @@ const education = await Promise.all(
   })),
 );
 
-const recognition = [...RECOGNITION].sort(
-  (a, b) => parseInt(b.date) - parseInt(a.date),
+const recognition = await Promise.all(
+  [...RECOGNITION]
+    .sort((a, b) => parseInt(b.date) - parseInt(a.date))
+    .map(async (item) => {
+      const images = (item.images ?? []).map((file) => {
+        const image = awardImages[`/src/assets/awards/${file}`];
+        if (!image) throw new Error(`${item.title}: src/assets/awards/${file} not found`);
+        return image;
+      });
+      return {
+        ...item,
+        slug: toSlug(item.title),
+        images,
+        preview: images[0] && (await getImage({ src: images[0], format: "webp", width: 640 })).src,
+      };
+    }),
 );
 
 // the CV button appears once public/cv.pdf exists
@@ -78,7 +100,7 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
   description="Software engineer, frontend first: experience, education, publications and awards."
 >
   <Navigation>
-    <main class="about">
+    <main class="page">
       <header>
         <h1>About</h1>
         <p class="lede">
@@ -100,14 +122,14 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
 
       <section aria-labelledby="experience">
         <h2 id="experience">Experience</h2>
-        <ul class="entries">
+        <ul class="items">
           {
             experience.map((job) => (
-              <li data-logo={job.logoUrl}>
+              <li class="item" data-logo={job.logoUrl}>
                 <div class="top">
                   <h3>{job.company}</h3>
-                  {range(job.startDate, job.endDate) && (
-                    <span class="date">{range(job.startDate, job.endDate)}</span>
+                  {job.roles.length === 1 && range(job.startDate, job.endDate) && (
+                    <span class="label">{range(job.startDate, job.endDate)}</span>
                   )}
                 </div>
                 <ul class="meta" data-logo-end={job.summary ? undefined : ""}>
@@ -115,7 +137,7 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
                     <li>
                       <span>{role.title}</span>
                       {job.roles.length > 1 && range(role.startDate, role.endDate) && (
-                        <span class="date">{range(role.startDate, role.endDate)}</span>
+                        <span class="label">{range(role.startDate, role.endDate)}</span>
                       )}
                     </li>
                   ))}
@@ -155,13 +177,13 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
 
       <section aria-labelledby="education">
         <h2 id="education">Education</h2>
-        <ul class="entries">
+        <ul class="items">
           {
             education.map((school) => (
-              <li data-logo={school.logoUrl}>
+              <li class="item" data-logo={school.logoUrl}>
                 <div class="top">
                   <h3>{school.school}</h3>
-                  <span class="date">{range(school.startDate, school.endDate)}</span>
+                  <span class="label">{range(school.startDate, school.endDate)}</span>
                 </div>
                 <p class="meta" data-logo-end>
                   {school.degree}
@@ -175,21 +197,13 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
 
       <section aria-labelledby="recognition">
         <h2 id="recognition">Published &amp; awards</h2>
-        <ul class="entries">
+        <ul class="items">
           {
             recognition.map((item) => (
-              <li>
+              <li class="item" data-shot={item.preview}>
                 <div class="top">
-                  <h3>
-                    {item.url ? (
-                      <a href={item.url} target="_blank" rel="noreferrer">
-                        {item.title} <span aria-hidden="true">↗</span>
-                      </a>
-                    ) : (
-                      item.title
-                    )}
-                  </h3>
-                  <span class="date">{item.date}</span>
+                  <h3><button type="button" data-dialog={item.slug} aria-haspopup="dialog">{item.title}</button></h3>
+                  <span class="label">{item.date}</span>
                 </div>
                 <p class="meta">{item.source}</p>
               </li>
@@ -201,78 +215,22 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
     <Footer client:visible />
   </Navigation>
 
-  <div class="hover-tip" id="hover-tip" hidden><img alt="" /></div>
+  {
+    recognition.map((item) => (
+      <DetailDialog
+        slug={item.slug}
+        title={item.title}
+        short={`${item.source} · ${item.date}`}
+        long={item.description}
+        images={item.images}
+        links={[{ label: "Read paper", href: item.url }]}
+      />
+    ))
+  }
+  <HoverTip />
 </BaseLayout>
 
-<script>
-  // Desktop only: a card follows the mouse. Over a project badge it shows the
-  // screenshot; over an entry, down to its description, the company logo.
-  const tip = document.getElementById("hover-tip");
-  const img = tip?.querySelector("img");
-
-  if (tip && img) {
-    const hide = () => (tip.hidden = true);
-
-    document.addEventListener("pointermove", (event) => {
-      if (event.pointerType !== "mouse" || !(event.target instanceof Element)) return hide();
-
-      const shot = event.target.closest<HTMLElement>("[data-shot]");
-      let entry = shot ? null : event.target.closest<HTMLElement>("[data-logo]");
-      const end = entry?.querySelector("[data-logo-end]");
-      if (end && event.clientY > end.getBoundingClientRect().bottom) entry = null;
-
-      const src = shot?.dataset.shot ?? entry?.dataset.logo;
-      if (!src) return hide();
-
-      tip.dataset.kind = shot ? "shot" : "logo";
-      if (img.getAttribute("src") !== src) img.src = src;
-      tip.style.left = `${event.clientX}px`;
-      tip.style.top = `${event.clientY}px`;
-      tip.hidden = false;
-    });
-
-    window.addEventListener("scroll", hide, { passive: true });
-  }
-</script>
-
 <style>
-  .about {
-    display: grid;
-    gap: 64px;
-  }
-
-  /* header */
-  h1 {
-    letter-spacing: -0.025em;
-  }
-  .lede {
-    margin-top: 18px;
-    max-width: 56ch;
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--muted-foreground);
-  }
-  .lede strong {
-    color: var(--foreground);
-    font-weight: 500;
-  }
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-content: start;
-    gap: 8px 32px;
-    margin-top: 24px;
-  }
-  .facts dt {
-    font-family: "Geist Mono", ui-monospace, monospace;
-    font-size: 12px;
-    color: var(--muted-foreground);
-  }
-  .facts dd {
-    margin-top: 2px;
-    font-size: 14px;
-    font-weight: 500;
-  }
   .status::before {
     content: "";
     display: inline-block;
@@ -283,82 +241,18 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
     background: #22c55e;
     vertical-align: middle;
   }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 24px;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    height: 36px;
-    padding: 0 14px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 500;
-  }
-  .btn:hover {
-    background: var(--secondary);
-  }
-  .btn.primary {
-    background: var(--foreground);
-    border-color: var(--foreground);
-    color: var(--background);
-  }
 
-  /* sections: one spacing scale for all of them
-     entry → entry 28px · title → meta 2px · meta → summary/projects/highlights 8px */
-  h2 {
-    margin-bottom: 20px;
-    font-family: "Geist Mono", ui-monospace, monospace;
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 0;
-    color: var(--muted-foreground);
-  }
-  .entries {
-    display: grid;
-    gap: 28px;
-  }
-  .top {
+  /* rows come from page.css; inside a row every block sits 8px below the last */
+  .meta li {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 16px;
   }
-  h3 {
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.4;
-  }
-  h3 a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .date {
-    font-family: "Geist Mono", ui-monospace, monospace;
-    font-size: 12px;
-    line-height: 1.4;
-    white-space: nowrap;
-    color: var(--muted-foreground);
-  }
-  .meta {
-    margin-top: 2px;
-    font-size: 14px;
-    line-height: 1.5;
-    color: var(--muted-foreground);
-  }
-  .meta li {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-  }
   .summary {
     margin-top: 8px;
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.5;
     color: var(--muted-foreground);
   }
   .summary b {
@@ -381,7 +275,7 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
     line-height: 1.5;
   }
   .badge:hover {
-    background: var(--border);
+    background: color-mix(in oklab, var(--border), var(--foreground) 12%);
   }
   .badge span {
     color: var(--muted-foreground);
@@ -412,54 +306,21 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
   details ul {
     display: grid;
     gap: 6px;
-    margin-top: 10px;
+    margin-top: 8px;
     padding-left: 16px;
     list-style: disc;
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.5;
     color: var(--muted-foreground);
   }
 
   @media (max-width: 639px) {
-    .facts {
-      gap: 8px 24px;
-    }
-    .top {
+    .meta li {
       flex-direction: column;
       gap: 2px;
     }
-  }
-
-  /* hover card */
-  .hover-tip {
-    position: fixed;
-    z-index: 50;
-    pointer-events: none;
-    overflow: hidden;
-    width: 200px;
-    height: 120px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.5);
-    transform: translate(-50%, calc(-100% - 16px));
-  }
-  .hover-tip[hidden] {
-    display: none;
-  }
-  .hover-tip img {
-    width: 100%;
-    height: 100%;
-    padding: 14px;
-    object-fit: contain;
-  }
-  .hover-tip[data-kind="shot"] {
-    width: 320px;
-    height: 200px;
-  }
-  .hover-tip[data-kind="shot"] img {
-    padding: 0;
-    object-fit: cover;
-    object-position: top;
+    .meta li + li {
+      margin-top: 6px;
+    }
   }
 </style>

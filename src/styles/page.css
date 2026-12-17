@@ -1,0 +1,143 @@
+/* shared by /about and /projects, so spacing and hover stay the same on both */
+.page {
+  display: grid;
+  gap: 64px;
+}
+.page h1 {
+  letter-spacing: -0.025em;
+}
+.page .lede {
+  margin-top: 18px;
+  max-width: 56ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+.page .lede strong {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.page .facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 8px 32px;
+  margin-top: 24px;
+}
+.page .facts dt {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.page .facts dd {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.page .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.page .btn {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.page .btn:hover {
+  background: var(--soft);
+}
+.page .btn.primary {
+  background: var(--foreground);
+  border-color: var(--foreground);
+  color: var(--background);
+}
+.page h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+/* rows: 12px padding for the hover background of clickable rows, pulled back out with -12px so
+   text still lines up with the page. Between rows: 12 + 4 + 12 = 28px */
+.page .items {
+  display: grid;
+  gap: 4px;
+  margin-block: -12px;
+}
+.page .item {
+  position: relative;
+  margin-inline: -12px;
+  padding: 12px;
+  border-radius: 12px;
+}
+.page .item .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.page .item h3 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.page .item .meta {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.page .item .label {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+}
+
+/* a row that opens a dialog. Only these get a hover background. Phones have no hover,
+   so there the title is underlined like a link. The title button stretches over the whole row */
+.page .item:has([data-dialog]):hover {
+  background: var(--soft);
+}
+.page .item [data-dialog] {
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+.page .item [data-dialog]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.page .item:has([data-dialog]:focus-visible) {
+  outline: 2px solid var(--ring);
+}
+
+@media (max-width: 639px) {
+  .page .facts {
+    gap: 8px 24px;
+  }
+  .page .item .top {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+@media (max-width: 767px) {
+  .page .item [data-dialog] {
+    text-decoration: underline;
+    text-decoration-color: var(--muted-foreground);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+}

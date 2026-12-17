@@ -1,37 +1,12 @@
 ---
 import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
 import type { Project } from "@/constants/projects";
+import { projectCover } from "@/lib/projects";
 
 const { project } = Astro.props as { project: Project };
-const { title, description, tags, githubUrl, projectUrl, imageUrl } = project;
+const { title, description, tags, githubUrl, projectUrl } = project;
 
-const toSlug = (value: string) =>
-  value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)+/g, "");
-
-const images = import.meta.glob("/src/assets/projects/*.{jpg,jpeg,png,webp}", {
-  eager: true,
-  import: "default",
-}) as Record<string, ImageMetadata>;
-
-const slug = toSlug(title);
-const preferredAssetPath = imageUrl ? `/src/assets${imageUrl}` : null;
-const fallbackAssetPaths = [
-  `/src/assets/projects/${slug}.jpg`,
-  `/src/assets/projects/${slug}.jpeg`,
-  `/src/assets/projects/${slug}.png`,
-  `/src/assets/projects/${slug}.webp`,
-];
-
-const assetCandidates = preferredAssetPath
-  ? [preferredAssetPath, ...fallbackAssetPaths]
-  : fallbackAssetPaths;
-
-const resolvedAssetPath = assetCandidates.find((assetPath) => images[assetPath]);
-const image = resolvedAssetPath ? images[resolvedAssetPath] : null;
+const image = projectCover(project);
 ---
 
 <div
@@ -87,7 +62,7 @@ const image = resolvedAssetPath ? images[resolvedAssetPath] : null;
             target="_blank"
             rel="noopener noreferrer"
           >
-            Source
+            Source <span aria-hidden="true">↗</span>
           </a>
         )
       }
@@ -99,7 +74,7 @@ const image = resolvedAssetPath ? images[resolvedAssetPath] : null;
             target="_blank"
             rel="noopener noreferrer"
           >
-            Live
+            Live <span aria-hidden="true">↗</span>
           </a>
         )
       }

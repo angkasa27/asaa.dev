@@ -106,6 +106,7 @@
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
   --radius: 0.625rem;
+  --soft: oklch(0.97 0 0);
 }
 
 .dark {
@@ -128,6 +129,7 @@
   --border: oklch(0.269 0 0);
   --input: oklch(0.269 0 0);
   --ring: oklch(0.439 0 0);
+  --soft: oklch(0.205 0 0);
 }
 
 @layer base {

@@ -1,37 +1,160 @@
 ---
+import { Image, getImage } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navigation from "../components/navigation/Navigation.astro";
-import ProjectCard from "../components/sections/ProjectCard.astro";
+import Footer from "../components/Footer.svelte";
+import HoverTip from "../components/HoverTip.astro";
+import DetailDialog from "../components/DetailDialog.astro";
 import { PROJECTS } from "@/constants/projects";
+import { projectCover, projectScreenshots, toSlug } from "@/lib/projects";
+import "../styles/page.css";
+
+const projects = await Promise.all(
+  PROJECTS.map(async (project) => {
+    const cover = projectCover(project);
+    return {
+      ...project,
+      slug: toSlug(project.title),
+      cover,
+      preview: cover && (await getImage({ src: cover, format: "webp", width: 640 })).src,
+    };
+  }),
+);
+const featured = projects.filter((project) => project.highlight);
+const more = projects.filter((project) => !project.highlight);
 ---
 
 <BaseLayout
-  title="Explore my Projects"
-  description="Software Engineer who delivers enterprise systems end-to-end and a front-end creative at heart."
+  title="Projects — Dimas Angkasa"
+  description="Client websites, internal tools and open-source side projects by Dimas Angkasa."
 >
   <Navigation>
-    <main class="space-y-14 min-h-[calc(100dvh-var(--spacing)*66)]">
-      <div class="sm:pt-12 space-y-2 text-center">
-        <h1 class="text-center">Stuff i'm working on</h1>
-        <p
-          class="text-pretty font-sans text-sm sm:text-base leading-6 text-muted-foreground text-center max-w-xl mx-auto"
-        >
-          I love building seamless and visually engaging web experiences. Here
-          are some of my projects that showcase my skills and creativity.
+    <div class="wide">
+    <main class="page">
+      <header>
+        <h1>Projects</h1>
+        <p class="lede">
+          <strong>Things I've built.</strong> Client websites, internal tools
+          and open-source side projects, from first sketch to deploy.
         </p>
-      </div>
+        <dl class="facts">
+          <div><dt>Projects</dt><dd>{projects.length}</dd></div>
+          <div><dt>Open source</dt><dd>{projects.filter((p) => p.githubUrl).length}</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="https://github.com/angkasa27" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </header>
 
-      <section class="space-y-6">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <section aria-labelledby="featured">
+        <h2 id="featured">Featured</h2>
+        <ul class="items featured">
           {
-            PROJECTS.map((project, i) => (
-              <div>
-                <ProjectCard project={project} />
-              </div>
+            featured.map((project) => (
+              <li class="item">
+                {project.cover && (
+                  <Image
+                    src={project.cover}
+                    alt=""
+                    widths={[400, 820]}
+                    sizes="(max-width: 639px) 100vw, 410px"
+                    format="webp"
+                  />
+                )}
+                <h3><button type="button" data-dialog={project.slug} aria-haspopup="dialog">{project.title}</button></h3>
+                <p class="meta">{project.description}</p>
+                <ul class="tags">{project.tags.map((tag) => <li>{tag}</li>)}</ul>
+              </li>
             ))
           }
-        </div>
+        </ul>
+      </section>
+
+      <section aria-labelledby="more">
+        <h2 id="more">More projects</h2>
+        <ul class="items">
+          {
+            more.map((project) => (
+              <li class="item" data-shot={project.preview}>
+                <div class="top">
+                  <h3><button type="button" data-dialog={project.slug} aria-haspopup="dialog">{project.title}</button></h3>
+                  {project.githubUrl && <span class="label">open source</span>}
+                </div>
+                <p class="meta">{project.description}</p>
+              </li>
+            ))
+          }
+        </ul>
       </section>
     </main>
+    <Footer client:visible />
+    </div>
   </Navigation>
+
+  {
+    projects.map((project) => (
+      <DetailDialog
+        slug={project.slug}
+        title={project.title}
+        short={project.description.replace(/\.?$/, ".")}
+        long={project.contribution}
+        tags={project.tags}
+        images={projectScreenshots(project)}
+        links={[
+          { label: "Source", href: project.githubUrl },
+          { label: "Visit site", href: project.projectUrl },
+        ]}
+      />
+    ))
+  }
+  <HoverTip />
 </BaseLayout>
+
+<style>
+  /* wider than the site's text column, so the featured cards have room */
+  @media (min-width: 640px) {
+    .wide {
+      margin-inline: calc((100% - min(848px, 100vw - 48px)) / 2);
+    }
+  }
+
+  .page .featured {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 32px;
+  }
+  .featured img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 12px;
+    object-fit: cover;
+    object-position: top;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .tags li {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--soft);
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .item:hover .tags li {
+    background: var(--border);
+  }
+
+  @media (max-width: 639px) {
+    .label {
+      display: none;
+    }
+    .page .featured {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -7,6 +7,8 @@ export interface Project {
   githubUrl?: string;
   highlight: boolean;
   imageUrl?: string;
+  /** extra screenshots for the dialog: filenames in src/assets/projects/ */
+  screenshots?: string[];
 }
 
 export const PROJECTS: Project[] = [

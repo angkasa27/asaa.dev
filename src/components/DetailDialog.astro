@@ -1,0 +1,352 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  slug: string;
+  title: string;
+  short: string;
+  long?: string;
+  tags?: string[];
+  images?: ImageMetadata[];
+  /** links without an href are left out; the last one is the primary button */
+  links?: { label: string; href?: string }[];
+}
+
+const { slug, title, short, long, tags = [], images = [], links = [] } = Astro.props;
+const shownLinks = links.filter((link) => link.href);
+const sentence = (text: string) => text.replace(/\.$/, "") + ".";
+---
+
+<dialog class="detail-dialog" id={slug} aria-labelledby={`${slug}-title`} tabindex="-1">
+  <button class="close" type="button" data-close aria-label="Close">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 3l10 10M13 3L3 13"></path>
+    </svg>
+  </button>
+  <div class="body">
+    <div class="view">
+      <div class="main">
+        {images.length === 0 && <img class="empty" src="/logo.svg" alt="" loading="lazy" />}
+        {
+          images.map((shot, i) => (
+            <Image
+              src={shot}
+              alt={images.length > 1 ? `${title}, screenshot ${i + 1}` : `${title} screenshot`}
+              widths={[700, 1366]}
+              sizes="(max-width: 767px) 100vw, 70vw"
+              format="webp"
+              loading="lazy"
+              data-shot-index={i}
+              hidden={i > 0}
+            />
+          ))
+        }
+      </div>
+      {
+        images.length > 1 && (
+          <div class="thumbs">
+            {images.map((shot, i) => (
+              <button type="button" data-thumb={i} aria-label={`Screenshot ${i + 1}`} aria-current={i === 0 ? "true" : undefined}>
+                <Image src={shot} alt="" width={176} format="webp" loading="lazy" />
+              </button>
+            ))}
+          </div>
+        )
+      }
+    </div>
+    <div class="text">
+      <h2 id={`${slug}-title`}>{title}</h2>
+      <div class="scroll">
+        <p class="short">{short}</p>
+        {long && <p class="long">{sentence(long)}</p>}
+        {tags.length > 0 && <ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>}
+      </div>
+      {
+        shownLinks.length > 0 && (
+          <div class="links">
+            {shownLinks.map((link, i) => (
+              <a class:list={[i === shownLinks.length - 1 && "primary"]} href={link.href} target="_blank" rel="noreferrer">{link.label} <span aria-hidden="true">↗</span></a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </div>
+</dialog>
+
+<script>
+  // Every dialog has its own link: /projects#slug opens it.
+  const setHash = (hash: string) =>
+    history.replaceState(null, "", location.pathname + location.search + hash);
+
+  const open = (slug: string) => {
+    const dialog = document.getElementById(slug);
+    if (!(dialog instanceof HTMLDialogElement) || dialog.open) return;
+    dialog.showModal();
+    dialog.focus(); // not the close button, which would show a focus ring
+    setHash(`#${slug}`);
+  };
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    const opener = event.target.closest<HTMLElement>("[data-dialog]");
+    if (opener?.dataset.dialog) return open(opener.dataset.dialog);
+
+    const dialog = event.target.closest<HTMLDialogElement>("dialog.detail-dialog");
+    if (!dialog) return;
+
+    // a click on the dialog element itself is a click on the backdrop
+    if (event.target === dialog || event.target.closest("[data-close]")) return dialog.close();
+
+    const thumb = event.target.closest<HTMLElement>("[data-thumb]");
+    if (!thumb) return;
+    dialog.querySelectorAll<HTMLElement>("[data-shot-index]").forEach((image) => {
+      image.hidden = image.dataset.shotIndex !== thumb.dataset.thumb;
+    });
+    dialog.querySelector("[data-thumb][aria-current]")?.removeAttribute("aria-current");
+    thumb.setAttribute("aria-current", "true");
+  });
+
+  document.querySelectorAll("dialog.detail-dialog").forEach((dialog) => {
+    dialog.addEventListener("close", () => setHash(""));
+  });
+
+  open(decodeURIComponent(location.hash.slice(1)));
+</script>
+
+<style>
+  :global(html:has(.detail-dialog[open])) {
+    overflow: hidden;
+  }
+  .detail-dialog {
+    position: fixed;
+    inset: 16px;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--background);
+    color: var(--foreground);
+    outline: none;
+  }
+  .detail-dialog::backdrop {
+    background: rgb(0 0 0 / 0.7);
+  }
+  /* placed so the × itself, not its 36px box, lines up with the
+     right edge of the text and the middle of the title */
+  .close {
+    position: absolute;
+    top: 15px;
+    right: 11px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--background);
+    cursor: pointer;
+  }
+  .close:hover {
+    background: var(--soft);
+  }
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 32vw, 380px);
+    grid-template-rows: 100%;
+    height: 100%;
+  }
+
+  /* screenshots */
+  .view {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    min-height: 0;
+    padding: 40px;
+    background: var(--soft);
+    container-type: size;
+  }
+  /* as large as fits: full width, or full height minus the thumbnails */
+  .main {
+    width: min(100cqw, (100cqh - 80px) * 16 / 9);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .main:only-child {
+    width: min(100cqw, 100cqh * 16 / 9);
+  }
+  .view img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  /* no image yet: the logo, like the cards on the home page */
+  .view img.empty {
+    padding: 18%;
+    object-fit: contain;
+    object-position: center;
+    background: #171717;
+  }
+  .view img[hidden] {
+    display: none;
+  }
+  .thumbs {
+    display: flex;
+    gap: 8px;
+  }
+  .thumbs button {
+    width: 88px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    opacity: 0.5;
+    cursor: pointer;
+  }
+  .thumbs button:hover,
+  .thumbs button[aria-current] {
+    opacity: 1;
+  }
+  .thumbs button[aria-current] {
+    border-color: var(--foreground);
+  }
+
+  /* only .scroll scrolls: the title and links sit outside it, so they don't
+     move with the overscroll bounce */
+  .text {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  /* one padding on every side: 24px, 16px on phones. The title's top is 6px less
+     because its line height adds that much above the letters */
+  h2 {
+    padding: 18px 64px 12px 24px;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 24px 24px;
+  }
+  .short {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .long {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--muted-foreground);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 20px;
+  }
+  .tags li {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--soft);
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .links {
+    display: flex;
+    gap: 8px;
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    background: var(--background);
+  }
+  /* two links share the width 50/50, one takes all of it */
+  .links a {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .links a:hover {
+    background: var(--soft);
+  }
+  .links a.primary {
+    border-color: var(--foreground);
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  @media (max-width: 767px) {
+    .detail-dialog {
+      inset: 0;
+      border: 0;
+      border-radius: 0;
+    }
+    .close {
+      top: 3px;
+      right: 3px;
+      background: var(--soft);
+    }
+    .body {
+      display: block;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-bottom: calc(77px + env(safe-area-inset-bottom));
+    }
+    .view {
+      container-type: inline-size;
+      gap: 10px;
+      padding: 48px 16px 16px;
+    }
+    .main,
+    .main:only-child {
+      width: 100%;
+    }
+    .thumbs {
+      align-self: flex-start;
+    }
+    .thumbs button {
+      width: 64px;
+    }
+    .text {
+      display: block;
+      padding: 10px 16px 0;
+    }
+    h2 {
+      padding: 0 0 12px;
+    }
+    .scroll {
+      overflow: visible;
+      padding: 0 0 16px;
+    }
+    /* placed against the dialog like the close button, not the scrolling body */
+    .links {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    }
+  }
+</style>

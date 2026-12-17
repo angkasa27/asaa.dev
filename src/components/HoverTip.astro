@@ -1,0 +1,67 @@
+<div class="hover-tip" id="hover-tip" hidden><img alt="" /></div>
+
+<script>
+  // Desktop only: a card follows the mouse. Over [data-shot] it shows the
+  // screenshot; over [data-logo], down to [data-logo-end], the company logo.
+  const tip = document.getElementById("hover-tip");
+  const img = tip?.querySelector("img");
+
+  if (tip && img) {
+    const hide = () => (tip.hidden = true);
+
+    document.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse" || !(event.target instanceof Element)) return hide();
+
+      const shot = event.target.closest<HTMLElement>("[data-shot]");
+      let entry = shot ? null : event.target.closest<HTMLElement>("[data-logo]");
+      const end = entry?.querySelector("[data-logo-end]");
+      if (end && event.clientY > end.getBoundingClientRect().bottom) entry = null;
+
+      const src = shot?.dataset.shot ?? entry?.dataset.logo;
+      if (!src) return hide();
+
+      tip.dataset.kind = shot ? "shot" : "logo";
+      if (img.getAttribute("src") !== src) img.src = src;
+      tip.style.left = `${event.clientX}px`;
+      tip.style.top = `${event.clientY}px`;
+      tip.hidden = false;
+    });
+
+    window.addEventListener("scroll", hide, { passive: true });
+    document.addEventListener("click", hide);
+  }
+</script>
+
+<style>
+  .hover-tip {
+    position: fixed;
+    z-index: 50;
+    pointer-events: none;
+    overflow: hidden;
+    width: 200px;
+    height: 120px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.5);
+    transform: translate(-50%, calc(-100% - 16px));
+  }
+  .hover-tip[hidden] {
+    display: none;
+  }
+  .hover-tip img {
+    width: 100%;
+    height: 100%;
+    padding: 14px;
+    object-fit: contain;
+  }
+  .hover-tip[data-kind="shot"] {
+    width: 320px;
+    height: 180px;
+  }
+  .hover-tip[data-kind="shot"] img {
+    padding: 0;
+    object-fit: cover;
+    object-position: top;
+  }
+</style>
