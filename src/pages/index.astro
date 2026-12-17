@@ -79,7 +79,7 @@ const stack = STACK.map(({ icon, label }) => {
         </div>
       </header>
 
-      <Section id="projects" title="Projects" link={{ href: "/projects", label: "All projects" }}>
+      <Section id="projects" color="orange" title="Projects" link={{ href: "/projects", label: "All projects" }}>
         <ul class="items cards">
           {
             featured.map((project, i) => (
@@ -89,7 +89,7 @@ const stack = STACK.map(({ icon, label }) => {
         </ul>
       </Section>
 
-      <Section id="experience" title="Experience" link={{ href: "/about", label: "More about me" }}>
+      <Section id="experience" color="blue" title="Experience" link={{ href: "/about", label: "More about me" }}>
         <ul class="items">
           {
             experience.map((job) => (
@@ -101,7 +101,7 @@ const stack = STACK.map(({ icon, label }) => {
         </ul>
       </Section>
 
-      <Section id="stack" title="Stack">
+      <Section id="stack" color="green" title="Stack">
         <ul class="stack">
           {
             stack.map(({ label, svg }) => (
@@ -114,7 +114,7 @@ const stack = STACK.map(({ icon, label }) => {
         </ul>
       </Section>
 
-      <Section id="contact" title="Say hello">
+      <Section id="contact" color="pink" title="Say hello">
         <p class="text">
           Have a project in mind, or an idea you want to talk through? Send me
           an email or find me on LinkedIn.

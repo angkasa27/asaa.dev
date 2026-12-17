@@ -3,16 +3,18 @@ interface Props {
   /** also the link target: /#contact */
   id: string;
   title: string;
+  /** the striped mark next to the title */
+  color: "orange" | "blue" | "green" | "pink" | "purple" | "gold" | "teal";
   /** a link on the right of the title */
   link?: { href: string; label: string };
 }
 
-const { id, title, link } = Astro.props;
+const { id, title, color, link } = Astro.props;
 ---
 
 <section id={id} aria-labelledby={`${id}-title`}>
   <div class="head">
-    <h2 id={`${id}-title`}>{title}</h2>
+    <h2 id={`${id}-title`} class={color}>{title}</h2>
     {link && <a href={link.href}>{link.label}</a>}
   </div>
   <slot />
@@ -24,6 +26,87 @@ const { id, title, link } = Astro.props;
     justify-content: space-between;
     align-items: baseline;
     gap: 16px;
+  }
+  /* four shades of one color, dark to light, in 30deg stripes */
+  h2::before {
+    content: "";
+    display: inline-block;
+    height: 24px;
+    aspect-ratio: 16 / 9;
+    margin-right: 10px;
+    border-radius: 8px;
+    vertical-align: -3.5px; /* centered on the capital letters */
+    background: linear-gradient(
+      120deg,
+      oklch(calc(var(--l) - 0.2) var(--c) var(--h)) 29%,
+      oklch(var(--l) var(--c) var(--h)) 29% 50%,
+      oklch(calc(var(--l) + 0.12) calc(var(--c) * 0.65) var(--h)) 50% 71%,
+      oklch(0.94 calc(var(--c) * 0.25) var(--h)) 71%
+    );
+  }
+  /* lightness and chroma are set per color and theme, so all look equally strong */
+  .orange {
+    --h: 48;
+    --l: 0.69;
+    --c: 0.18;
+  }
+  .blue {
+    --h: 256;
+    --l: 0.62;
+    --c: 0.19;
+  }
+  .green {
+    --h: 155;
+    --l: 0.65;
+    --c: 0.16;
+  }
+  .pink {
+    --h: 358;
+    --l: 0.65;
+    --c: 0.21;
+  }
+  .purple {
+    --h: 294;
+    --l: 0.60;
+    --c: 0.21;
+  }
+  .gold {
+    --h: 82;
+    --l: 0.76;
+    --c: 0.16;
+  }
+  .teal {
+    --h: 192;
+    --l: 0.66;
+    --c: 0.12;
+  }
+  :global(.dark) .orange {
+    --l: 0.75;
+    --c: 0.16;
+  }
+  :global(.dark) .blue {
+    --l: 0.70;
+    --c: 0.16;
+  }
+  :global(.dark) .green {
+    --l: 0.76;
+    --c: 0.16;
+  }
+  :global(.dark) .pink {
+    --l: 0.71;
+    --c: 0.18;
+  }
+  :global(.dark) .purple {
+    --l: 0.70;
+    --c: 0.17;
+  }
+  :global(.dark) .gold {
+    --l: 0.82;
+    --c: 0.15;
+  }
+  :global(.dark) .teal {
+    --l: 0.77;
+    --c: 0.12;
   }
   a {
     font-size: 14px;

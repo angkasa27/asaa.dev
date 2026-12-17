@@ -140,4 +140,8 @@ h2 {
     animation: none;
     mix-blend-mode: normal;
   }
+  /* no hover fades during it, or old colors linger inside the circle */
+  [data-theme-change] * {
+    transition: none !important;
+  }
 }

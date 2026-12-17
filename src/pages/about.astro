@@ -100,7 +100,7 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
         </div>
       </header>
 
-      <Section id="experience" title="Experience">
+      <Section id="experience" color="blue" title="Experience">
         <ul class="items">
           {
             experience.map((job) => (
@@ -122,7 +122,7 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
         </ul>
       </Section>
 
-      <Section id="education" title="Education">
+      <Section id="education" color="purple" title="Education">
         <ul class="items">
           {
             education.map((school) => (
@@ -137,7 +137,7 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
         </ul>
       </Section>
 
-      <Section id="recognition" title="Published & awards">
+      <Section id="recognition" color="gold" title="Published & awards">
         <ul class="items">
           {
             recognition.map((item) => (
