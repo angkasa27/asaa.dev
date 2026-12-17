@@ -14,7 +14,7 @@ export interface ExperienceItem {
   roles: [Role, ...Role[]];
   /** one sentence; wrap key numbers in **double asterisks** to bold them */
   summary?: string;
-  /** titles from PROJECTS, shown as badges with a screenshot on hover */
+  /** titles from PROJECTS, linked at the bottom of the dialog */
   projects?: string[];
   highlights: string[];
 }
@@ -134,7 +134,7 @@ export const RECOGNITION: RecognitionItem[] = [
   {
     title: "4× first place in web design competitions",
     source: "HIEDESCOM 2K19 and 2K20, UNIPRO V, Institut Asia Malang",
-    date: "2019 — 2020",
+    date: "2019 - 2020",
     description:
       "1st place in the national web design competitions HIEDESCOM 2K19 and 2K20 (Universitas Airlangga) and UNIPRO V (Universitas Kanjuruhan Malang), and in the regional competition at Institut Asia Malang.",
   },

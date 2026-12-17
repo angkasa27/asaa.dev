@@ -22,27 +22,20 @@ const logos = import.meta.glob<ImageMetadata>(
   "/src/assets/{companies,schools}/*.{png,jpg,jpeg,webp,svg}",
   { eager: true, import: "default" },
 );
-const screenshots = import.meta.glob<ImageMetadata>(
-  "/src/assets/projects/*.{png,jpg,jpeg,webp}",
-  { eager: true, import: "default" },
-);
 const awardImages = import.meta.glob<ImageMetadata>(
   "/src/assets/awards/*.{png,jpg,jpeg,webp}",
   { eager: true, import: "default" },
 );
 
-const imageUrl = async (
-  images: Record<string, ImageMetadata>,
-  file: string,
-  width: number,
-) => {
-  const key = Object.keys(images).find((k) => k.endsWith(`/${file}`));
-  if (!key) return undefined;
-  return (await getImage({ src: images[key], format: "webp", width })).src;
+const findLogo = (file: string) =>
+  Object.entries(logos).find(([path]) => path.endsWith(`/${file}`))?.[1];
+const logoUrl = async (file: string) => {
+  const src = findLogo(file);
+  return src && (await getImage({ src, format: "webp", width: 440 })).src;
 };
 
 const range = (start?: string, end?: string) =>
-  start && end ? `${start} — ${end}` : "";
+  start && end ? `${start} - ${end}` : "";
 
 // "**text**" in a summary is bolded
 const emphasis = (text: string) =>
@@ -51,29 +44,17 @@ const emphasis = (text: string) =>
 const experience = await Promise.all(
   EXPERIENCE.map(async (job) => ({
     ...job,
-    logoUrl: await imageUrl(logos, job.logo, 440),
-    projects: await Promise.all(
-      (job.projects ?? []).flatMap((title) => {
-        const project = PROJECTS.find((p) => p.title === title);
-        if (!project) return [];
-        return [
-          (async () => ({
-            title,
-            href: project.projectUrl ?? "/projects",
-            shot: project.imageUrl
-              ? await imageUrl(screenshots, path.basename(project.imageUrl), 640)
-              : undefined,
-          }))(),
-        ];
-      }),
-    ),
+    slug: toSlug(job.company),
+    logoUrl: await logoUrl(job.logo),
+    // without any text there is nothing to open
+    hasDetail: Boolean(job.summary || job.highlights.length),
   })),
 );
 
 const education = await Promise.all(
   EDUCATION.map(async (school) => ({
     ...school,
-    logoUrl: await imageUrl(logos, school.logo, 440),
+    logoUrl: await logoUrl(school.logo),
   })),
 );
 
@@ -100,7 +81,7 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
 ---
 
 <BaseLayout
-  title="About — Dimas Angkasa"
+  title="About - Dimas Angkasa"
   description="Software engineer, frontend first: experience, education, publications and awards."
 >
   <Navigation>
@@ -130,45 +111,15 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
             experience.map((job) => (
               <Row
                 title={job.company}
-                label={job.roles.length === 1 ? range(job.startDate, job.endDate) : undefined}
+                label={range(job.startDate, job.endDate)}
+                dialog={job.hasDetail ? job.slug : undefined}
                 logo={job.logoUrl}
               >
-                <ul class="meta" data-logo-end={job.summary ? undefined : ""}>
-                  {job.roles.map((role) => (
-                    <li>
-                      <span>{role.title}</span>
-                      {job.roles.length > 1 && range(role.startDate, role.endDate) && (
-                        <span class="label">{range(role.startDate, role.endDate)}</span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
+                <p class="meta">{job.roles[0].title}</p>
                 {job.summary && (
-                  <p class="summary" data-logo-end>
+                  <p class="summary">
                     {emphasis(job.summary).map(({ part, bold }) => (bold ? <b>{part}</b> : part))}
                   </p>
-                )}
-                {job.projects.length > 0 && (
-                  <div class="projects">
-                    {job.projects.map((project) => (
-                      <a class="badge" href={project.href} target="_blank" rel="noreferrer" data-shot={project.shot}>
-                        {project.title} <span aria-hidden="true">↗</span>
-                      </a>
-                    ))}
-                  </div>
-                )}
-                {job.highlights.length > 0 && (
-                  <details>
-                    <summary>
-                      {job.highlights.length} highlights
-                      {job.roles.length > 1 && ` across ${job.roles.length} roles`}
-                    </summary>
-                    <ul>
-                      {job.highlights.map((item) => (
-                        <li>{item}</li>
-                      ))}
-                    </ul>
-                  </details>
                 )}
               </Row>
             ))
@@ -181,7 +132,7 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
           {
             education.map((school) => (
               <Row title={school.school} label={range(school.startDate, school.endDate)} logo={school.logoUrl}>
-                <p class="meta" data-logo-end>
+                <p class="meta">
                   {school.degree}
                   {school.gpa && ` · GPA ${school.gpa}`}
                 </p>
@@ -206,6 +157,24 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
     <Footer client:visible />
   </Navigation>
 
+  {
+    experience.filter((job) => job.hasDetail).map((job) => (
+      <DetailDialog
+        slug={job.slug}
+        title={job.company}
+        short={job.roles
+          .map((role) => `${role.title}, ${range(role.startDate ?? job.startDate, role.endDate ?? job.endDate).replaceAll(" ", "\u00a0")}`)
+          .join("\n")}
+        long={job.summary?.replaceAll("**", "")}
+        points={job.highlights}
+        logo={findLogo(job.logo)}
+        links={(job.projects ?? []).map((title) => ({
+          label: title,
+          href: PROJECTS.find((project) => project.title === title)?.projectUrl,
+        }))}
+      />
+    ))
+  }
   {
     recognition.map((item) => (
       <DetailDialog
@@ -233,13 +202,6 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
     vertical-align: middle;
   }
 
-  /* rows come from page.css; inside a row every block sits 8px below the last */
-  .meta li {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-  }
   .summary {
     margin-top: 8px;
     font-size: 14px;
@@ -249,69 +211,5 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
   .summary b {
     font-weight: 600;
     color: var(--foreground);
-  }
-  .projects {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 8px;
-  }
-  .badge {
-    padding: 2px 8px;
-    border-radius: 6px;
-    background: var(--secondary);
-    color: var(--secondary-foreground);
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.5;
-  }
-  .badge:hover {
-    background: color-mix(in oklab, var(--border), var(--foreground) 12%);
-  }
-  .badge span {
-    color: var(--muted-foreground);
-  }
-  details {
-    margin-top: 8px;
-  }
-  summary {
-    width: max-content;
-    list-style: none;
-    cursor: pointer;
-    font-size: 13px;
-    color: var(--muted-foreground);
-  }
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  summary::before {
-    content: "+ ";
-    font-family: "Geist Mono", ui-monospace, monospace;
-  }
-  details[open] summary::before {
-    content: "− ";
-  }
-  summary:hover {
-    color: var(--foreground);
-  }
-  details ul {
-    display: grid;
-    gap: 6px;
-    margin-top: 8px;
-    padding-left: 16px;
-    list-style: disc;
-    font-size: 14px;
-    line-height: 1.5;
-    color: var(--muted-foreground);
-  }
-
-  @media (max-width: 639px) {
-    .meta li {
-      flex-direction: column;
-      gap: 2px;
-    }
-    .meta li + li {
-      margin-top: 6px;
-    }
   }
 </style>

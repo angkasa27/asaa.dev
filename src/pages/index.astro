@@ -93,7 +93,7 @@ const stack = STACK.map(({ icon, label }) => {
         <ul class="items">
           {
             experience.map((job) => (
-              <Row title={job.company} label={`${job.startDate} — ${job.endDate}`} logo={job.logoUrl}>
+              <Row title={job.company} label={`${job.startDate} - ${job.endDate}`} logo={job.logoUrl}>
                 <p class="meta">{job.roles[0].title}</p>
               </Row>
             ))

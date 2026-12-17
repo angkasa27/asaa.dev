@@ -2,7 +2,7 @@
 
 <script>
   // Desktop only: a card follows the mouse. Over [data-shot] it shows the
-  // screenshot; over [data-logo], down to [data-logo-end], the company logo.
+  // screenshot; over [data-logo] the company logo.
   const tip = document.getElementById("hover-tip");
   const img = tip?.querySelector("img");
 
@@ -13,9 +13,7 @@
       if (event.pointerType !== "mouse" || !(event.target instanceof Element)) return hide();
 
       const shot = event.target.closest<HTMLElement>("[data-shot]");
-      let entry = shot ? null : event.target.closest<HTMLElement>("[data-logo]");
-      const end = entry?.querySelector("[data-logo-end]");
-      if (end && event.clientY > end.getBoundingClientRect().bottom) entry = null;
+      const entry = shot ? null : event.target.closest<HTMLElement>("[data-logo]");
 
       const src = shot?.dataset.shot ?? entry?.dataset.logo;
       if (!src) return hide();
