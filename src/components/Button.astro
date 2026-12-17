@@ -9,6 +9,16 @@ interface Props extends HTMLAttributes<"a"> {
 const { href, primary = false, class: className, ...rest } = Astro.props;
 // links to other sites open in a new tab and get an arrow
 const external = /^https?:/.test(href);
+const label = (await Astro.slots.render("default")).trim();
+
+// on hover the label rolls away letter by letter: to the domain for other sites,
+// to the address for email, and back to itself for the rest
+const alt = external
+  ? new URL(href).hostname.replace(/^www\./, "")
+  : href.startsWith("mailto:")
+    ? href.slice("mailto:".length)
+    : undefined;
+const letters = (text: string) => [...text].map((char, i) => ({ char, i }));
 ---
 
 <a
@@ -16,8 +26,28 @@ const external = /^https?:/.test(href);
   href={href}
   target={external ? "_blank" : undefined}
   rel={external ? "noreferrer" : undefined}
+  aria-label={label}
+  data-alt={alt ? "" : undefined}
   {...rest}
-><slot />{external && <span aria-hidden="true">↗</span>}</a>
+>
+  <span class="roll" aria-hidden="true">
+    <span class="now">{letters(label).map(({ char, i }) => <span class="c" style={`--i:${i}`}>{char}</span>)}</span>
+    {alt && <span class="alt">{letters(alt).map(({ char, i }) => <span class="c" style={`--i:${i}`}>{char}</span>)}</span>}
+  </span>
+  {external && <span aria-hidden="true">↗</span>}
+</a>
+
+<script>
+  // the roll's width animates between the two texts, so it needs both widths.
+  // Measured whenever a text gets its size: when the font loads, or a dialog opens
+  const sizes = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      if (!(target instanceof HTMLElement) || !target.offsetWidth) continue;
+      target.parentElement?.style.setProperty(`--w-${target.className}`, `${target.offsetWidth}px`);
+    }
+  });
+  document.querySelectorAll(".btn[data-alt] :is(.now, .alt)").forEach((text) => sizes.observe(text));
+</script>
 
 <style>
   .btn {
@@ -41,9 +71,69 @@ const external = /^https?:/.test(href);
     background: var(--foreground);
     color: var(--background);
   }
+  .btn:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+  }
+
+  /* both texts share one grid cell; the roll clips them top and bottom */
+  .roll {
+    display: inline-grid;
+    clip-path: inset(0 -2px);
+  }
+  .now,
+  .alt {
+    grid-area: 1 / 1;
+    justify-self: start;
+    display: flex;
+  }
+  .c {
+    display: inline-block;
+    white-space: pre;
+  }
+  .alt {
+    display: none;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
+    .btn {
+      transition:
+        0.15s,
+        outline-offset 0.3s var(--spring);
+      transition-property: color, background-color, border-color, scale, outline-color, outline-offset;
+      outline: 2px solid transparent;
+      outline-offset: 0;
+    }
     .btn:active {
       scale: 0.97;
+    }
+    .c {
+      transition: translate 0.5s cubic-bezier(0.5, 0, 0, 1) calc(var(--i) * 18ms);
+    }
+    /* without a second text, a copy under each letter rolls in */
+    .btn:not([data-alt]) .c {
+      text-shadow: 0 1.5em currentColor;
+    }
+    .alt {
+      display: flex;
+    }
+    .alt .c {
+      translate: 0 1.5em;
+    }
+    .btn[data-alt] .roll {
+      width: var(--w-now);
+      transition: width 0.5s cubic-bezier(0.5, 0, 0, 1);
+    }
+    @media (hover: hover) {
+      .btn:hover .now .c {
+        translate: 0 -1.5em;
+      }
+      .btn:hover .alt .c {
+        translate: 0 0;
+      }
+      .btn[data-alt]:hover .roll {
+        width: var(--w-alt);
+      }
     }
   }
 </style>
