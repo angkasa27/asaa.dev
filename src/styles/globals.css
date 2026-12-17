@@ -126,6 +126,15 @@ h2 {
 
 /* motion: everything is off for people who ask for reduced motion */
 @media (prefers-reduced-motion: no-preference) {
+  /* the one soft spring, for things that pop up or change size */
+  :root {
+    --spring: cubic-bezier(0.3, 1.45, 0.5, 1);
+  }
+  /* hover colors fade on everything that can be clicked */
+  :where(a, button) {
+    transition: 0.15s;
+    transition-property: color, background-color, border-color, opacity, scale;
+  }
   /* a short crossfade between pages */
   @view-transition {
     navigation: auto;

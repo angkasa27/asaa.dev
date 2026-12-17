@@ -156,16 +156,18 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
       transition-behavior: allow-discrete;
     }
     .detail-dialog {
-      scale: 0.98;
+      scale: 0.96;
     }
     .detail-dialog[open],
     .detail-dialog[open]::backdrop {
       opacity: 1;
       transition-duration: 0.2s;
-      transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition-timing-function: ease-out;
     }
     .detail-dialog[open] {
       scale: 1;
+      transition-duration: 0.2s, 0.35s;
+      transition-timing-function: ease-out, var(--spring);
     }
     @starting-style {
       .detail-dialog[open],
@@ -173,7 +175,7 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
         opacity: 0;
       }
       .detail-dialog[open] {
-        scale: 0.98;
+        scale: 0.96;
       }
     }
   }

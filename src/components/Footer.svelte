@@ -2,9 +2,8 @@
   const currentYear = new Date().getFullYear();
 
   function scrollToTop() {
-    window.scrollTo({
-      top: 0,
-    });
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
   }
 </script>
 

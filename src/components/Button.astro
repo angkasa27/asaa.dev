@@ -41,4 +41,9 @@ const external = /^https?:/.test(href);
     background: var(--foreground);
     color: var(--background);
   }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn:active {
+      scale: 0.97;
+    }
+  }
 </style>

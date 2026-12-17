@@ -54,8 +54,8 @@
     root.animate(
       { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
       {
-        duration: 450,
-        easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+        duration: 550,
+        easing: "cubic-bezier(0.2, 0.7, 0.2, 1)",
         pseudoElement: "::view-transition-new(root)",
       },
     );

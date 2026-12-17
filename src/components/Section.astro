@@ -72,7 +72,7 @@ const { id, title, color, link } = Astro.props;
   }
   @media (prefers-reduced-motion: no-preference) {
     i {
-      transition: flex-grow 0.4s cubic-bezier(0.3, 1.45, 0.5, 1);
+      transition: flex-grow 0.4s var(--spring);
     }
   }
   /* lightness and chroma are set per color and theme, so all look equally strong */
