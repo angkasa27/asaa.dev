@@ -36,7 +36,6 @@
 
 <ButtonIcon
   onclick={toggleTheme}
-  class="relative *:absolute *:top-1/2 *:transform *:-translate-y-1/2 *:transition-all *:duration-500 *:ease-out"
   aria-label="Toggle theme"
 >
   <!-- Moon icon -->
@@ -50,7 +49,7 @@
     stroke-width="2"
     stroke-linecap="round"
     stroke-linejoin="round"
-    class="-rotate-180 scale-50 opacity-0 dark:rotate-0 dark:scale-100 dark:opacity-100"
+    class="hidden dark:block"
     aria-hidden="true"
   >
     <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
@@ -66,7 +65,7 @@
     stroke-width="2"
     stroke-linecap="round"
     stroke-linejoin="round"
-    class="rotate-0 scale-100 opacity-100 dark:rotate-180 dark:scale-50 dark:opacity-0"
+    class="dark:hidden"
     aria-hidden="true"
   >
     <circle cx="12" cy="12" r="4"></circle>

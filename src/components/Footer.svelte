@@ -4,7 +4,6 @@
   function scrollToTop() {
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
     });
   }
 </script>
@@ -29,7 +28,7 @@
       stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"
-      class="size-5 group-hover:transform group-hover:-translate-y-1/3 transition-transform duration-300 ease-in-out"
+      class="size-5"
       aria-hidden="true"
     >
       <path d="m18 15-6-6-6 6"></path>

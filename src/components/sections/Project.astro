@@ -6,7 +6,7 @@ const highlightedProjects = PROJECTS.filter((project) => project.highlight);
 ---
 
 <section id="project" class="space-y-6">
-  <div class="space-y-2 text-center" data-reveal>
+  <div class="space-y-2 text-center">
     <div
       class="rounded-md bg-foreground text-background px-2.5 py-1 text-xs sm:text-sm font-medium mx-auto w-fit"
     >
@@ -25,7 +25,7 @@ const highlightedProjects = PROJECTS.filter((project) => project.highlight);
   </div>
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
     {highlightedProjects.map((project, i) => (
-      <div data-reveal data-reveal-delay={i * 80}>
+      <div>
         <ProjectCard project={project} />
       </div>
     ))}

@@ -5,8 +5,8 @@ import { STACK } from "../../constants/stack";
 
 ---
 
-<section id="stack" data-reveal>
-  <div class="relative max-sm:-mx-6 overflow-hidden">
+<section id="stack">
+  <div>
     <h2 class="sr-only">Stack</h2>
     {
       STACK.map((group, index) => (
@@ -22,15 +22,5 @@ import { STACK } from "../../constants/stack";
         </div>
       ))
     }
-    <div
-      class="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-linear-to-r from-background"
-      aria-hidden="true"
-    >
-    </div>
-    <div
-      class="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-linear-to-l from-background"
-      aria-hidden="true"
-    >
-    </div>
   </div>
 </section>

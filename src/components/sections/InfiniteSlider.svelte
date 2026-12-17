@@ -25,7 +25,7 @@
   const sanitizedItems = $derived(
     items.filter((item) => item?.label?.trim().length),
   );
-  const repeatedItems = $derived([...sanitizedItems, ...sanitizedItems]);
+  const repeatedItems = $derived(sanitizedItems);
   const safeDuration = $derived(Math.max(8, durationSeconds));
   const safeGap = $derived(Math.max(0, gapPx));
 </script>
@@ -78,18 +78,7 @@
     display: flex;
     align-items: center;
     gap: var(--gap);
-    width: max-content;
-    animation: scroll var(--slider-duration) linear infinite;
-    will-change: transform;
-  }
-
-  .slider.reverse .track {
-    animation-direction: reverse;
-  }
-
-  .slider:hover .track,
-  .slider:focus-within .track {
-    animation-play-state: paused;
+    flex-wrap: wrap;
   }
 
   .icon :global(svg) {
@@ -115,19 +104,4 @@
     border: 0;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .track {
-      animation-duration: 0.01ms;
-      animation-iteration-count: 1;
-    }
-  }
-
-  @keyframes scroll {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(calc(-50% - (var(--gap) / 2)));
-    }
-  }
 </style>

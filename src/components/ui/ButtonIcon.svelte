@@ -16,7 +16,7 @@
   }: Props = $props();
 
   const baseClasses =
-    "transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-9 w-9 rounded-full px-2 text-neutral-800 dark:text-neutral-200 *:size-[1.2rem] cursor-pointer";
+    "focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-9 w-9 rounded-full px-2 text-neutral-800 dark:text-neutral-200 *:size-[1.2rem] cursor-pointer";
 </script>
 
 {#if asChild}
