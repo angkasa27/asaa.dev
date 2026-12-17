@@ -78,6 +78,13 @@ const optimizedAvatar = await getImage({
       crossorigin
     />
 
+    <!-- Fade the page in, but not when coming from another page of this site -->
+    <script is:inline>
+      if (!document.referrer.startsWith(location.origin)) {
+        document.documentElement.classList.add("intro");
+      }
+    </script>
+
     <!-- Theme Script (inline to prevent flash) -->
     <script is:inline>
       // Check for saved theme preference or default to 'dark'

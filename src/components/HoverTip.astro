@@ -8,6 +8,26 @@
 
   if (tip && img) {
     const hide = () => (tip.hidden = true);
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+    // the card eases towards the mouse: same speed on 60 and 120 Hz screens
+    const mouse = { x: 0, y: 0 };
+    const card = { x: 0, y: 0 };
+    let frame = 0;
+    let last = 0;
+    const place = () => {
+      tip.style.left = `${card.x}px`;
+      tip.style.top = `${card.y}px`;
+    };
+    const follow = (now: number) => {
+      const step = 1 - Math.exp(-(now - last) / 50);
+      last = now;
+      card.x += (mouse.x - card.x) * step;
+      card.y += (mouse.y - card.y) * step;
+      place();
+      const moving = Math.hypot(mouse.x - card.x, mouse.y - card.y) > 0.3;
+      frame = moving && !tip.hidden ? requestAnimationFrame(follow) : 0;
+    };
 
     document.addEventListener("pointermove", (event) => {
       if (event.pointerType !== "mouse" || !(event.target instanceof Element)) return hide();
@@ -20,8 +40,15 @@
 
       tip.dataset.kind = shot ? "shot" : "logo";
       if (img.getAttribute("src") !== src) img.src = src;
-      tip.style.left = `${event.clientX}px`;
-      tip.style.top = `${event.clientY}px`;
+      mouse.x = event.clientX;
+      mouse.y = event.clientY;
+      if (tip.hidden || reducedMotion.matches) {
+        Object.assign(card, mouse);
+        place();
+      } else if (!frame) {
+        last = performance.now();
+        frame = requestAnimationFrame(follow);
+      }
       tip.hidden = false;
     });
 
@@ -43,6 +70,17 @@
     background: #fff;
     box-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.5);
     transform: translate(-50%, calc(-100% - 16px));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hover-tip {
+      animation: tip 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+  }
+  @keyframes tip {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
   }
   .hover-tip[hidden] {
     display: none;

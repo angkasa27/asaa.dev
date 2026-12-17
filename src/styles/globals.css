@@ -123,3 +123,21 @@ h1 {
 h2 {
   @apply text-2xl font-bold tracking-tight sm:text-3xl;
 }
+
+/* motion: everything is off for people who ask for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  /* a short crossfade between pages */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.2s;
+  }
+  /* the theme button draws its own circle, see ThemeToggle.svelte */
+  [data-theme-change]::view-transition-old(root),
+  [data-theme-change]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+}

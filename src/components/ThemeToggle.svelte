@@ -22,10 +22,43 @@
       : "light";
   };
 
-  const toggleTheme = () => {
+  let growing = false;
+
+  // the new theme grows out of the button in a circle
+  const toggleTheme = async (event: MouseEvent & { currentTarget: HTMLElement }) => {
     if (!isMounted) return;
-    const next = isDark ? "light" : "dark";
-    applyTheme(next);
+    const change = () => applyTheme(isDark ? "light" : "dark");
+
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // never start a second circle during the first: that crashes the tab in Chrome 159
+    if (growing || reducedMotion || !document.startViewTransition) return change();
+
+    const button = event.currentTarget.getBoundingClientRect();
+    const x = button.left + button.width / 2;
+    const y = button.top + button.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    const root = document.documentElement;
+    root.dataset.themeChange = "";
+    growing = true;
+    const transition = document.startViewTransition(change);
+    transition.finished.finally(() => {
+      growing = false;
+      delete root.dataset.themeChange;
+    });
+    try {
+      await transition.ready;
+    } catch {
+      return; // skipped, e.g. the tab is hidden: the theme still changed
+    }
+    root.animate(
+      { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      {
+        duration: 450,
+        easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+        pseudoElement: "::view-transition-new(root)",
+      },
+    );
   };
 
   onMount(() => {

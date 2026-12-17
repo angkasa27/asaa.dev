@@ -18,6 +18,11 @@ const { tags } = Astro.props as { tags: string[] };
     font-size: 11px;
     color: var(--muted-foreground);
   }
+  @media (prefers-reduced-motion: no-preference) {
+    li {
+      transition: background-color 0.15s;
+    }
+  }
   /* the hovered row already has the --soft background */
   :global(.item:hover) li {
     background: var(--border);

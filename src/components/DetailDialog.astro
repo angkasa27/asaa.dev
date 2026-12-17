@@ -146,6 +146,37 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
   .detail-dialog::backdrop {
     background: rgb(0 0 0 / 0.7);
   }
+  /* fade and scale, in and out. Closed state first, @starting-style is where opening begins */
+  @media (prefers-reduced-motion: no-preference) {
+    .detail-dialog,
+    .detail-dialog::backdrop {
+      opacity: 0;
+      transition-property: opacity, scale, overlay, display;
+      transition-duration: 0.15s;
+      transition-behavior: allow-discrete;
+    }
+    .detail-dialog {
+      scale: 0.98;
+    }
+    .detail-dialog[open],
+    .detail-dialog[open]::backdrop {
+      opacity: 1;
+      transition-duration: 0.2s;
+      transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .detail-dialog[open] {
+      scale: 1;
+    }
+    @starting-style {
+      .detail-dialog[open],
+      .detail-dialog[open]::backdrop {
+        opacity: 0;
+      }
+      .detail-dialog[open] {
+        scale: 0.98;
+      }
+    }
+  }
   /* placed so the × itself, not its 36px box, lines up with the
      right edge of the text and the middle of the title */
   .close {
