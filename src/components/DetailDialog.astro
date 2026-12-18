@@ -79,7 +79,7 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
                 ? `${title}, screenshot ${i + 1}`
                 : `${title} screenshot`
             }
-            widths={[700, 1366]}
+            widths={[700, 1366, 2732]}
             sizes="(max-width: 767px) 100vw, 70vw"
             format="webp"
             loading="lazy"
@@ -165,16 +165,34 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
       return dialog.close();
 
     const thumb = event.target.closest<HTMLElement>("[data-thumb]");
-    if (!thumb) return;
+    if (thumb) show(dialog, Number(thumb.dataset.thumb));
+  });
+
+  const show = (dialog: HTMLDialogElement, index: number) => {
     dialog
       .querySelectorAll<HTMLElement>("[data-shot-index]")
       .forEach((image) => {
-        image.hidden = image.dataset.shotIndex !== thumb.dataset.thumb;
+        image.hidden = Number(image.dataset.shotIndex) !== index;
       });
-    dialog
-      .querySelector("[data-thumb][aria-current]")
-      ?.removeAttribute("aria-current");
-    thumb.setAttribute("aria-current", "true");
+    dialog.querySelectorAll("[data-thumb]").forEach((thumb, i) => {
+      if (i === index) thumb.setAttribute("aria-current", "true");
+      else thumb.removeAttribute("aria-current");
+    });
+  };
+
+  // the left and right arrow keys step through the screenshots, wrapping around
+  document.addEventListener("keydown", (event) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    const dialog = document.querySelector<HTMLDialogElement>(
+      "dialog.detail-dialog[open]",
+    );
+    const count = dialog?.querySelectorAll("[data-thumb]").length ?? 0;
+    if (!step || !dialog || count < 2 || event.altKey || event.metaKey) return;
+    const current = [...dialog.querySelectorAll("[data-thumb]")].findIndex(
+      (thumb) => thumb.hasAttribute("aria-current"),
+    );
+    event.preventDefault();
+    show(dialog, (current + step + count) % count);
   });
 
   document.querySelectorAll("dialog.detail-dialog").forEach((dialog) => {
