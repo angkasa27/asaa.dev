@@ -143,7 +143,7 @@ h2 {
   ::view-transition-new(root) {
     animation-duration: 0.2s;
   }
-  /* the theme button draws its own circle, see ThemeToggle.svelte */
+  /* the theme button draws its own circle, see Navigation.astro */
   [data-theme-change]::view-transition-old(root),
   [data-theme-change]::view-transition-new(root) {
     animation: none;

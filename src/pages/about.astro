@@ -5,7 +5,7 @@ import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navigation from "../components/navigation/Navigation.astro";
-import Footer from "../components/Footer.svelte";
+import Footer from "../components/Footer.astro";
 import DetailDialog from "../components/DetailDialog.astro";
 import JobDialog from "../components/JobDialog.astro";
 import Button from "../components/Button.astro";
@@ -133,7 +133,7 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
         </ul>
       </Section>
     </main>
-    <Footer client:visible />
+    <Footer />
   </Navigation>
 
   {EXPERIENCE.filter(hasDetail).map((job) => <JobDialog job={job} />)}

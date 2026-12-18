@@ -2,7 +2,7 @@
 import { getImage } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navigation from "../components/navigation/Navigation.astro";
-import Footer from "../components/Footer.svelte";
+import Footer from "../components/Footer.astro";
 import Button from "../components/Button.astro";
 import Section from "../components/Section.astro";
 import Row from "../components/Row.astro";
@@ -69,7 +69,7 @@ const more = await Promise.all(
         </ul>
       </Section>
     </main>
-    <Footer client:visible />
+    <Footer />
   </Navigation>
 
   {PROJECTS.map((project) => <ProjectDialog project={project} />)}
