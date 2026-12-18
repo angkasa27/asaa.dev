@@ -1,17 +1,201 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
+import { PROJECTS } from "@/constants/projects";
+import { EXPERIENCE } from "@/constants/resume";
+import { toSlug } from "@/lib/projects";
+import "../styles/page.css";
+
+// every place a link can lead to, for "did you mean" and for typing a page name
+const places = [
+  { name: "home", href: "/" },
+  { name: "about", href: "/about" },
+  { name: "projects", href: "/projects" },
+  ...PROJECTS.map((project) => ({
+    name: toSlug(project.title),
+    href: `/projects#${toSlug(project.title)}`,
+  })),
+  ...EXPERIENCE.map((job) => ({
+    name: toSlug(job.company),
+    href: `/about#${toSlug(job.company)}`,
+  })),
+];
 ---
 
 <BaseLayout title="404 - Page Not Found" description="Page not found" noindex>
-  <main class="flex flex-col items-center justify-center gap-4 min-h-[50vh]">
-    <h1 class="text-center">404</h1>
-    <h2 class="text-center">Page Not Found</h2>
-    <p class="text-center text-muted-foreground max-w-md">
-      Sorry, the page you're looking for doesn't exist or has been moved.
-    </p>
-    <Button href="/" primary>
-      Go Back Home
-    </Button>
+  <main class="page">
+    <header>
+      <h1 aria-label="404">
+        <span aria-hidden="true">
+          <span class="li digit" style="--k:0">
+            4
+          </span>
+          <span class="li digit" style="--k:1">
+            0
+          </span>
+          <span class="li digit" style="--k:2">
+            4
+          </span>
+        </span>
+      </h1>
+      <p class="lede">
+        <strong>
+          Nothing lives at <code class="path">this address</code>.
+        </strong>{" "}
+        <span class="guess" hidden>
+          Maybe you meant <a class="guess-link" href="/"></a>?
+        </span>
+        <span class="no-guess">
+          The link may have a typo, or the page moved.
+        </span>
+      </p>
+      <p class="typed" aria-live="polite" hidden></p>
+      <div class="actions">
+        <Button href="/" primary>
+          Home
+        </Button>
+        <Button href="/projects">Projects</Button>
+      </div>
+    </header>
   </main>
 </BaseLayout>
+
+<script is:inline define:vars={{ places }}>
+  // the closest place to a word: a page name that contains it, or one a few typos away
+  const distance = (a, b) => {
+    const row = [...Array(b.length + 1).keys()];
+    for (let i = 1; i <= a.length; i++) {
+      let prev = row[0]++;
+      for (let j = 1; j <= b.length; j++) {
+        const next = row[j];
+        row[j] = Math.min(
+          row[j] + 1,
+          row[j - 1] + 1,
+          prev + (a[i - 1] !== b[j - 1]),
+        );
+        prev = next;
+      }
+    }
+    return row[b.length];
+  };
+  const closest = (word) => {
+    word = word
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+    if (!word) return;
+    const starts = places.find((place) => place.name.startsWith(word));
+    if (starts) return starts;
+    const best = places
+      .map((place) => ({ place, d: distance(word, place.name) }))
+      .sort((a, b) => a.d - b.d)[0];
+    if (best.d <= Math.max(2, word.length * 0.4)) return best.place;
+  };
+
+  // the address they tried, and a guess at what they meant
+  const tried = decodeURIComponent(location.pathname);
+  if (!/^\/404(\.html)?\/?$/.test(tried)) {
+    document.querySelector(".path").textContent = tried;
+    const guess = closest(tried.split("/").filter(Boolean).pop() ?? "");
+    if (guess) {
+      const link = document.querySelector(".guess-link");
+      link.href = link.textContent = guess.href;
+      document.querySelector(".guess").hidden = false;
+      document.querySelector(".no-guess").hidden = true;
+    }
+  }
+
+  // hidden: start typing a page name, Enter goes there
+  let typed = "";
+  const line = document.querySelector(".typed");
+  const show = () => {
+    const place = closest(typed);
+    line.hidden = !typed;
+    line.textContent = `/${typed}` + (place ? `  ↵ ${place.href}` : "");
+  };
+  addEventListener("keydown", (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (document.querySelector("dialog[open]")) return;
+    if (/^[a-z0-9-]$/i.test(event.key)) typed += event.key.toLowerCase();
+    else if (event.key === "Backspace") typed = typed.slice(0, -1);
+    else if (event.key === "Escape") typed = "";
+    else if (event.key === "Enter" && typed) {
+      const place = closest(typed);
+      if (place) location.href = place.href;
+      return;
+    } else return;
+    show();
+  });
+
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+  // hidden: a digit spins when clicked
+  document.querySelectorAll(".digit").forEach((digit) =>
+    digit.addEventListener("click", () => {
+      if (still.matches) return;
+      digit.animate([{ rotate: "0turn" }, { rotate: "1turn" }], {
+        duration: 700,
+        easing: "cubic-bezier(0.3, 1.5, 0.5, 1)",
+      });
+    }),
+  );
+
+  console.log(
+    "%cLost here too?%c\nType a page name anywhere on the page, then press Enter.",
+    "font: 600 16px system-ui",
+    "font: 13px system-ui",
+  );
+</script>
+
+<style>
+  /* no nav or footer here: the text sits in the middle of the screen, which is
+     exactly one screen tall, without the body's padding, so nothing scrolls */
+  main {
+    position: fixed;
+    inset: 0;
+    padding: 16px;
+    align-content: center;
+    text-align: center;
+  }
+  .lede {
+    margin-inline: auto;
+  }
+  .actions {
+    justify-content: center;
+  }
+  h1 {
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 96px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .digit {
+    display: inline-block;
+    cursor: pointer;
+    user-select: none;
+  }
+  .path {
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 0.9em;
+    font-weight: 400;
+    word-break: break-all;
+  }
+  .guess-link {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-decoration-color: var(--muted-foreground);
+    text-underline-offset: 4px;
+  }
+  .typed {
+    margin-top: 12px;
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 14px;
+    white-space: pre;
+    color: var(--muted-foreground);
+  }
+  @media (max-width: 639px) {
+    h1 {
+      font-size: 72px;
+    }
+  }
+</style>
