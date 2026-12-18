@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import Button from "./Button.astro";
 import Tags from "./Tags.astro";
+import { placeholder } from "@/lib/placeholder";
 
 interface Props {
   slug: string;
@@ -38,6 +39,7 @@ const {
   links = [],
 } = Astro.props;
 const shownLinks = links.filter((link) => link.href);
+const previews = await Promise.all(images.map(placeholder));
 // own content in the slot: a smaller dialog with one column and no screenshots
 const compact = Astro.slots.has("default");
 const sentence = (text: string) => text.replace(/\.$/, "") + ".";
@@ -98,6 +100,8 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
               format="webp"
               loading="lazy"
               data-shot-index={i}
+              data-preview
+              style={`background-image:url(${previews[i]})`}
               hidden={i > 0}
             />
           ))}
@@ -339,6 +343,8 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 10px;
+    /* shows while the screenshot fades in */
+    background: var(--background);
   }
   .main:only-child {
     width: min(100cqw, 100cqh * 16 / 9);

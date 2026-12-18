@@ -194,3 +194,24 @@ h2 {
     translate: -16px 0;
   }
 }
+
+/* images fade and unblur in as they load, see the script at the end of BaseLayout.
+   One with data-preview has a tiny copy as its background, shown blurred until the
+   real image covers it. One without stays hidden until it loads */
+img[data-preview] {
+  background-size: cover;
+  background-position: top;
+}
+img[data-loading] {
+  filter: blur(12px);
+}
+img[data-loading]:not([data-preview]) {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  img {
+    transition:
+      opacity 0.4s ease-out,
+      filter 0.5s ease-out;
+  }
+}

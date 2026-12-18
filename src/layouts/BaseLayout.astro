@@ -118,5 +118,16 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body class="min-h-dvh bg-background font-sans antialiased max-w-2xl mx-auto pb-12 pt-8 md:pt-34 px-4 sm:px-6">
     <slot />
+    <!-- an image still loading is marked, so it fades and unblurs in (globals.css)
+         instead of popping. Images already loaded, such as cached ones, show at once -->
+    <script is:inline>
+      for (const img of document.images) {
+        if (img.complete) continue;
+        img.dataset.loading = "";
+        const done = () => delete img.dataset.loading;
+        img.addEventListener("load", done, { once: true });
+        img.addEventListener("error", done, { once: true });
+      }
+    </script>
   </body>
 </html>
