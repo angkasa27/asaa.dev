@@ -7,6 +7,8 @@ import Tags from "./Tags.astro";
 interface Props {
   slug: string;
   title: string;
+  /** a small line above the text, e.g. "Personal project, 2026" */
+  meta?: string;
   /** a \n starts a new line */
   short: string;
   long?: string;
@@ -23,6 +25,7 @@ interface Props {
 const {
   slug,
   title,
+  meta,
   short,
   long,
   points = [],
@@ -112,6 +115,7 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
     <div class="text">
       <h2 id={`${slug}-title`}>{title}</h2>
       <div class="scroll">
+        {meta && <p class="meta">{meta}</p>}
         <p class="short">{short}</p>
         {long && <p class="long">{sentence(long)}</p>}
         {points.length > 0 && (
@@ -369,6 +373,12 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 0 24px 24px;
+  }
+  .meta {
+    margin: 2px 0 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted-foreground);
   }
   .short {
     white-space: pre-line;

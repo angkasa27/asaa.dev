@@ -62,7 +62,7 @@ const more = await Promise.all(
           {more.map((project) => (
             <Row
               title={project.title}
-              label={project.githubUrl && "open source"}
+              label={project.year}
               dialog={project.slug}
               shot={project.preview}
             >
@@ -88,9 +88,6 @@ const more = await Promise.all(
   }
 
   @media (max-width: 639px) {
-    .page :global(.label) {
-      display: none;
-    }
     .page .featured {
       grid-template-columns: 1fr;
     }

@@ -1,14 +1,26 @@
 ---
 import DetailDialog from "./DetailDialog.astro";
 import type { Project } from "@/constants/projects";
+import { EXPERIENCE } from "@/constants/resume";
 import { projectScreenshots, toSlug } from "@/lib/projects";
 
 const { project } = Astro.props as { project: Project };
+// "At Telkom Indonesia, 2024" for work, "Personal open source project, 2026" otherwise
+const company = EXPERIENCE.find((job) =>
+  job.projects?.includes(project.title),
+)?.company;
+const kind =
+  project.role === "Work" && company
+    ? `At ${company}`
+    : project.role &&
+      `${project.role}${project.githubUrl ? " open source" : ""} project`;
+const meta = [kind, project.year].filter(Boolean).join(", ");
 ---
 
 <DetailDialog
   slug={toSlug(project.title)}
   title={project.title}
+  meta={meta}
   short={project.description.replace(/\.?$/, ".")}
   long={project.contribution}
   tags={project.tags}
