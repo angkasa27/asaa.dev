@@ -1,4 +1,4 @@
-import { chromium } from "playwright";
+import { chromium, type Browser } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
 import { PROJECTS } from "@/constants/projects";
@@ -25,7 +25,8 @@ const main = async () => {
     fs.mkdirSync(outputDir, { recursive: true });
   }
 
-  const browser = await chromium.launch();
+  // started only when a project needs a screenshot
+  let browser: Browser | undefined;
 
   for (const project of PROJECTS) {
     if (!project.projectUrl) continue;
@@ -39,6 +40,7 @@ const main = async () => {
       continue;
     }
 
+    browser ??= await chromium.launch();
     const page = await browser.newPage({
       viewport: { width: 1366, height: 768 },
       deviceScaleFactor: 1,
@@ -64,7 +66,7 @@ const main = async () => {
     }
   }
 
-  await browser.close();
+  await browser?.close();
 };
 
 main();
