@@ -1,0 +1,19 @@
+---
+// a heading's text as single letters, so it can roll in on the first visit
+// (see page.css). Put the readable text on the heading with aria-label
+interface Props {
+  text: string;
+  /** where the letters start counting, after letters that come before */
+  from?: number;
+}
+
+const { text, from = 0 } = Astro.props;
+---
+
+<span aria-hidden="true">
+  {[...text].map((char, i) => (
+    <span class="li" style={`--k:${i + from}`}>
+      {char}
+    </span>
+  ))}
+</span>

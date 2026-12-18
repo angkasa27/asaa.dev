@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navigation from "../components/navigation/Navigation.astro";
 import Footer from "../components/Footer.astro";
+import Letters from "../components/Letters.astro";
 import Button from "../components/Button.astro";
 import Section from "../components/Section.astro";
 import Row from "../components/Row.astro";
@@ -62,11 +63,11 @@ const stack = STACK.map(({ icon, label }) => {
           />
           <div>
             <h1 class="name" aria-label="Dimas Angkasa">
-              Dimas{" "}
+              <Letters text="Dimas" />{" "}
               <span class="nm" aria-hidden="true" style={skyStyle}>
                 <span class="a">
                   {letters("Angkasa").map(({ char, i }) => (
-                    <span class="c" style={`--i:${i}`}>
+                    <span class="c li" style={`--i:${i}; --k:${i + 5}`}>
                       {char}
                     </span>
                   ))}

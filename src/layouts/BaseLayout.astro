@@ -78,11 +78,22 @@ const optimizedAvatar = await getImage({
       crossorigin
     />
 
-    <!-- Fade the page in, but not when coming from another page of this site -->
+    <!-- The first visit animates in (page.css); between pages the page slides -->
     <script is:inline>
       if (!document.referrer.startsWith(location.origin)) {
         document.documentElement.classList.add("intro");
       }
+      // between pages: slide the way of the nav, back when going left in it
+      const navOrder = (url) =>
+        ({ "/": 0, "/about": 1, "/projects": 2 })[
+          new URL(url).pathname.replace(/(.)\/$/, "$1")
+        ] ?? 0;
+      addEventListener("pagereveal", (event) => {
+        const from = window.navigation?.activation?.from?.url;
+        if (!event.viewTransition || !from) return;
+        const back = navOrder(location.href) < navOrder(from);
+        event.viewTransition.types.add(back ? "back" : "forward");
+      });
     </script>
 
     <!-- Theme Script (inline to prevent flash) -->
