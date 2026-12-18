@@ -145,7 +145,8 @@ export const EDUCATION: EducationItem[] = [
 
 export const RECOGNITION: RecognitionItem[] = [
   {
-    title: "UX Analysis of an AI-Based Interview Platform for Job Seekers",
+    title:
+      "User Experience Analysis of AI-Based Interview Platform for Job Seekers Using System Usability Scale and Concurrent Think Aloud",
     source: "ICIMTech 2025 (IEEE)",
     url: "https://ieeexplore.ieee.org/document/11265385",
     date: "2025",

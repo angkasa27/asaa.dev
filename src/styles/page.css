@@ -88,6 +88,19 @@
   outline: 2px solid var(--ring);
 }
 
+/* top, not baseline: a title button's baseline is its last line, which pushes the label
+   down when the title wraps. With the title's 21px line height and 1px down, the label
+   sits on the first line's baseline. Phones put the label under the title */
+@media (min-width: 640px) {
+  .page .item .top {
+    align-items: flex-start;
+  }
+  .page .item .label {
+    padding-top: 1px;
+    line-height: 21px;
+  }
+}
+
 /* featured projects on / and /projects: cards in two columns */
 .page .featured {
   grid-template-columns: 1fr 1fr;

@@ -53,6 +53,8 @@ const recognition = await Promise.all(
         ...item,
         slug: toSlug(item.title),
         images,
+        // without text or images the dialog would be empty, so the row opens nothing
+        hasDetail: Boolean(item.description || images.length),
         preview:
           images[0] &&
           (await getImage({ src: images[0], format: "webp", width: 640 })).src,
@@ -131,13 +133,13 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
         </ul>
       </Section>
 
-      <Section id="recognition" color="gold" title="Published & awards">
+      <Section id="recognition" color="gold" title="Published & Awards">
         <ul class="items">
           {recognition.map((item) => (
             <Row
               title={item.title}
               label={item.date}
-              dialog={item.slug}
+              dialog={item.hasDetail ? item.slug : undefined}
               shot={item.preview}
             >
               <p class="meta">{item.source}</p>
@@ -152,16 +154,18 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
   {EXPERIENCE.filter(hasDetail).map((job) => (
     <JobDialog job={job} />
   ))}
-  {recognition.map((item) => (
-    <DetailDialog
-      slug={item.slug}
-      title={item.title}
-      short={`${item.source} · ${item.date}`}
-      long={item.description}
-      images={item.images}
-      links={[{ label: "Read paper", href: item.url }]}
-    />
-  ))}
+  {recognition
+    .filter((item) => item.hasDetail)
+    .map((item) => (
+      <DetailDialog
+        slug={item.slug}
+        title={item.title}
+        short={`${item.source} · ${item.date}`}
+        long={item.description}
+        images={item.images}
+        links={[{ label: "Read paper", href: item.url }]}
+      />
+    ))}
   <HoverTip />
 </BaseLayout>
 
