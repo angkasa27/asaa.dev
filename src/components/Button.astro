@@ -77,6 +77,16 @@ const letters = (text: string) => [...text].map((char, i) => ({ char, i }));
   document
     .querySelectorAll(".btn[data-alt] :is(.now, .alt, .done)")
     .forEach((text) => sizes.observe(text));
+  // the widths settle in the frames after the font loads
+  document.fonts.ready.then(() =>
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() =>
+        document
+          .querySelectorAll<HTMLElement>(".btn[data-alt]")
+          .forEach((button) => (button.dataset.ready = "")),
+      ),
+    ),
+  );
 
   // the email button also copies the address, for visitors without a mail app,
   // and rolls to "Copied!" for a moment. The mail app still opens.
@@ -200,9 +210,18 @@ const letters = (text: string) => [...text].map((char, i) => ({ char, i }));
     .btn:not([data-alt]) .c {
       text-shadow: 0 1.5em currentColor;
     }
+    /* the hidden texts float over the cell, so the button starts at the width
+       of its own label, before the script measures anything */
+    .roll {
+      position: relative;
+    }
     .alt,
     .done {
       display: flex;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: max-content;
     }
     .alt .c,
     .done .c {
@@ -210,6 +229,9 @@ const letters = (text: string) => [...text].map((char, i) => ({ char, i }));
     }
     .btn[data-alt] .roll {
       width: var(--w-now);
+    }
+    /* only once the font is in: its swap must not animate */
+    .btn[data-ready] .roll {
       transition: width 0.5s cubic-bezier(0.5, 0, 0, 1);
     }
     @media (hover: hover) {
