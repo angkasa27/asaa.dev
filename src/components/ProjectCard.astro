@@ -11,9 +11,11 @@ interface Props {
   class?: string;
   /** a link to follow instead of opening the project's dialog */
   href?: string;
+  /** loads the image first: for the card at the top of the page */
+  priority?: boolean;
 }
 
-const { project, width, class: className, href } = Astro.props;
+const { project, width, class: className, href, priority } = Astro.props;
 const cover = projectCover(project);
 ---
 
@@ -25,6 +27,7 @@ const cover = projectCover(project);
       widths={[400, 820, 1250]}
       sizes={`(max-width: 639px) 100vw, ${width}px`}
       format="webp"
+      priority={priority}
     />
   )}
   <div class="top">

@@ -120,8 +120,8 @@ const stack = STACK.map(({ icon, label }) => {
         link={{ href: "/projects", label: "All projects" }}
       >
         <ul class="items featured">
-          {featured.map((project) => (
-            <ProjectCard project={project} width={296} />
+          {featured.map((project, i) => (
+            <ProjectCard project={project} width={296} priority={i === 0} />
           ))}
         </ul>
       </Section>

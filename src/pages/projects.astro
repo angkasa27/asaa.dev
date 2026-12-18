@@ -51,8 +51,8 @@ const more = await Promise.all(
 
       <Section id="featured" color="orange" title="Featured">
         <ul class="items featured">
-          {featured.map((project) => (
-            <ProjectCard project={project} width={296} />
+          {featured.map((project, i) => (
+            <ProjectCard project={project} width={296} priority={i === 0} />
           ))}
         </ul>
       </Section>

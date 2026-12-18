@@ -1,7 +1,5 @@
 ---
 import "../styles/globals.css";
-import { getImage } from "astro:assets";
-import avatarImg from "../assets/avatar.jpeg";
 
 interface Props {
   title?: string;
@@ -20,14 +18,6 @@ const {
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-
-const optimizedAvatar = await getImage({
-  src: avatarImg,
-  format: "webp",
-  width: 224,
-  height: 224,
-  quality: 85,
-});
 ---
 
 <!doctype html>
@@ -67,15 +57,6 @@ const optimizedAvatar = await getImage({
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(image, Astro.site)} />
-
-    <!-- LCP image preload -->
-    <link
-      rel="preload"
-      href={optimizedAvatar.src}
-      as="image"
-      type="image/webp"
-      fetchpriority="high"
-    />
 
     <!-- Fonts -->
     <link
