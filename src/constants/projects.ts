@@ -17,6 +17,19 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    title: "SiRUP",
+    screenshots: ["sirup-2.jpg", "sirup-3.jpg", "sirup-4.jpg", "sirup-5.jpg"],
+    description:
+      "Indonesia's national procurement planning platform. Government institutions publish what they plan to buy each year, and anyone can look up the plans.",
+    contribution:
+      "SiRUP is run by LKPP, Indonesia's public procurement agency. Before a ministry, province or city buys anything, it publishes the plan in SiRUP, with the budget, the source of funds and how a supplier will be chosen. In 2026 that adds up to 4.8 million planned purchases worth Rp 1,328 trillion. The old SiRUP was a Java app on an old custom fork of the Play framework, and the new one is built with Next.js and Go. I built most of its public pages. The summary pages count the plans for each type of institution, by activity or by source of funds, and each row opens a list of the institutions behind it. The search pages find planned purchases from suppliers, called penyedia, and work an institution does itself, called swakelola, with filters for institution and budget.",
+    tags: ["Government Platform", "Procurement"],
+    year: "2026",
+    role: "Work",
+    projectUrl: "https://pengadaan.inaproc.id/sirup",
+    highlight: true,
+  },
+  {
     title: "Madiun Runners",
     screenshots: [
       "madiun-runners-2.jpg",
@@ -45,7 +58,7 @@ export const PROJECTS: Project[] = [
     role: "Personal",
     projectUrl: "https://nasab.asaa.dev/",
     githubUrl: "https://github.com/angkasa27/nasab",
-    highlight: false,
+    highlight: true,
   },
   {
     title: "SUAL",

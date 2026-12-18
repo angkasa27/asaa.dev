@@ -49,7 +49,16 @@ export const EXPERIENCE: ExperienceItem[] = [
     startDate: "Jul 2026",
     endDate: "Now",
     roles: [{ title: "Frontend Developer" }],
-    highlights: [],
+    projects: ["SiRUP"],
+    summary:
+      "Working on the frontend of the SiRUP rewrite, Indonesia's national procurement planning platform. In 2026 it holds **4.8 million planned purchases** worth **Rp 1,328 trillion**, from **600+ government institutions**.",
+    highlights: [
+      "SiRUP, short for Sistem Informasi Rencana Umum Pengadaan, is where government institutions publish what they plan to buy each year.",
+      "Government procurement starts in SiRUP. A purchase is planned there first, and then the other LKPP apps handle the rest.",
+      "The old SiRUP ran on Java 8 and an old custom fork of the Play framework, with no automated tests and no monitoring. The new one runs on Go and Next.js, with GraphQL, Redis caching, automated and load tests, and tracing, so it is faster and problems show up early.",
+      "I build most of the public pages. They include the summary pages with their detail pages, and the search for planned purchases. The search covers purchases from suppliers, called penyedia, and work the institution does itself, called swakelola.",
+      "SiRUP connects with many other government apps. The main ones send budget data from the Ministry of Finance and the Ministry of Home Affairs, so each plan matches the budget the institution has.",
+    ],
   },
   {
     company: "Dwipantara Media Telematika",
