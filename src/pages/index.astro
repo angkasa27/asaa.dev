@@ -11,6 +11,8 @@ import ProjectCard from "../components/ProjectCard.astro";
 import ProjectDialog from "../components/ProjectDialog.astro";
 import JobDialog from "../components/JobDialog.astro";
 import avatar from "../assets/avatar.jpeg";
+import skyDay from "../assets/sky/day.svg";
+import skyNight from "../assets/sky/night.svg";
 import { EMAIL_URL, GITHUB_URL, LINKEDIN_URL } from "@/constants/links";
 import { EXPERIENCE } from "@/constants/resume";
 import { PROJECTS } from "@/constants/projects";
@@ -24,6 +26,10 @@ const icons = import.meta.glob<string>("/src/assets/stack/*.svg", {
   query: "?raw",
   import: "default",
 });
+
+// "Angkasa" means sky: on hover it rolls to "sky" and a picture of one
+const letters = (text: string, from = 0) => [...text].map((char, i) => ({ char, i: i + from }));
+const skyStyle = `--sky-day: url(${skyDay.src}); --sky-night: url(${skyNight.src})`;
 
 const featured = PROJECTS.filter((project) => project.highlight);
 
@@ -54,7 +60,15 @@ const stack = STACK.map(({ icon, label }) => {
             fetchpriority="high"
           />
           <div>
-            <h1>Dimas Angkasa</h1>
+            <h1 class="name" aria-label="Dimas Angkasa">
+              Dimas <span class="nm" aria-hidden="true" style={skyStyle}>
+                <span class="a">{letters("Angkasa").map(({ char, i }) => <span class="c" style={`--i:${i}`}>{char}</span>)}</span>
+                <span class="b">
+                  {letters("sky", 1).map(({ char, i }) => <span class="c" style={`--i:${i}`}>{char}</span>)}
+                  <span class="c sky" style="--i:4"></span>
+                </span>
+              </span>
+            </h1>
             <p class="job">Software Engineer in Jakarta</p>
             <p class="job">#OpenToWork</p>
           </div>
@@ -130,6 +144,23 @@ const stack = STACK.map(({ icon, label }) => {
   <HoverTip />
 </BaseLayout>
 
+<script>
+  // the roll's width in em, so it follows the name's size from phone to desktop
+  const name = document.querySelector<HTMLElement>(".name");
+  const roll = name?.querySelector<HTMLElement>(".nm");
+  const word = roll?.querySelector<HTMLElement>(".a");
+  if (name && roll && word) {
+    document.fonts.ready.then(() => {
+      const em = parseFloat(getComputedStyle(name).fontSize);
+      roll.style.setProperty("--w", `${word.offsetWidth / em}em`);
+    });
+    // touch screens have no hover: a tap rolls it, another rolls it back
+    name.addEventListener("click", (event) => {
+      if ((event as PointerEvent).pointerType !== "mouse") name.classList.toggle("on");
+    });
+  }
+</script>
+
 <style>
   .id {
     display: flex;
@@ -146,6 +177,61 @@ const stack = STACK.map(({ icon, label }) => {
   .id h1 {
     margin-bottom: 4px;
     line-height: 1;
+  }
+  /* the name roll: "sky" and the picture fill exactly the width of "Angkasa" */
+  .name {
+    white-space: nowrap;
+  }
+  .nm {
+    display: inline-grid;
+    width: var(--w, auto);
+    clip-path: inset(-0.2em -0.1em);
+    vertical-align: top;
+  }
+  .a,
+  .b {
+    grid-area: 1 / 1;
+    display: flex;
+  }
+  .b {
+    width: var(--w, auto);
+  }
+  .c {
+    display: inline-block;
+    white-space: pre;
+  }
+  /* reversed: a night sky on the light page, a day sky on the dark one */
+  .sky {
+    flex: 1;
+    height: 0.8em;
+    margin: 0.1em 0 0 0.18em;
+    border-radius: 0.2em;
+    background: var(--sky-night) center / cover;
+  }
+  :global(.dark) .sky {
+    background-image: var(--sky-day);
+  }
+  .b .c {
+    translate: 0 1.5em;
+  }
+  .name.on .a .c {
+    translate: 0 -1.5em;
+  }
+  .name.on .b .c {
+    translate: 0 0;
+  }
+  @media (hover: hover) {
+    .name:hover .a .c {
+      translate: 0 -1.5em;
+    }
+    .name:hover .b .c {
+      translate: 0 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .c {
+      transition: translate 0.55s cubic-bezier(0.5, 0, 0, 1) calc(var(--i) * 22ms);
+    }
   }
   .job {
     line-height: 1.5;
