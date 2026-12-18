@@ -12,9 +12,9 @@ interface Props {
 const { id, title, color, link } = Astro.props;
 ---
 
-<section id={id} aria-labelledby={`${id}-title`}>
+<section id={id} class={color} aria-labelledby={`${id}-title`}>
   <div class="head">
-    <h2 id={`${id}-title`} class={color}>
+    <h2 id={`${id}-title`}>
       <span class="mark" aria-hidden="true"><span><i></i><i></i><i></i><i></i></span></span>{title}
     </h2>
     {link && <a href={link.href}>{link.label}</a>}
@@ -74,6 +74,11 @@ const { id, title, color, link } = Astro.props;
     i {
       transition: flex-grow 0.4s var(--spring);
     }
+  }
+  /* selected text gets a soft tint of the section's color */
+  /* global: the rows inside come from other components */
+  section :global(::selection) {
+    background: oklch(var(--l) var(--c) var(--h) / 0.35);
   }
   /* lightness and chroma are set per color and theme, so all look equally strong */
   .orange {

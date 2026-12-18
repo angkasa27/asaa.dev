@@ -177,6 +177,20 @@ const stack = STACK.map(({ icon, label }) => {
     width: 16px;
     height: 16px;
   }
+  /* gray until the mouse is on it; phones have no hover, so they keep the colors */
+  @media (hover: hover) {
+    .icon :global(svg) {
+      filter: grayscale(1);
+      opacity: 0.65;
+      transition:
+        filter 0.25s,
+        opacity 0.25s;
+    }
+    .stack li:hover .icon :global(svg) {
+      filter: none;
+      opacity: 1;
+    }
+  }
 
   .text {
     line-height: 1.5;

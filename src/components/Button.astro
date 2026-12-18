@@ -18,6 +18,7 @@ const alt = external
   : href.startsWith("mailto:")
     ? href.slice("mailto:".length)
     : undefined;
+const email = href.startsWith("mailto:");
 const letters = (text: string) => [...text].map((char, i) => ({ char, i }));
 ---
 
@@ -27,12 +28,36 @@ const letters = (text: string) => [...text].map((char, i) => ({ char, i }));
   target={external ? "_blank" : undefined}
   rel={external ? "noreferrer" : undefined}
   aria-label={label}
+  data-copy={email ? alt : undefined}
   data-alt={alt ? "" : undefined}
   {...rest}
 >
   <span class="roll" aria-hidden="true">
-    <span class="now">{letters(label).map(({ char, i }) => <span class="c" style={`--i:${i}`}>{char}</span>)}</span>
-    {alt && <span class="alt">{letters(alt).map(({ char, i }) => <span class="c" style={`--i:${i}`}>{char}</span>)}</span>}
+    <span class="now">
+      {letters(label).map(({ char, i }) => (
+        <span class="c" style={`--i:${i}`}>
+          {char}
+        </span>
+      ))}
+    </span>
+    {alt && (
+      <span class="alt">
+        {letters(alt).map(({ char, i }) => (
+          <span class="c" style={`--i:${i}`}>
+            {char}
+          </span>
+        ))}
+      </span>
+    )}
+    {email && (
+      <span class="done">
+        {letters("Copied!").map(({ char, i }) => (
+          <span class="c" style={`--i:${i}`}>
+            {char}
+          </span>
+        ))}
+      </span>
+    )}
   </span>
   {external && <span aria-hidden="true">↗</span>}
 </a>
@@ -43,10 +68,58 @@ const letters = (text: string) => [...text].map((char, i) => ({ char, i }));
   const sizes = new ResizeObserver((entries) => {
     for (const { target } of entries) {
       if (!(target instanceof HTMLElement) || !target.offsetWidth) continue;
-      target.parentElement?.style.setProperty(`--w-${target.className}`, `${target.offsetWidth}px`);
+      target.parentElement?.style.setProperty(
+        `--w-${target.className}`,
+        `${target.offsetWidth}px`,
+      );
     }
   });
-  document.querySelectorAll(".btn[data-alt] :is(.now, .alt)").forEach((text) => sizes.observe(text));
+  document
+    .querySelectorAll(".btn[data-alt] :is(.now, .alt, .done)")
+    .forEach((text) => sizes.observe(text));
+
+  // the email button also copies the address, for visitors without a mail app,
+  // and rolls to "Copied!" for a moment. The mail app still opens.
+  // Every roll goes up: a text that is out of sight only ever jumps, unseen
+  const frames = (run: () => void) =>
+    requestAnimationFrame(() => requestAnimationFrame(run));
+
+  const end = (button: HTMLElement) => {
+    // "Copied!" rolls up and away; the name or address waits below, then rolls in
+    button.dataset.out = "";
+    button.dataset.snap = "";
+    frames(() => {
+      delete button.dataset.copied;
+      delete button.dataset.over;
+      delete button.dataset.snap;
+    });
+    // "Copied!" back below, unseen
+    setTimeout(() => {
+      button.dataset.reset = "";
+      delete button.dataset.out;
+      frames(() => delete button.dataset.reset);
+    }, 700);
+  };
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest<HTMLElement>(".btn[data-copy]");
+    if (!button?.dataset.copy) return;
+    navigator.clipboard?.writeText(button.dataset.copy).then(
+      () => {
+        if ("out" in button.dataset) return; // already rolling back
+        if (!("copied" in button.dataset)) {
+          // the address shows while the mouse is on it: that is what rolls up
+          const over = button.matches(":hover") && matchMedia("(hover: hover)").matches;
+          if (over) button.dataset.over = "";
+          button.dataset.copied = "";
+        }
+        clearTimeout(Number(button.dataset.timer));
+        button.dataset.timer = String(setTimeout(() => end(button), 1600));
+      },
+      () => {},
+    );
+  });
 </script>
 
 <style>
@@ -82,7 +155,8 @@ const letters = (text: string) => [...text].map((char, i) => ({ char, i }));
     clip-path: inset(0 -2px);
   }
   .now,
-  .alt {
+  .alt,
+  .done {
     grid-area: 1 / 1;
     justify-self: start;
     display: flex;
@@ -91,8 +165,16 @@ const letters = (text: string) => [...text].map((char, i) => ({ char, i }));
     display: inline-block;
     white-space: pre;
   }
-  .alt {
+  .alt,
+  .done {
     display: none;
+  }
+  /* without motion, "Copied" simply replaces the text */
+  .btn[data-copied] .done {
+    display: flex;
+  }
+  .btn[data-copied] :is(.now, .alt) {
+    visibility: hidden;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -100,7 +182,9 @@ const letters = (text: string) => [...text].map((char, i) => ({ char, i }));
       transition:
         0.15s,
         outline-offset 0.3s var(--spring);
-      transition-property: color, background-color, border-color, scale, outline-color, outline-offset;
+      transition-property:
+        color, background-color, border-color, scale, outline-color,
+        outline-offset;
       outline: 2px solid transparent;
       outline-offset: 0;
     }
@@ -108,16 +192,19 @@ const letters = (text: string) => [...text].map((char, i) => ({ char, i }));
       scale: 0.97;
     }
     .c {
-      transition: translate 0.5s cubic-bezier(0.5, 0, 0, 1) calc(var(--i) * 18ms);
+      transition: translate 0.5s cubic-bezier(0.5, 0, 0, 1)
+        calc(var(--i) * 18ms);
     }
     /* without a second text, a copy under each letter rolls in */
     .btn:not([data-alt]) .c {
       text-shadow: 0 1.5em currentColor;
     }
-    .alt {
+    .alt,
+    .done {
       display: flex;
     }
-    .alt .c {
+    .alt .c,
+    .done .c {
       translate: 0 1.5em;
     }
     .btn[data-alt] .roll {
@@ -134,6 +221,36 @@ const letters = (text: string) => [...text].map((char, i) => ({ char, i }));
       .btn[data-alt]:hover .roll {
         width: var(--w-alt);
       }
+    }
+    /* after a click on email, the text that shows rolls up and "Copied!" rolls in.
+       The one out of sight stays where it is, so nothing crosses "Copied!" */
+    .btn[data-copied] :is(.now, .alt) {
+      visibility: visible;
+    }
+    .btn[data-copied] .now .c,
+    .btn[data-copied][data-over] .alt .c {
+      translate: 0 -1.5em;
+    }
+    .btn[data-copied]:not([data-over]) .alt .c {
+      translate: 0 1.5em;
+    }
+    .btn[data-copied] .done .c {
+      translate: 0 0;
+    }
+    .btn[data-copied] .roll,
+    .btn[data-copied]:hover .roll {
+      width: var(--w-done);
+    }
+    /* the end: "Copied!" leaves upwards, the others wait below and roll in */
+    .btn[data-out] .done .c {
+      translate: 0 -1.5em;
+    }
+    .btn[data-out][data-copied] :is(.now, .alt) .c {
+      translate: 0 1.5em;
+    }
+    .btn[data-snap] :is(.now, .alt) .c,
+    .btn[data-reset] .done .c {
+      transition: none;
     }
   }
 </style>

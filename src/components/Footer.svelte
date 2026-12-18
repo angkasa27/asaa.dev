@@ -1,5 +1,6 @@
 <script lang="ts">
   const currentYear = new Date().getFullYear();
+  const label = "Back to Top";
 
   function scrollToTop() {
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -15,7 +16,8 @@
   </p>
   <button
     onclick={scrollToTop}
-    class="flex items-center gap-1 cursor-pointer group"
+    class="flex items-center gap-1 cursor-pointer top"
+    aria-label={label}
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -32,6 +34,29 @@
     >
       <path d="m18 15-6-6-6 6"></path>
     </svg>
-    <span class="group-hover:underline"> Back to Top</span>
+    <!-- rolls letter by letter on hover, like the buttons -->
+    <span class="roll" aria-hidden="true">{#each label as char, i}<span class="c" style="--i:{i}">{char}</span>{/each}</span>
   </button>
 </footer>
+
+<style>
+  .roll {
+    display: inline-flex;
+    clip-path: inset(0 -2px);
+  }
+  .c {
+    display: inline-block;
+    white-space: pre;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .c {
+      text-shadow: 0 1.5em currentColor;
+      transition: translate 0.5s cubic-bezier(0.5, 0, 0, 1) calc(var(--i) * 18ms);
+    }
+    @media (hover: hover) {
+      .top:hover .c {
+        translate: 0 -1.5em;
+      }
+    }
+  }
+</style>
