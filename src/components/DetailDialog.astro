@@ -10,7 +10,7 @@ interface Props {
   /** a small line above the text, e.g. "Personal project, 2026" */
   meta?: string;
   /** a \n starts a new line */
-  short: string;
+  short?: string;
   long?: string;
   /** bullet points under the text */
   points?: string[];
@@ -26,7 +26,7 @@ const {
   slug,
   title,
   meta,
-  short,
+  short = "",
   long,
   points = [],
   tags = [],
@@ -35,11 +35,13 @@ const {
   links = [],
 } = Astro.props;
 const shownLinks = links.filter((link) => link.href);
+// own content in the slot: a smaller dialog with one column and no screenshots
+const compact = Astro.slots.has("default");
 const sentence = (text: string) => text.replace(/\.$/, "") + ".";
 ---
 
 <dialog
-  class="detail-dialog"
+  class:list={["detail-dialog", { compact }]}
   id={slug}
   aria-labelledby={`${slug}-title`}
   tabindex="-1"
@@ -58,86 +60,93 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
       <path d="M3 3l10 10M13 3L3 13"></path>
     </svg>
   </button>
-  <div class="body">
-    <div class="view">
-      <div class="main">
-        {logo && (
-          <Image
-            class="logo"
-            src={logo}
-            alt={`${title} logo`}
-            width={Math.min(logo.width, 1000)}
-            format="webp"
-            loading="lazy"
-          />
-        )}
-        {images.length === 0 && !logo && (
-          <img class="empty" src="/logo.svg" alt="" loading="lazy" />
-        )}
-        {images.map((shot, i) => (
-          <Image
-            src={shot}
-            alt={
-              images.length > 1
-                ? `${title}, screenshot ${i + 1}`
-                : `${title} screenshot`
-            }
-            widths={[700, 1366, 2732]}
-            sizes="(max-width: 767px) 100vw, 70vw"
-            format="webp"
-            loading="lazy"
-            data-shot-index={i}
-            hidden={i > 0}
-          />
-        ))}
-      </div>
-      {images.length > 1 && (
-        <div class="thumbs">
+  {compact && (
+    <div class="content">
+      <slot />
+    </div>
+  )}
+  {!compact && (
+    <div class="body">
+      <div class="view">
+        <div class="main">
+          {logo && (
+            <Image
+              class="logo"
+              src={logo}
+              alt={`${title} logo`}
+              width={Math.min(logo.width, 1000)}
+              format="webp"
+              loading="lazy"
+            />
+          )}
+          {images.length === 0 && !logo && (
+            <img class="empty" src="/logo.svg" alt="" loading="lazy" />
+          )}
           {images.map((shot, i) => (
-            <button
-              type="button"
-              data-thumb={i}
-              aria-label={`Screenshot ${i + 1}`}
-              aria-current={i === 0 ? "true" : undefined}
-            >
-              <Image
-                src={shot}
-                alt=""
-                width={176}
-                format="webp"
-                loading="lazy"
-              />
-            </button>
+            <Image
+              src={shot}
+              alt={
+                images.length > 1
+                  ? `${title}, screenshot ${i + 1}`
+                  : `${title} screenshot`
+              }
+              widths={[700, 1366, 2732]}
+              sizes="(max-width: 767px) 100vw, 70vw"
+              format="webp"
+              loading="lazy"
+              data-shot-index={i}
+              hidden={i > 0}
+            />
           ))}
         </div>
-      )}
-    </div>
-    <div class="text">
-      <h2 id={`${slug}-title`}>{title}</h2>
-      <div class="scroll">
-        {meta && <p class="meta">{meta}</p>}
-        <p class="short">{short}</p>
-        {long && <p class="long">{sentence(long)}</p>}
-        {points.length > 0 && (
-          <ul class="points">
-            {points.map((point) => (
-              <li>{point}</li>
+        {images.length > 1 && (
+          <div class="thumbs">
+            {images.map((shot, i) => (
+              <button
+                type="button"
+                data-thumb={i}
+                aria-label={`Screenshot ${i + 1}`}
+                aria-current={i === 0 ? "true" : undefined}
+              >
+                <Image
+                  src={shot}
+                  alt=""
+                  width={176}
+                  format="webp"
+                  loading="lazy"
+                />
+              </button>
             ))}
-          </ul>
+          </div>
         )}
-        {tags.length > 0 && <Tags tags={tags} />}
       </div>
-      {shownLinks.length > 0 && (
-        <div class="links">
-          {shownLinks.map((link, i) => (
-            <Button href={link.href!} primary={i === shownLinks.length - 1}>
-              {link.label}
-            </Button>
-          ))}
+      <div class="text">
+        <h2 id={`${slug}-title`}>{title}</h2>
+        <div class="scroll">
+          {meta && <p class="meta">{meta}</p>}
+          <p class="short">{short}</p>
+          {long && <p class="long">{sentence(long)}</p>}
+          {points.length > 0 && (
+            <ul class="points">
+              {points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          )}
+          {tags.length > 0 && <Tags tags={tags} />}
         </div>
-      )}
+        {shownLinks.length > 0 && (
+          <div class="links">
+            {shownLinks.map((link, i) => (
+              <Button href={link.href!} primary={i === shownLinks.length - 1}>
+                {link.label}
+              </Button>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
-  </div>
+  )}
 </dialog>
 
 <script>
@@ -223,6 +232,29 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
     background: var(--background);
     color: var(--foreground);
     outline: none;
+  }
+  /* small and centered, as tall as its content, and only the content scrolls */
+  .compact[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .content {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  @media (min-width: 768px) {
+    .compact {
+      inset: 0;
+      margin: auto;
+      width: min(680px, 100vw - 32px);
+      height: fit-content;
+      max-height: calc(100dvh - 64px);
+    }
+    .compact .close {
+      top: 14px;
+      right: 14px;
+    }
   }
   .detail-dialog::backdrop {
     background: rgb(0 0 0 / 0.7);

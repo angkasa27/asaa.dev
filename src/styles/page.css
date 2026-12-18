@@ -69,22 +69,22 @@
   color: var(--muted-foreground);
 }
 
-/* a row that opens a dialog. Only these get a hover background. Phones have no hover,
+/* a row that opens a dialog or a link. Only these get a hover background. Phones have no hover,
    so there the title is underlined like a link. The title button stretches over the whole row */
-.page .item:has([data-dialog]):hover {
+.page .item:has(:is([data-dialog], [data-link])):hover {
   background: var(--soft);
 }
-.page .item [data-dialog] {
+.page .item :is([data-dialog], [data-link]) {
   text-align: left;
   cursor: pointer;
   outline: none;
 }
-.page .item [data-dialog]::before {
+.page .item :is([data-dialog], [data-link])::before {
   content: "";
   position: absolute;
   inset: 0;
 }
-.page .item:has([data-dialog]:focus-visible) {
+.page .item:has(:is([data-dialog], [data-link]):focus-visible) {
   outline: 2px solid var(--ring);
 }
 
@@ -105,7 +105,7 @@
 }
 
 @media (max-width: 767px) {
-  .page .item [data-dialog] {
+  .page .item :is([data-dialog], [data-link]) {
     text-decoration: underline;
     text-decoration-color: var(--muted-foreground);
     text-decoration-thickness: 1px;

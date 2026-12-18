@@ -9,9 +9,11 @@ interface Props {
   /** CSS width of the card on desktop */
   width: number;
   class?: string;
+  /** a link to follow instead of opening the project's dialog */
+  href?: string;
 }
 
-const { project, width, class: className } = Astro.props;
+const { project, width, class: className, href } = Astro.props;
 const cover = projectCover(project);
 ---
 
@@ -27,13 +29,19 @@ const cover = projectCover(project);
   )}
   <div class="top">
     <h3>
-      <button
-        type="button"
-        data-dialog={toSlug(project.title)}
-        aria-haspopup="dialog"
-      >
-        {project.title}
-      </button>
+      {href ? (
+        <a href={href} data-link>
+          {project.title}
+        </a>
+      ) : (
+        <button
+          type="button"
+          data-dialog={toSlug(project.title)}
+          aria-haspopup="dialog"
+        >
+          {project.title}
+        </button>
+      )}
     </h3>
     {project.year && <span class="label">{project.year}</span>}
   </div>

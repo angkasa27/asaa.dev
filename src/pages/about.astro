@@ -17,17 +17,13 @@ import "../styles/page.css";
 import { EMAIL_URL, LINKEDIN_URL } from "@/constants/links";
 import { EXPERIENCE, EDUCATION, RECOGNITION } from "@/constants/resume";
 import { toSlug } from "@/lib/projects";
-import { hasDetail, logoUrl, range } from "@/lib/resume";
+import { emphasis, hasDetail, logoUrl, range } from "@/lib/resume";
 
 // glob paths must be static literals
 const awardImages = import.meta.glob<ImageMetadata>(
   "/src/assets/awards/*.{png,jpg,jpeg,webp}",
   { eager: true, import: "default" },
 );
-
-// "**text**" in a summary is bolded
-const emphasis = (text: string) =>
-  text.split("**").map((part, i) => ({ part, bold: i % 2 === 1 }));
 
 const experience = await Promise.all(
   EXPERIENCE.map(async (job) => ({

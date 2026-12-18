@@ -18,6 +18,10 @@ export const logoUrl = async (file: string) => {
 
 export const range = (start: string, end: string) => `${start} - ${end}`;
 
+/** "**text**" in a summary is bolded */
+export const emphasis = (text: string) =>
+  text.split("**").map((part, i) => ({ part, bold: i % 2 === 1 }));
+
 /** Without any text there is nothing to open in a dialog. */
 export const hasDetail = (job: ExperienceItem) =>
-  Boolean(job.summary || job.highlights.length);
+  Boolean(job.summary || job.roles.some((role) => role.highlights?.length));

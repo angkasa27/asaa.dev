@@ -1,31 +1,145 @@
 ---
+import { Image } from "astro:assets";
 import DetailDialog from "./DetailDialog.astro";
+import ProjectCard from "./ProjectCard.astro";
 import type { ExperienceItem } from "@/constants/resume";
 import { PROJECTS } from "@/constants/projects";
 import { toSlug } from "@/lib/projects";
-import { findLogo, range } from "@/lib/resume";
+import { emphasis, findLogo, range } from "@/lib/resume";
 
 const { job } = Astro.props as { job: ExperienceItem };
-
-// one line per role; non-breaking spaces and a word joiner after the dash keep the dates together
-const roles = job.roles.map((role) => {
-  const dates = range(
-    role.startDate ?? job.startDate,
-    role.endDate ?? job.endDate,
-  );
-  return `${role.title}, ${dates.replaceAll(" ", "\u00a0").replace("-", "-\u2060")}`;
-});
+const slug = toSlug(job.company);
+const logo = findLogo(job.logo);
+const projects = PROJECTS.filter((project) =>
+  job.projects?.includes(project.title),
+);
 ---
 
-<DetailDialog
-  slug={toSlug(job.company)}
-  title={job.company}
-  short={roles.join("\n")}
-  long={job.summary?.replaceAll("**", "")}
-  points={job.highlights}
-  logo={findLogo(job.logo)}
-  links={(job.projects ?? []).map((title) => ({
-    label: title,
-    href: PROJECTS.find((project) => project.title === title)?.projectUrl,
-  }))}
-/>
+<DetailDialog slug={slug} title={job.company}>
+  <div class="job">
+    {logo && (
+      <Image
+        class="logo"
+        src={logo}
+        alt={`${job.company} logo`}
+        width={320}
+        format="webp"
+      />
+    )}
+    <h2 id={`${slug}-title`}>{job.company}</h2>
+    {job.summary && (
+      <p class="summary">
+        {emphasis(job.summary).map(({ part, bold }) =>
+          bold ? <b>{part}</b> : part,
+        )}
+      </p>
+    )}
+    {job.roles.map((role) => (
+      <section>
+        <h3>
+          {role.title}
+          <span>
+            {range(
+              role.startDate ?? job.startDate,
+              role.endDate ?? job.endDate,
+            )}
+          </span>
+        </h3>
+        {role.highlights && (
+          <ul class="points">
+            {role.highlights.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        )}
+      </section>
+    ))}
+    {projects.length > 0 && (
+      <section>
+        <h3>{projects.length > 1 ? "Projects" : "Project"}</h3>
+        <div class="page">
+          <ul class="items featured">
+            {projects.map((project) => (
+              <ProjectCard
+                project={project}
+                width={296}
+                href={`/projects#${toSlug(project.title)}`}
+              />
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+  </div>
+</DetailDialog>
+
+<style>
+  .job {
+    padding: 24px;
+  }
+  /* the logo whole, in a white 16:9 box so it reads in dark mode too */
+  .logo {
+    width: 160px;
+    height: 90px;
+    padding: 12px 16px;
+    object-fit: contain;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+  }
+  h2 {
+    margin-top: 16px;
+    padding-right: 40px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .summary {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+  }
+  .summary b {
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  section {
+    margin-top: 24px;
+  }
+  h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  h3 span {
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+  }
+  .points {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+    padding-left: 18px;
+    list-style: disc;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--muted-foreground);
+  }
+  .page {
+    margin-top: 12px;
+  }
+  @media (max-width: 767px) {
+    .job {
+      padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+    }
+  }
+</style>
