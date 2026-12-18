@@ -46,7 +46,20 @@ const stack = STACK.map(({ icon, label }) => {
 });
 ---
 
-<BaseLayout>
+<BaseLayout title="Dimas Angkasa - Software Engineer">
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: "Dimas Angkasa Nurindra",
+      alternateName: "Dimas Angkasa",
+      jobTitle: "Software Engineer",
+      url: "https://asaa.dev/",
+      image: "https://asaa.dev/avatar.jpeg",
+      sameAs: [LINKEDIN_URL, GITHUB_URL],
+    })}
+  />
   <Navigation>
     <main class="page">
       <header>

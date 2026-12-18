@@ -5,7 +5,10 @@ import sitemap from "@astrojs/sitemap";
 // https://astro.build/config
 export default defineConfig({
   site: "https://asaa.dev",
-  integrations: [sitemap()],
+  // /about has a noindex tag, so it stays out of the sitemap too
+  integrations: [
+    sitemap({ filter: (page) => !new URL(page).pathname.startsWith("/about") }),
+  ],
   output: "static",
   build: {
     inlineStylesheets: "always",
