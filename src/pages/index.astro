@@ -28,7 +28,8 @@ const icons = import.meta.glob<string>("/src/assets/stack/*.svg", {
 });
 
 // "Angkasa" means sky: on hover it rolls to "sky" and a picture of one
-const letters = (text: string, from = 0) => [...text].map((char, i) => ({ char, i: i + from }));
+const letters = (text: string, from = 0) =>
+  [...text].map((char, i) => ({ char, i: i + from }));
 const skyStyle = `--sky-day: url(${skyDay.src}); --sky-night: url(${skyNight.src})`;
 
 const featured = PROJECTS.filter((project) => project.highlight);
@@ -61,10 +62,21 @@ const stack = STACK.map(({ icon, label }) => {
           />
           <div>
             <h1 class="name" aria-label="Dimas Angkasa">
-              Dimas <span class="nm" aria-hidden="true" style={skyStyle}>
-                <span class="a">{letters("Angkasa").map(({ char, i }) => <span class="c" style={`--i:${i}`}>{char}</span>)}</span>
+              Dimas{" "}
+              <span class="nm" aria-hidden="true" style={skyStyle}>
+                <span class="a">
+                  {letters("Angkasa").map(({ char, i }) => (
+                    <span class="c" style={`--i:${i}`}>
+                      {char}
+                    </span>
+                  ))}
+                </span>
                 <span class="b">
-                  {letters("sky", 1).map(({ char, i }) => <span class="c" style={`--i:${i}`}>{char}</span>)}
+                  {letters("sky", 1).map(({ char, i }) => (
+                    <span class="c" style={`--i:${i}`}>
+                      {char}
+                    </span>
+                  ))}
                   <span class="c sky" style="--i:4"></span>
                 </span>
               </span>
@@ -79,49 +91,59 @@ const stack = STACK.map(({ icon, label }) => {
           tools.
         </p>
         <div class="actions">
-          <Button href={EMAIL_URL} primary>Email</Button>
+          <Button href={EMAIL_URL} primary>
+            Email
+          </Button>
           <Button href={LINKEDIN_URL}>LinkedIn</Button>
           <Button href={GITHUB_URL}>GitHub</Button>
         </div>
       </header>
 
-      <Section id="projects" color="orange" title="Projects" link={{ href: "/projects", label: "All projects" }}>
+      <Section
+        id="projects"
+        color="orange"
+        title="Projects"
+        link={{ href: "/projects", label: "All projects" }}
+      >
         <ul class="items cards">
-          {
-            featured.map((project, i) => (
-              <ProjectCard project={project} width={i === 0 ? 624 : 187} class={i === 0 ? "lead" : undefined} />
-            ))
-          }
+          {featured.map((project, i) => (
+            <ProjectCard
+              project={project}
+              width={i === 0 ? 624 : 187}
+              class={i === 0 ? "lead" : undefined}
+            />
+          ))}
         </ul>
       </Section>
 
-      <Section id="experience" color="blue" title="Experience" link={{ href: "/about", label: "More about me" }}>
+      <Section
+        id="experience"
+        color="blue"
+        title="Experience"
+        link={{ href: "/about", label: "More about me" }}
+      >
         <ul class="items">
-          {
-            experience.map((job) => (
-              <Row
-                title={job.company}
-                label={range(job.startDate, job.endDate)}
-                dialog={hasDetail(job) ? toSlug(job.company) : undefined}
-                logo={job.logoUrl}
-              >
-                <p class="meta">{job.roles[0].title}</p>
-              </Row>
-            ))
-          }
+          {experience.map((job) => (
+            <Row
+              title={job.company}
+              label={range(job.startDate, job.endDate)}
+              dialog={hasDetail(job) ? toSlug(job.company) : undefined}
+              logo={job.logoUrl}
+            >
+              <p class="meta">{job.roles[0].title}</p>
+            </Row>
+          ))}
         </ul>
       </Section>
 
       <Section id="stack" color="green" title="Stack">
         <ul class="stack">
-          {
-            stack.map(({ label, svg }) => (
-              <li>
-                <span class="icon" aria-hidden="true" set:html={svg} />
-                {label}
-              </li>
-            ))
-          }
+          {stack.map(({ label, svg }) => (
+            <li>
+              <span class="icon" aria-hidden="true" set:html={svg} />
+              {label}
+            </li>
+          ))}
         </ul>
       </Section>
 
@@ -131,7 +153,9 @@ const stack = STACK.map(({ icon, label }) => {
           an email or find me on LinkedIn.
         </p>
         <div class="actions">
-          <Button href={EMAIL_URL} primary>Email</Button>
+          <Button href={EMAIL_URL} primary>
+            Email
+          </Button>
           <Button href={LINKEDIN_URL}>LinkedIn</Button>
         </div>
       </Section>
@@ -139,8 +163,12 @@ const stack = STACK.map(({ icon, label }) => {
     <Footer />
   </Navigation>
 
-  {featured.map((project) => <ProjectDialog project={project} />)}
-  {EXPERIENCE.filter(hasDetail).map((job) => <JobDialog job={job} />)}
+  {featured.map((project) => (
+    <ProjectDialog project={project} />
+  ))}
+  {EXPERIENCE.filter(hasDetail).map((job) => (
+    <JobDialog job={job} />
+  ))}
   <HoverTip />
 </BaseLayout>
 
@@ -156,7 +184,8 @@ const stack = STACK.map(({ icon, label }) => {
     });
     // touch screens have no hover: a tap rolls it, another rolls it back
     name.addEventListener("click", (event) => {
-      if ((event as PointerEvent).pointerType !== "mouse") name.classList.toggle("on");
+      if ((event as PointerEvent).pointerType !== "mouse")
+        name.classList.toggle("on");
     });
   }
 </script>
@@ -230,7 +259,8 @@ const stack = STACK.map(({ icon, label }) => {
   }
   @media (prefers-reduced-motion: no-preference) {
     .c {
-      transition: translate 0.55s cubic-bezier(0.5, 0, 0, 1) calc(var(--i) * 22ms);
+      transition: translate 0.55s cubic-bezier(0.5, 0, 0, 1)
+        calc(var(--i) * 22ms);
     }
   }
   .job {

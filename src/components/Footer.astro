@@ -5,11 +5,25 @@ const label = "Back to Top";
 <footer>
   <p>&copy; Dimas Angkasa Nurindra {new Date().getFullYear()}</p>
   <button type="button" class="top" aria-label={label}>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
       <path d="m18 15-6-6-6 6"></path>
     </svg>
     <!-- rolls letter by letter on hover, like the buttons -->
-    <span class="roll" aria-hidden="true">{[...label].map((char, i) => <span class="c" style={`--i:${i}`}>{char}</span>)}</span>
+    <span class="roll" aria-hidden="true">
+      {[...label].map((char, i) => (
+        <span class="c" style={`--i:${i}`}>
+          {char}
+        </span>
+      ))}
+    </span>
   </button>
 </footer>
 
@@ -62,7 +76,8 @@ const label = "Back to Top";
   @media (prefers-reduced-motion: no-preference) {
     .c {
       text-shadow: 0 1.5em currentColor;
-      transition: translate 0.5s cubic-bezier(0.5, 0, 0, 1) calc(var(--i) * 18ms);
+      transition: translate 0.5s cubic-bezier(0.5, 0, 0, 1)
+        calc(var(--i) * 18ms);
     }
     @media (hover: hover) {
       .top:hover .c {
@@ -74,7 +89,9 @@ const label = "Back to Top";
 
 <script>
   document.querySelector("footer .top")?.addEventListener("click", () => {
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedMotion = matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
   });
 </script>

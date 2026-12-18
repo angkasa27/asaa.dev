@@ -74,7 +74,11 @@ export const EXPERIENCE: ExperienceItem[] = [
     startDate: "Jun 2020",
     endDate: "Mar 2025",
     roles: [
-      { title: "Frontend Developer", startDate: "Jul 2021", endDate: "Mar 2025" },
+      {
+        title: "Frontend Developer",
+        startDate: "Jul 2021",
+        endDate: "Mar 2025",
+      },
       {
         title: "Frontend Developer (Internship)",
         startDate: "Jun 2020",

@@ -48,14 +48,17 @@ const recognition = await Promise.all(
     .map(async (item) => {
       const images = (item.images ?? []).map((file) => {
         const image = awardImages[`/src/assets/awards/${file}`];
-        if (!image) throw new Error(`${item.title}: src/assets/awards/${file} not found`);
+        if (!image)
+          throw new Error(`${item.title}: src/assets/awards/${file} not found`);
         return image;
       });
       return {
         ...item,
         slug: toSlug(item.title),
         images,
-        preview: images[0] && (await getImage({ src: images[0], format: "webp", width: 640 })).src,
+        preview:
+          images[0] &&
+          (await getImage({ src: images[0], format: "webp", width: 640 })).src,
       };
     }),
 );
@@ -78,77 +81,88 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
           needs it: API integration, system design and deployment.
         </p>
         <div class="actions">
-          {hasCv && <Button href="/cv.pdf" primary download>Download CV ↓</Button>}
-          <Button href={EMAIL_URL} primary={!hasCv}>Email</Button>
+          {hasCv && (
+            <Button href="/cv.pdf" primary download>
+              Download CV ↓
+            </Button>
+          )}
+          <Button href={EMAIL_URL} primary={!hasCv}>
+            Email
+          </Button>
           <Button href={LINKEDIN_URL}>LinkedIn</Button>
         </div>
       </header>
 
       <Section id="experience" color="blue" title="Experience">
         <ul class="items">
-          {
-            experience.map((job) => (
-              <Row
-                title={job.company}
-                label={range(job.startDate, job.endDate)}
-                dialog={hasDetail(job) ? toSlug(job.company) : undefined}
-                logo={job.logoUrl}
-              >
-                <p class="meta">{job.roles[0].title}</p>
-                {job.summary && (
-                  <p class="summary">
-                    {emphasis(job.summary).map(({ part, bold }) => (bold ? <b>{part}</b> : part))}
-                  </p>
-                )}
-              </Row>
-            ))
-          }
+          {experience.map((job) => (
+            <Row
+              title={job.company}
+              label={range(job.startDate, job.endDate)}
+              dialog={hasDetail(job) ? toSlug(job.company) : undefined}
+              logo={job.logoUrl}
+            >
+              <p class="meta">{job.roles[0].title}</p>
+              {job.summary && (
+                <p class="summary">
+                  {emphasis(job.summary).map(({ part, bold }) =>
+                    bold ? <b>{part}</b> : part,
+                  )}
+                </p>
+              )}
+            </Row>
+          ))}
         </ul>
       </Section>
 
       <Section id="education" color="purple" title="Education">
         <ul class="items">
-          {
-            education.map((school) => (
-              <Row title={school.school} label={range(school.startDate, school.endDate)} logo={school.logoUrl}>
-                <p class="meta">
-                  {school.degree}
-                  {school.gpa && ` · GPA ${school.gpa}`}
-                </p>
-              </Row>
-            ))
-          }
+          {education.map((school) => (
+            <Row
+              title={school.school}
+              label={range(school.startDate, school.endDate)}
+              logo={school.logoUrl}
+            >
+              <p class="meta">
+                {school.degree}
+                {school.gpa && ` · GPA ${school.gpa}`}
+              </p>
+            </Row>
+          ))}
         </ul>
       </Section>
 
       <Section id="recognition" color="gold" title="Published & awards">
         <ul class="items">
-          {
-            recognition.map((item) => (
-              <Row title={item.title} label={item.date} dialog={item.slug} shot={item.preview}>
-                <p class="meta">{item.source}</p>
-              </Row>
-            ))
-          }
+          {recognition.map((item) => (
+            <Row
+              title={item.title}
+              label={item.date}
+              dialog={item.slug}
+              shot={item.preview}
+            >
+              <p class="meta">{item.source}</p>
+            </Row>
+          ))}
         </ul>
       </Section>
     </main>
     <Footer />
   </Navigation>
 
-  {EXPERIENCE.filter(hasDetail).map((job) => <JobDialog job={job} />)}
-  {
-    recognition.map((item) => (
-      <DetailDialog
-        slug={item.slug}
-        title={item.title}
-        short={`${item.source} · ${item.date}`}
-        long={item.description}
-        images={item.images}
-        links={[{ label: "Read paper", href: item.url }]}
-      />
-    ))
-  }
+  {EXPERIENCE.filter(hasDetail).map((job) => (
+    <JobDialog job={job} />
+  ))}
+  {recognition.map((item) => (
+    <DetailDialog
+      slug={item.slug}
+      title={item.title}
+      short={`${item.source} · ${item.date}`}
+      long={item.description}
+      images={item.images}
+      links={[{ label: "Read paper", href: item.url }]}
+    />
+  ))}
   <HoverTip />
 </BaseLayout>
 

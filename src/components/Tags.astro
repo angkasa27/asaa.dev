@@ -2,7 +2,11 @@
 const { tags } = Astro.props as { tags: string[] };
 ---
 
-<ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>
+<ul class="tags">
+  {tags.map((tag) => (
+    <li>{tag}</li>
+  ))}
+</ul>
 
 <style>
   .tags {

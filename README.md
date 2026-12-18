@@ -3,6 +3,7 @@
 A modern, interactive portfolio and personal website for Dimas Angkasa.
 
 ## Features
+
 - Built with **Astro** (TypeScript & Svelte)
 - Modular, component-based architecture
 - Responsive design with **Tailwind CSS v4**
@@ -27,6 +28,7 @@ A modern, interactive portfolio and personal website for Dimas Angkasa.
    ```
 
 ## Folder Structure
+
 - `src/pages/` — Astro pages (`index.astro`, `projects.astro`, `resume.astro`, `404.astro`)
 - `src/components/` — Reusable Astro and Svelte UI components
 - `src/layouts/` — Base layout (`BaseLayout.astro`)

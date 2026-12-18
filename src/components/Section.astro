@@ -15,7 +15,15 @@ const { id, title, color, link } = Astro.props;
 <section id={id} class={color} aria-labelledby={`${id}-title`}>
   <div class="head">
     <h2 id={`${id}-title`}>
-      <span class="mark" aria-hidden="true"><span><i></i><i></i><i></i><i></i></span></span>{title}
+      <span class="mark" aria-hidden="true">
+        <span>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+      </span>
+      {title}
     </h2>
     {link && <a href={link.href}>{link.label}</a>}
   </div>
@@ -103,7 +111,7 @@ const { id, title, color, link } = Astro.props;
   }
   .purple {
     --h: 294;
-    --l: 0.60;
+    --l: 0.6;
     --c: 0.21;
   }
   .gold {
@@ -121,7 +129,7 @@ const { id, title, color, link } = Astro.props;
     --c: 0.16;
   }
   :global(.dark) .blue {
-    --l: 0.70;
+    --l: 0.7;
     --c: 0.16;
   }
   :global(.dark) .green {
@@ -133,7 +141,7 @@ const { id, title, color, link } = Astro.props;
     --c: 0.18;
   }
   :global(.dark) .purple {
-    --l: 0.70;
+    --l: 0.7;
     --c: 0.17;
   }
   :global(.dark) .gold {

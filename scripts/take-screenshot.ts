@@ -3,7 +3,8 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 
-const artifactPath = "/Users/angkasa/.gemini/antigravity/brain/c6e52e2b-574e-4e73-9d4d-04c1be7c8539/resume_preview.png";
+const artifactPath =
+  "/Users/angkasa/.gemini/antigravity/brain/c6e52e2b-574e-4e73-9d4d-04c1be7c8539/resume_preview.png";
 const distDir = "/Users/angkasa/Projects/asaa.dev/dist";
 
 const mimeTypes: Record<string, string> = {
@@ -21,10 +22,12 @@ const server = http.createServer((req, res) => {
   let reqUrl = req.url || "/";
   if (reqUrl.endsWith("/")) reqUrl += "index.html";
   const filePath = path.join(distDir, reqUrl);
-  
+
   if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
     const ext = path.extname(filePath);
-    res.writeHead(200, { "Content-Type": mimeTypes[ext] || "application/octet-stream" });
+    res.writeHead(200, {
+      "Content-Type": mimeTypes[ext] || "application/octet-stream",
+    });
     fs.createReadStream(filePath).pipe(res);
   } else {
     res.writeHead(404);
@@ -42,7 +45,9 @@ const main = async () => {
     });
 
     try {
-      await page.goto("http://localhost:4321/resume/", { waitUntil: "networkidle" });
+      await page.goto("http://localhost:4321/resume/", {
+        waitUntil: "networkidle",
+      });
       await page.waitForTimeout(1000);
       await page.screenshot({ path: artifactPath, fullPage: true });
       console.log("Screenshot saved to", artifactPath);

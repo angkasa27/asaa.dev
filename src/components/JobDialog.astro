@@ -9,7 +9,10 @@ const { job } = Astro.props as { job: ExperienceItem };
 
 // one line per role; non-breaking spaces and a word joiner after the dash keep the dates together
 const roles = job.roles.map((role) => {
-  const dates = range(role.startDate ?? job.startDate, role.endDate ?? job.endDate);
+  const dates = range(
+    role.startDate ?? job.startDate,
+    role.endDate ?? job.endDate,
+  );
   return `${role.title}, ${dates.replaceAll(" ", "\u00a0").replace("-", "-\u2060")}`;
 });
 ---

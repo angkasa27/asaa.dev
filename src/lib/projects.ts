@@ -25,7 +25,10 @@ export const projectCover = ({ title, imageUrl }: Project) =>
 export const projectScreenshots = (project: Project) => {
   const extra = (project.screenshots ?? []).map((file) => {
     const image = find(file);
-    if (!image) throw new Error(`${project.title}: src/assets/projects/${file} not found`);
+    if (!image)
+      throw new Error(
+        `${project.title}: src/assets/projects/${file} not found`,
+      );
     return image;
   });
   const cover = projectCover(project);

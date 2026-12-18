@@ -1,4 +1,6 @@
-<div class="hover-tip" id="hover-tip" hidden><img alt="" /></div>
+<div class="hover-tip" id="hover-tip" hidden>
+  <img alt="" />
+</div>
 
 <script>
   // Desktop only: a card follows the mouse. Over [data-shot] it shows the
@@ -30,10 +32,13 @@
     };
 
     document.addEventListener("pointermove", (event) => {
-      if (event.pointerType !== "mouse" || !(event.target instanceof Element)) return hide();
+      if (event.pointerType !== "mouse" || !(event.target instanceof Element))
+        return hide();
 
       const shot = event.target.closest<HTMLElement>("[data-shot]");
-      const entry = shot ? null : event.target.closest<HTMLElement>("[data-logo]");
+      const entry = shot
+        ? null
+        : event.target.closest<HTMLElement>("[data-logo]");
 
       const src = shot?.dataset.shot ?? entry?.dataset.logo;
       if (!src) return hide();

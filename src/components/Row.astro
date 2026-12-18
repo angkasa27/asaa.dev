@@ -17,7 +17,13 @@ const { title, label, dialog, logo, shot } = Astro.props;
 <li class="item" data-logo={logo} data-shot={shot}>
   <div class="top">
     <h3>
-      {dialog ? <button type="button" data-dialog={dialog} aria-haspopup="dialog">{title}</button> : title}
+      {dialog ? (
+        <button type="button" data-dialog={dialog} aria-haspopup="dialog">
+          {title}
+        </button>
+      ) : (
+        title
+      )}
     </h3>
     {label && <span class="label">{label}</span>}
   </div>

@@ -20,66 +20,118 @@ interface Props {
   links?: { label: string; href?: string }[];
 }
 
-const { slug, title, short, long, points = [], tags = [], images = [], logo, links = [] } = Astro.props;
+const {
+  slug,
+  title,
+  short,
+  long,
+  points = [],
+  tags = [],
+  images = [],
+  logo,
+  links = [],
+} = Astro.props;
 const shownLinks = links.filter((link) => link.href);
 const sentence = (text: string) => text.replace(/\.$/, "") + ".";
 ---
 
-<dialog class="detail-dialog" id={slug} aria-labelledby={`${slug}-title`} tabindex="-1">
+<dialog
+  class="detail-dialog"
+  id={slug}
+  aria-labelledby={`${slug}-title`}
+  tabindex="-1"
+>
   <button class="close" type="button" data-close aria-label="Close">
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
       <path d="M3 3l10 10M13 3L3 13"></path>
     </svg>
   </button>
   <div class="body">
     <div class="view">
       <div class="main">
-        {logo && <Image class="logo" src={logo} alt={`${title} logo`} width={Math.min(logo.width, 1000)} format="webp" loading="lazy" />}
-        {images.length === 0 && !logo && <img class="empty" src="/logo.svg" alt="" loading="lazy" />}
-        {
-          images.map((shot, i) => (
-            <Image
-              src={shot}
-              alt={images.length > 1 ? `${title}, screenshot ${i + 1}` : `${title} screenshot`}
-              widths={[700, 1366]}
-              sizes="(max-width: 767px) 100vw, 70vw"
-              format="webp"
-              loading="lazy"
-              data-shot-index={i}
-              hidden={i > 0}
-            />
-          ))
-        }
+        {logo && (
+          <Image
+            class="logo"
+            src={logo}
+            alt={`${title} logo`}
+            width={Math.min(logo.width, 1000)}
+            format="webp"
+            loading="lazy"
+          />
+        )}
+        {images.length === 0 && !logo && (
+          <img class="empty" src="/logo.svg" alt="" loading="lazy" />
+        )}
+        {images.map((shot, i) => (
+          <Image
+            src={shot}
+            alt={
+              images.length > 1
+                ? `${title}, screenshot ${i + 1}`
+                : `${title} screenshot`
+            }
+            widths={[700, 1366]}
+            sizes="(max-width: 767px) 100vw, 70vw"
+            format="webp"
+            loading="lazy"
+            data-shot-index={i}
+            hidden={i > 0}
+          />
+        ))}
       </div>
-      {
-        images.length > 1 && (
-          <div class="thumbs">
-            {images.map((shot, i) => (
-              <button type="button" data-thumb={i} aria-label={`Screenshot ${i + 1}`} aria-current={i === 0 ? "true" : undefined}>
-                <Image src={shot} alt="" width={176} format="webp" loading="lazy" />
-              </button>
-            ))}
-          </div>
-        )
-      }
+      {images.length > 1 && (
+        <div class="thumbs">
+          {images.map((shot, i) => (
+            <button
+              type="button"
+              data-thumb={i}
+              aria-label={`Screenshot ${i + 1}`}
+              aria-current={i === 0 ? "true" : undefined}
+            >
+              <Image
+                src={shot}
+                alt=""
+                width={176}
+                format="webp"
+                loading="lazy"
+              />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
     <div class="text">
       <h2 id={`${slug}-title`}>{title}</h2>
       <div class="scroll">
         <p class="short">{short}</p>
         {long && <p class="long">{sentence(long)}</p>}
-        {points.length > 0 && <ul class="points">{points.map((point) => <li>{point}</li>)}</ul>}
+        {points.length > 0 && (
+          <ul class="points">
+            {points.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        )}
         {tags.length > 0 && <Tags tags={tags} />}
       </div>
-      {
-        shownLinks.length > 0 && (
-          <div class="links">
-            {shownLinks.map((link, i) => (
-              <Button href={link.href!} primary={i === shownLinks.length - 1}>{link.label}</Button>
-            ))}
-          </div>
-        )
-      }
+      {shownLinks.length > 0 && (
+        <div class="links">
+          {shownLinks.map((link, i) => (
+            <Button href={link.href!} primary={i === shownLinks.length - 1}>
+              {link.label}
+            </Button>
+          ))}
+        </div>
+      )}
     </div>
   </div>
 </dialog>
@@ -103,18 +155,25 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
     const opener = event.target.closest<HTMLElement>("[data-dialog]");
     if (opener?.dataset.dialog) return open(opener.dataset.dialog);
 
-    const dialog = event.target.closest<HTMLDialogElement>("dialog.detail-dialog");
+    const dialog = event.target.closest<HTMLDialogElement>(
+      "dialog.detail-dialog",
+    );
     if (!dialog) return;
 
     // a click on the dialog element itself is a click on the backdrop
-    if (event.target === dialog || event.target.closest("[data-close]")) return dialog.close();
+    if (event.target === dialog || event.target.closest("[data-close]"))
+      return dialog.close();
 
     const thumb = event.target.closest<HTMLElement>("[data-thumb]");
     if (!thumb) return;
-    dialog.querySelectorAll<HTMLElement>("[data-shot-index]").forEach((image) => {
-      image.hidden = image.dataset.shotIndex !== thumb.dataset.thumb;
-    });
-    dialog.querySelector("[data-thumb][aria-current]")?.removeAttribute("aria-current");
+    dialog
+      .querySelectorAll<HTMLElement>("[data-shot-index]")
+      .forEach((image) => {
+        image.hidden = image.dataset.shotIndex !== thumb.dataset.thumb;
+      });
+    dialog
+      .querySelector("[data-thumb][aria-current]")
+      ?.removeAttribute("aria-current");
     thumb.setAttribute("aria-current", "true");
   });
 

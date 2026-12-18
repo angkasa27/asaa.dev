@@ -25,7 +25,15 @@ const cover = projectCover(project);
       format="webp"
     />
   )}
-  <h3><button type="button" data-dialog={toSlug(project.title)} aria-haspopup="dialog">{project.title}</button></h3>
+  <h3>
+    <button
+      type="button"
+      data-dialog={toSlug(project.title)}
+      aria-haspopup="dialog"
+    >
+      {project.title}
+    </button>
+  </h3>
   <p class="meta">{project.description}</p>
   <Tags tags={project.tags} />
 </li>

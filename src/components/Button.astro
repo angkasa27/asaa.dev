@@ -110,7 +110,8 @@ const letters = (text: string) => [...text].map((char, i) => ({ char, i }));
         if ("out" in button.dataset) return; // already rolling back
         if (!("copied" in button.dataset)) {
           // the address shows while the mouse is on it: that is what rolls up
-          const over = button.matches(":hover") && matchMedia("(hover: hover)").matches;
+          const over =
+            button.matches(":hover") && matchMedia("(hover: hover)").matches;
           if (over) button.dataset.over = "";
           button.dataset.copied = "";
         }
