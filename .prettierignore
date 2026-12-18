@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+public
+# skills copied from elsewhere, tracked by skills-lock.json
+.agent
+.agents
+skills-lock.json
+# browser test output, not part of the site
+.playwright-mcp
