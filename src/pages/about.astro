@@ -165,6 +165,7 @@ const hasCv = fs.existsSync(path.join(process.cwd(), "public", "cv.pdf"));
         short={`${item.source} · ${item.date}`}
         long={item.description}
         images={item.images}
+        imageName="image"
         links={[{ label: "Read paper", href: item.url }]}
       />
     ))}

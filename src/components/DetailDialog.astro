@@ -16,6 +16,8 @@ interface Props {
   points?: string[];
   tags?: string[];
   images?: ImageMetadata[];
+  /** what the images are, for their alt text */
+  imageName?: string;
   /** shown whole on white, for dialogs without screenshots */
   logo?: ImageMetadata;
   /** links without an href are left out; the last one is the primary button */
@@ -31,6 +33,7 @@ const {
   points = [],
   tags = [],
   images = [],
+  imageName = "screenshot",
   logo,
   links = [],
 } = Astro.props;
@@ -87,8 +90,8 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
               src={shot}
               alt={
                 images.length > 1
-                  ? `${title}, screenshot ${i + 1}`
-                  : `${title} screenshot`
+                  ? `${title}, ${imageName} ${i + 1}`
+                  : `${title} ${imageName}`
               }
               widths={[700, 1366, 2732]}
               sizes="(max-width: 767px) 100vw, 70vw"
@@ -105,7 +108,7 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
               <button
                 type="button"
                 data-thumb={i}
-                aria-label={`Screenshot ${i + 1}`}
+                aria-label={`${imageName[0].toUpperCase()}${imageName.slice(1)} ${i + 1}`}
                 aria-current={i === 0 ? "true" : undefined}
               >
                 <Image
