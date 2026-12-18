@@ -10,6 +10,9 @@
 
   if (tip && img) {
     const hide = () => (tip.hidden = true);
+    const loaded = () => delete img.dataset.loading;
+    img.addEventListener("load", loaded);
+    img.addEventListener("error", loaded);
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
     // the card eases towards the mouse: same speed on 60 and 120 Hz screens
@@ -44,7 +47,11 @@
       if (!src) return hide();
 
       tip.dataset.kind = shot ? "shot" : "logo";
-      if (img.getAttribute("src") !== src) img.src = src;
+      if (img.getAttribute("src") !== src) {
+        img.dataset.loading = ""; // fades in once loaded, see globals.css
+        img.src = src;
+        if (img.complete) delete img.dataset.loading;
+      }
       mouse.x = event.clientX;
       mouse.y = event.clientY;
       if (tip.hidden || reducedMotion.matches) {
@@ -99,6 +106,7 @@
   .hover-tip[data-kind="shot"] {
     width: 320px;
     height: 180px;
+    background: var(--soft);
   }
   .hover-tip[data-kind="shot"] img {
     padding: 0;

@@ -202,8 +202,10 @@ img[data-preview] {
   background-size: cover;
   background-position: top;
 }
+/* the blur stays inside the image's rounded box instead of spreading past it */
 img[data-loading] {
   filter: blur(12px);
+  clip-path: inset(0 round 10px);
 }
 img[data-loading]:not([data-preview]) {
   opacity: 0;

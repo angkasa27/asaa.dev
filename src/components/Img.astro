@@ -1,0 +1,28 @@
+---
+// Astro's <Image>, plus a blurred low-res preview while it loads. Every <Image>
+// option passes through (widths, sizes, priority, class, ...). The preview is a
+// 24px copy inlined as the background, see lib/placeholder.ts and globals.css.
+// To fit the preview like the image, set background-size and background-position
+// in the image's CSS: by default it covers the box, from the top.
+import { Image } from "astro:assets";
+import type { ComponentProps } from "astro/types";
+import type { ImageMetadata } from "astro";
+import { placeholder } from "@/lib/placeholder";
+
+type Props = ComponentProps<typeof Image> & {
+  /** false for no preview: the image only fades in */
+  preview?: boolean;
+};
+
+const { preview = true, style, ...rest } = Astro.props;
+const isMetadata = (src: unknown): src is ImageMetadata =>
+  typeof src === "object" && src !== null && "src" in src && "width" in src;
+const url =
+  preview && isMetadata(rest.src) ? await placeholder(rest.src) : undefined;
+---
+
+<Image
+  {...rest}
+  data-preview={url ? "" : undefined}
+  style={url ? `background-image:url(${url});${style ?? ""}` : style}
+/>

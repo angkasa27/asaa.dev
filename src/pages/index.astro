@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import Img from "../components/Img.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navigation from "../components/navigation/Navigation.astro";
 import Footer from "../components/Footer.astro";
@@ -64,7 +64,7 @@ const stack = STACK.map(({ icon, label }) => {
     <main class="page">
       <header>
         <div class="id">
-          <Image
+          <Img
             src={avatar}
             alt=""
             width={112}
@@ -212,6 +212,7 @@ const stack = STACK.map(({ icon, label }) => {
     width: 112px;
     height: 112px;
     border-radius: 10px;
+    background-color: var(--soft);
   }
   .id h1 {
     margin-bottom: 4px;

@@ -1,6 +1,6 @@
 ---
-import { Image } from "astro:assets";
 import DetailDialog from "./DetailDialog.astro";
+import Img from "./Img.astro";
 import ProjectCard from "./ProjectCard.astro";
 import type { ExperienceItem } from "@/constants/resume";
 import { PROJECTS } from "@/constants/projects";
@@ -18,7 +18,7 @@ const projects = PROJECTS.filter((project) =>
 <DetailDialog slug={slug} title={job.company}>
   <div class="job">
     {logo && (
-      <Image
+      <Img
         class="logo"
         src={logo}
         alt={`${job.company} logo`}
@@ -85,7 +85,7 @@ const projects = PROJECTS.filter((project) =>
     object-fit: contain;
     border: 1px solid var(--border);
     border-radius: 10px;
-    background: #fff;
+    background: #fff no-repeat center / contain content-box;
   }
   h2 {
     margin-top: 16px;

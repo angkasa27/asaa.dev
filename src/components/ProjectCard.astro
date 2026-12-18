@@ -1,9 +1,8 @@
 ---
-import { Image } from "astro:assets";
+import Img from "./Img.astro";
 import Tags from "./Tags.astro";
 import type { Project } from "@/constants/projects";
 import { projectCover, toSlug } from "@/lib/projects";
-import { placeholder } from "@/lib/placeholder";
 
 interface Props {
   project: Project;
@@ -18,21 +17,18 @@ interface Props {
 
 const { project, width, class: className, href, priority } = Astro.props;
 const cover = projectCover(project);
-const preview = cover && (await placeholder(cover));
 ---
 
 <li class:list={["item", className]}>
   {cover && (
     <div class="shot">
-      <Image
+      <Img
         src={cover}
         alt=""
         widths={[400, 820, 1250]}
         sizes={`(max-width: 639px) 100vw, ${width}px`}
         format="webp"
         priority={priority}
-        data-preview
-        style={`background-image:url(${preview})`}
       />
     </div>
   )}

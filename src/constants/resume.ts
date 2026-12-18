@@ -166,12 +166,12 @@ export const RECOGNITION: RecognitionItem[] = [
     description:
       "Three of them were national. HIEDESCOM 2K19 and 2K20 were at Universitas Airlangga, and UNIPRO V was at Universitas Kanjuruhan Malang. The fourth was a regional competition at Institut Asia Malang.",
     images: [
-      "hiedescom-2019.jpg",
       "hiedescom-2020-certificate.jpg",
-      "unipro-2019.jpg",
+      "hiedescom-2019.jpg",
       "unipro-2019-certificate.jpg",
-      "asia-2020.jpg",
+      "unipro-2019.jpg",
       "asia-2020-certificate.jpg",
+      "asia-2020.jpg",
     ],
   },
 ];

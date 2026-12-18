@@ -1,9 +1,8 @@
 ---
-import { Image } from "astro:assets";
+import Img from "./Img.astro";
 import type { ImageMetadata } from "astro";
 import Button from "./Button.astro";
 import Tags from "./Tags.astro";
-import { placeholder } from "@/lib/placeholder";
 
 interface Props {
   slug: string;
@@ -39,7 +38,6 @@ const {
   links = [],
 } = Astro.props;
 const shownLinks = links.filter((link) => link.href);
-const previews = await Promise.all(images.map(placeholder));
 // own content in the slot: a smaller dialog with one column and no screenshots
 const compact = Astro.slots.has("default");
 const sentence = (text: string) => text.replace(/\.$/, "") + ".";
@@ -75,7 +73,7 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
       <div class="view">
         <div class="main">
           {logo && (
-            <Image
+            <Img
               class="logo"
               src={logo}
               alt={`${title} logo`}
@@ -88,7 +86,7 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
             <img class="empty" src="/logo.svg" alt="" loading="lazy" />
           )}
           {images.map((shot, i) => (
-            <Image
+            <Img
               src={shot}
               alt={
                 images.length > 1
@@ -100,8 +98,6 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
               format="webp"
               loading="lazy"
               data-shot-index={i}
-              data-preview
-              style={`background-image:url(${previews[i]})`}
               hidden={i > 0}
             />
           ))}
@@ -115,7 +111,7 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
                 aria-label={`${imageName[0].toUpperCase()}${imageName.slice(1)} ${i + 1}`}
                 aria-current={i === 0 ? "true" : undefined}
               >
-                <Image
+                <Img
                   src={shot}
                   alt=""
                   width={176}
@@ -371,16 +367,22 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
   .view img[hidden] {
     display: none;
   }
+  /* the thumbnails shrink to fit when there are many, so they never push the
+     dialog wider than the screen */
   .thumbs {
     display: flex;
+    justify-content: center;
     gap: 8px;
+    width: 100%;
   }
   .thumbs button {
-    width: 88px;
+    flex: 0 1 88px;
+    min-width: 0;
     aspect-ratio: 16 / 9;
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 6px;
+    background: var(--soft);
     opacity: 0.5;
     cursor: pointer;
   }
@@ -484,10 +486,10 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
       width: 100%;
     }
     .thumbs {
-      align-self: flex-start;
+      justify-content: flex-start;
     }
     .thumbs button {
-      width: 64px;
+      flex-basis: 64px;
     }
     .text {
       display: block;
