@@ -13,7 +13,8 @@
     "deploy": "pnpm build && wrangler pages deploy ./dist --project-name asaa-dev",
     "screenshots": "tsx scripts/generate-screenshots.ts",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prepare": "simple-git-hooks"
   },
   "dependencies": {
     "astro": "^7.1.4",
@@ -23,13 +24,21 @@
     "@astrojs/check": "^0.9.10",
     "@astrojs/sitemap": "^3.7.3",
     "@tailwindcss/postcss": "^4.3.3",
+    "lint-staged": "^17.7.0",
     "playwright": "^1.62.0",
     "postcss": "^8.5.23",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "sharp": "^0.34.5",
+    "simple-git-hooks": "^2.14.0",
     "tsx": "^4.23.1",
     "typescript": "^5.9.3",
     "wrangler": "^4.114.0"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm exec lint-staged"
+  },
+  "lint-staged": {
+    "*": "prettier --write --ignore-unknown"
   }
 }
