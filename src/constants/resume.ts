@@ -129,7 +129,7 @@ export const EDUCATION: EducationItem[] = [
   {
     school: "Binus University",
     logo: "binus.png",
-    degree: "Bachelor of Information Systems",
+    degree: "Bachelor of Information Systems, online",
     startDate: "Aug 2021",
     endDate: "Aug 2025",
     gpa: "3.83",
@@ -137,7 +137,7 @@ export const EDUCATION: EducationItem[] = [
   {
     school: "SMK Telkom Malang",
     logo: "moklet.png",
-    degree: "Software Engineering (RPL)",
+    degree: "Vocational high school, software engineering",
     startDate: "Jul 2018",
     endDate: "Jun 2021",
   },
@@ -150,7 +150,8 @@ export const RECOGNITION: RecognitionItem[] = [
     url: "https://ieeexplore.ieee.org/document/11265385",
     date: "2025",
     description:
-      "Co-authored a usability study evaluating an AI-based interview platform using SUS and Concurrent Think Aloud with 100 survey respondents and 30 task-based participants.",
+      "My team's final year thesis at Binus, which we also wrote up as this paper. We tested how easy wawancara.ai, an AI interview platform from a small Indonesian startup, is for job seekers to use. 100 people filled in the System Usability Scale survey, and 30 people did tasks while saying their thoughts out loud.",
+    images: ["paper-first-page.jpg", "thesis-cover.jpg"],
   },
   {
     title: "1st Non-Academic Best Graduate",
@@ -158,10 +159,18 @@ export const RECOGNITION: RecognitionItem[] = [
     date: "2021",
   },
   {
-    title: "4× first place in web design competitions",
+    title: "First place in 4 web design competitions",
     source: "HIEDESCOM 2K19 and 2K20, UNIPRO V, Institut Asia Malang",
     date: "2019 - 2020",
     description:
-      "1st place in the national web design competitions HIEDESCOM 2K19 and 2K20 (Universitas Airlangga) and UNIPRO V (Universitas Kanjuruhan Malang), and in the regional competition at Institut Asia Malang.",
+      "Three of them were national. HIEDESCOM 2K19 and 2K20 were at Universitas Airlangga, and UNIPRO V was at Universitas Kanjuruhan Malang. The fourth was a regional competition at Institut Asia Malang.",
+    images: [
+      "hiedescom-2019.jpg",
+      "hiedescom-2020-certificate.jpg",
+      "unipro-2019.jpg",
+      "unipro-2019-certificate.jpg",
+      "asia-2020.jpg",
+      "asia-2020-certificate.jpg",
+    ],
   },
 ];
