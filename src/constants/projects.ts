@@ -3,6 +3,10 @@ export interface Project {
   description: string;
   contribution: string;
   tags: string[];
+  /** when it was built, e.g. "2026" or "2025 - 2026" */
+  year?: string;
+  /** whose project it was */
+  role?: "Personal" | "Client" | "Volunteer" | "Team" | "Work";
   projectUrl?: string;
   githubUrl?: string;
   highlight: boolean;
@@ -14,52 +18,71 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     title: "Madiun Runners",
+    screenshots: [
+      "madiun-runners-2.jpg",
+      "madiun-runners-3.jpg",
+      "madiun-runners-4.jpg",
+    ],
     description:
-      "A community website for runners in Madiun, Indonesia, providing event information, schedules, and contact details",
+      "The website of Madiun Runners, a running community in Madiun, East Java. It lists the club's weekly runs, special events and partners.",
     contribution:
-      "Designed and developed a community website that aggregates running events, schedules, and contact information, with an admin interface for managing content and auto-scraping events from social media",
-    tags: ["Community Website", "Event Aggregator"],
+      "The club has three free runs every week. Most members check the site on their phones, so it opens with the next runs and where they meet, and a month calendar holds everything else. Every event or pre-order can get its own page in its own color, with an address short enough for a poster. The look is a sticker board, with die-cut stickers on cream dotted paper. The club's team updates runs, events and stickers in an admin, and can download a QR code for any page. A scraper reads new posts on the club's Instagram with Gemini and suggests them as events, so the team only approves them.",
+    tags: ["Community Website", "Event Calendar"],
+    year: "2026",
+    role: "Volunteer",
     projectUrl: "https://madiunrunners.id/",
     highlight: true,
   },
   {
     title: "Nasab",
+    screenshots: ["nasab-2.jpg", "nasab-3.jpg", "nasab-4.jpg"],
     description:
-      "An open-source family tree app that shows who your mahram are and works out each heir's share of waris under faraid, with the reasons.",
+      "A family tree app that shows who your mahram are and how an estate is shared under faraid, with the reasons. It works in Indonesian and English.",
     contribution:
-      "Designed and built a visual family tree editor with a mahram checker and a faraid inheritance calculator that explains every share, running fully in the browser so each family's data stays on their own device",
+      "In Islam, mahram are the relatives you may not marry, and faraid is the law that sets each heir's share of an estate. Both depend on how people are related, which is hard to work out in a big family. In Nasab, you build the tree by adding parents, siblings, spouses and children around each person, and the layout arranges itself. Pick someone, and their mahram are marked on the tree, each with its reason. Pick who died, and every heir's share shows on their card, with who is blocked and by whom. The rules follow either the Syafi'i school or Indonesia's Compilation of Islamic Law. The tree stays in the browser without an account, and it exports as an image, a PDF or a JSON backup.",
     tags: ["Family Tree", "Islamic Inheritance"],
+    year: "2026",
+    role: "Personal",
     projectUrl: "https://nasab.asaa.dev/",
     githubUrl: "https://github.com/angkasa27/nasab",
     highlight: false,
   },
   {
     title: "SUAL",
+    screenshots: ["sual-2.jpg", "sual-3.jpg", "sual-4.jpg", "sual-5.jpg"],
     description:
-      "A digital knowledge-based platform for anyone to ask questions, search for answers, and find references from various fields.",
+      "A Q&A app for majelis ta'lim, Islamic study gatherings in Indonesia. Students send their questions to the teacher from their phones, and the answers stay online after the session.",
     contribution:
-      "Designed and developed a knowledge-sharing platform that enables users to ask questions, provide answers, and explore curated content across multiple domains, fostering a collaborative learning environment",
-    tags: ["Q&A Platform", "Community Learning"],
+      "In a majelis ta'lim, students usually write questions on paper and pass them forward to the teacher, the syaikh. That takes time out of a short Q&A, and the questions the session runs out of time for are lost. In SUAL, students send questions from their phones, from the room or while watching the livestream. The syaikh reads them full-screen, one at a time, after an admin approves them. Answers show publicly under each question, and questions left open can be answered later, from home. When the session is recorded on YouTube, the app makes a transcript, and Gemini finds the answer to each question in it for an admin to check.",
+    tags: ["Q&A App", "Islamic Study"],
+    year: "2026",
+    role: "Personal",
     projectUrl: "https://sual.online/",
     highlight: false,
   },
   {
     title: "Kartu.me",
+    screenshots: ["kartu-me-2.jpg", "kartu-me-3.jpg", "kartu-me-4.jpg"],
     description:
-      "Just-works, easy-to-use yet highly customizable link-in-bio platform",
+      "A personal page builder. People pick blocks such as links, contacts, a gallery, their work or a CV, and publish the page at kartu.me with their own name.",
     contribution:
-      "Designed and built a link-in-bio platform that balances simplicity and customization, allowing users to create personalized landing pages with ease while offering flexible design options to suit individual branding needs",
-    tags: ["Link-in-Bio", "Personal Branding"],
+      "Kartu.me began as a link-in-bio and grew into a small personal page for people who don't want to build a website. A page is a stack of blocks, such as links, social profiles, text, photos, work and a CV, in any order. The owner sets the colors, font, button corners and background texture. Visitors can save the owner's phone number and email to their contacts in one tap. Every page gets a short address and a QR code, to send in a chat or print on a menu. Owners see views and clicks in their own analytics, which use no cookies, so the page needs no cookie banner.",
+    tags: ["Personal Page", "Page Builder"],
+    year: "2026",
+    role: "Personal",
     projectUrl: "https://kartu.me/",
     highlight: false,
   },
   {
     title: "Resummme",
+    screenshots: ["resummme-2.jpg", "resummme-3.jpg", "resummme-4.jpg"],
     description:
-      "A free, open-source, professional, ATS-friendly resumes editor with live preview and AI-powered writing assistance",
+      "A free, open-source resume editor. You write once, see the page as you type, and export a PDF without an account.",
     contribution:
-      "Designed and developed a resume editor that combines user-friendly design controls with powerful AI features, enabling users to craft tailored resumes with real-time feedback, AI-driven content improvement, and high-fidelity PDF export, all without needing an account",
-    tags: ["Resume Builder", "Document Editor", "Productivity"],
+      "Resummme is a resume editor that runs in the browser. Form fields sit on the left and the actual page on the right, updating as you type, with no save button. There are 58 templates on 25 layouts, and switching between them keeps every word. The user sets the font, accent color, spacing, margins and paper size, including A4 and Letter. Gemini can read an old resume PDF into the fields, rewrite a bullet point, and score the resume against a job description for applicant tracking systems. The resume stays in the browser unless the user asks for the AI or the PDF export. The code is open under the AGPL license.",
+    tags: ["Resume Builder", "Document Editor"],
+    year: "2026",
+    role: "Personal",
     projectUrl: "https://resummme.asaa.dev/",
     githubUrl: "https://github.com/angkasa27/resummme",
     highlight: true,
@@ -77,44 +100,75 @@ export const PROJECTS: Project[] = [
   // },
   {
     title: "Fighter Den Iswahjudi",
-    description: "Marketing website for a gym at Iswahjudi Air Force Base",
+    screenshots: [
+      "fighter-den-iswahjudi-2.jpg",
+      "fighter-den-iswahjudi-3.jpg",
+      "fighter-den-iswahjudi-4.jpg",
+    ],
+    description:
+      "The website of Fighter Den, a gym at Iswahjudi Air Force Base in East Java. Visitors can compare memberships and register online.",
     contribution:
-      "Designed and developed a responsive site that packages memberships, facilities, schedules, and contact flows into a clearer visitor journey and a stronger online presence",
-    tags: ["Marketing Website", "Motion Design"],
+      "The landing page covers the facilities, equipment, schedule, location and common questions, with scroll animations made with Motion. The memberships go from a daily pass to an annual pass, with a lower price for members from the air force base. The registration form checks every field and uses reCAPTCHA to stop bots. Each sign-up goes into a Google Sheet, so the gym's staff need no admin panel. The animations turn off for visitors who ask for reduced motion.",
+    tags: ["Gym Website", "Online Registration"],
+    year: "2026",
+    role: "Client",
     highlight: true,
     projectUrl: "https://fighterden.id/",
     imageUrl: "/projects/fighter-den-iswahjudi.jpg",
   },
   {
     title: "Dwipatelco Corporate Website",
+    screenshots: [
+      "dwipatelco-corporate-website-2.jpg",
+      "dwipatelco-corporate-website-3.jpg",
+      "dwipatelco-corporate-website-4.jpg",
+      "dwipatelco-corporate-website-5.jpg",
+    ],
     description:
-      "Corporate website for a telecom infrastructure company specializing in fiber optic and tower projects",
+      "The company website of Dwipantara Media Telematika, a telecom infrastructure company that builds fiber optic networks across Indonesia.",
     contribution:
-      "Rebuilt the company’s public web presence from the ground up, improving how services, company information, vendor flows, and contact entry points are presented to prospects and partners",
-    tags: ["Corporate Website", "B2B", "Lead Capture"],
+      "Before this, Dwipa's website had only a title, a short company description and contact details. The new home page covers its services, its coverage across Indonesia, its clients and its certifications. Vendors who want to work with Dwipa are sent to its registration form, and job openings have their own careers page. Messages from the contact form go to the company's inbox through Resend. The first version was a React app. Later I moved it to SvelteKit, which renders each page on the server and sends less JavaScript, so pages load faster. In its first 3 months, the site had 4,800 search impressions and 149 clicks, and it scored 91, 93, 100 and 100 in Lighthouse.",
+    tags: ["Corporate Website", "Telecom"],
+    year: "2025 - 2026",
+    role: "Work",
     projectUrl: "https://dwipatelco.co.id/",
     highlight: false,
     imageUrl: "/projects/dwipatelco-corporate-website.jpg",
   },
   {
     title: "MokletDev Community Showcase",
+    screenshots: [
+      "moklet-dev-community-showcase-2.jpg",
+      "moklet-dev-community-showcase-3.jpg",
+      "moklet-dev-community-showcase-4.jpg",
+    ],
     description:
-      "Community website that showcases GitHub projects from students, teachers, and alumni of SMK Telkom Malang",
+      "The website of MokletDev, the developer community of SMK Telkom Malang. It lists the projects that students, teachers and alumni publish on GitHub.",
     contribution:
-      "Built a browsable project showcase that aggregates repositories through the GitHub API, making community work easier to explore and discover",
-    tags: ["Community Platform", "GitHub API"],
+      "MokletDev is the developer community of SMK Telkom Malang, a vocational high school, and its members publish their projects in one GitHub organization. The site pulls those repositories through the GitHub API and stores them in a database, instead of calling GitHub on every visit. Visitors can search the projects and filter them by programming language, and each one shows its topics, stars and last update. I first built the site in 2022 as an alumnus, after graduating in 2021, and rebuilt it in 2025.",
+    tags: ["Community Website", "GitHub API"],
+    year: "2022 - 2025",
+    role: "Volunteer",
     projectUrl: "https://dev.moklet.org/",
     githubUrl: "https://github.com/mokletdev/mokletdev",
     highlight: false,
-    imageUrl: "/projects/moklet-dev-community-showcase.png",
+    imageUrl: "/projects/moklet-dev-community-showcase.jpg",
   },
   {
     title: "Timotius Muliawan Portfolio",
-    description: "Interactive portfolio website for a product designer",
+    screenshots: [
+      "timotius-muliawan-portfolio-2.jpg",
+      "timotius-muliawan-portfolio-3.jpg",
+      "timotius-muliawan-portfolio-4.jpg",
+      "timotius-muliawan-portfolio-5.jpg",
+    ],
+    description:
+      "The portfolio of Timotius Muliawan, a product designer. It shows the designer's case studies, clients and services, and takes project inquiries.",
     contribution:
-      "Crafted a motion-driven portfolio experience with structured case-study storytelling and polished responsive layouts to better communicate the designer’s work and personality",
-    // tags: ["Portfolio Website", "Motion Design", "Case Studies"],
+      "Timotius designed the pages, and I turned the design into a Next.js site. Each project in the work section opens a case study page with its own story and images. The site also has a client list, a workflow, testimonials and a playground of smaller designs that scrolls sideways. Visitors send inquiries through a form that uses reCAPTCHA and saves each message to Firebase. Headings, cards and the menu animate with Motion.",
     tags: ["Portfolio Website", "Motion Design"],
+    year: "2025",
+    role: "Client",
     projectUrl: "https://www.timotiusmuliawan.com/",
     highlight: true,
     imageUrl: "/projects/timotius-muliawan-portfolio.jpg",
@@ -133,11 +187,14 @@ export const PROJECTS: Project[] = [
   // },
   {
     title: "Visual JSON Schema Editor",
+    screenshots: ["visual-json-schema-editor-2.jpg"],
     description:
-      "Browser-based tool for building, editing, and validating JSON Schema visually",
+      "A visual editor for JSON Schema. You build the schema as a tree of fields and copy the finished JSON.",
     contribution:
-      "Built a structured editor with recursive schema controls, import/export, and live synchronization to make complex schema authoring more approachable than editing raw JSON by hand",
-    tags: ["Developer Tool", "Interactive UI", "JSON Schema"],
+      "JSON Schema describes the shape of JSON data, such as the fields an API expects and their types. Writing it by hand gets hard once objects nest inside arrays. In this editor, you add fields to a tree and set each one's rules, such as minimum and maximum values, patterns, allowed values and unique items. The JSON next to the tree updates as you edit. You can import an existing schema, or paste plain JSON data and get a schema made from it. The finished schema can be copied or downloaded. The first version in 2025 was inspired by json-schema-editor-antd, and in 2026 I rewrote it from scratch.",
+    tags: ["Developer Tool", "JSON Schema"],
+    year: "2025 - 2026",
+    role: "Personal",
     projectUrl: "https://json-schema-editor.asaa.dev/",
     githubUrl: "https://github.com/angkasa27/json-schema-editor",
     highlight: false,
@@ -145,22 +202,32 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "neuCentrIX Corporate Website",
+    screenshots: [
+      "neucentrix-corporate-website-2.jpg",
+      "neucentrix-corporate-website-3.jpg",
+      "neucentrix-corporate-website-4.jpg",
+    ],
     description:
-      "Corporate landing pages for Telkom’s data center and digital infrastructure brand",
+      "The website of neuCentrIX, Telkom Indonesia's data center brand, with data centers in 17 cities across Indonesia.",
     contribution:
-      "Built landing pages that translate enterprise service offerings, certifications, and nationwide coverage into a clearer digital experience for prospective customers",
-    tags: ["Enterprise Website", "Corporate Landing Page"],
+      "Before this, neuCentrIX had a website built on an old template. I was the frontend developer in the team that rebuilt it with Next.js. All the content comes from a CMS, including services, locations, certifications and insight articles, so changing a page needs no developer. I also handled the SEO, such as each page's title, description and the sitemap.",
+    tags: ["Corporate Website", "Data Center"],
+    year: "2024",
+    role: "Work",
     projectUrl: "https://neucentrix.telkom.co.id/en/",
     highlight: false,
     imageUrl: "/projects/neucentrix-corporate-website.jpg",
   },
   {
     title: "Eid Mubarak Digital Card",
+    screenshots: ["eid-mubarak-digital-card-2.jpg"],
     description:
-      "Interactive digital greeting card created for Eid al-Fitr celebrations",
+      "A site for making your own Eid greeting page. You pick a theme, write a message, and share the link with family and friends.",
     contribution:
-      "Designed and built a lightweight celebratory web experience focused on visual presentation, festive interaction, and shareable seasonal messaging",
-    tags: ["Interactive Web", "Seasonal Project", "Frontend"],
+      "People sign up, choose one of six themes and write their greeting, and the site gives the greeting its own page. Each page comes with a QR code and a button to share it on WhatsApp. Visitors can leave comments under a greeting, and the owner can delete them. I made it for Eid al-Fitr in 2023 with Next.js.",
+    tags: ["Greeting Card", "Seasonal Project"],
+    year: "2023",
+    role: "Personal",
     projectUrl: "https://eid-mubarak-project.vercel.app/",
     githubUrl: "https://github.com/angkasa27/eid-mubarak-project",
     highlight: false,
@@ -168,11 +235,14 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "MyComplaint",
+    screenshots: ["mycomplaint-2.jpg"],
     description:
-      "Digital reporting platform created as a final vocational school project",
+      "A complaint reporting system, made as my final task at vocational school.",
     contribution:
-      "Designed and developed a web-based complaint and reporting system, helping communicate the product’s purpose and workflow more clearly",
-    tags: ["Digital Reporting", "Student Project"],
+      "MyComplaint was my final task at SMK Telkom Malang in 2021. People submit complaints, and an admin dashboard tracks them. I built the frontend with React and Tailwind. I also worked on the Node.js backend, with help from others.",
+    tags: ["Reporting System", "Student Project"],
+    year: "2021",
+    role: "Personal",
     projectUrl: "https://angkasa27.github.io/react-tailwind-mycomplaint/",
     githubUrl:
       "https://github.com/angkasa27/react-tailwind-mycomplaint-dashboard",
