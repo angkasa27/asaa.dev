@@ -106,13 +106,9 @@ const stack = STACK.map(({ icon, label }) => {
         title="Projects"
         link={{ href: "/projects", label: "All projects" }}
       >
-        <ul class="items cards">
-          {featured.map((project, i) => (
-            <ProjectCard
-              project={project}
-              width={i === 0 ? 624 : 187}
-              class={i === 0 ? "lead" : undefined}
-            />
+        <ul class="items featured">
+          {featured.map((project) => (
+            <ProjectCard project={project} width={296} />
           ))}
         </ul>
       </Section>
@@ -269,15 +265,6 @@ const stack = STACK.map(({ icon, label }) => {
     color: var(--muted-foreground);
   }
 
-  /* one large card, three small ones under it */
-  .page .cards {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px 32px;
-  }
-  .cards > :global(.lead) {
-    grid-column: 1 / -1;
-  }
-
   .stack {
     display: flex;
     flex-wrap: wrap;
@@ -318,10 +305,6 @@ const stack = STACK.map(({ icon, label }) => {
     .id {
       flex-direction: column;
       align-items: flex-start;
-    }
-    .page .cards {
-      grid-template-columns: 1fr;
-      gap: 4px;
     }
   }
 </style>

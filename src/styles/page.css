@@ -88,7 +88,16 @@
   outline: 2px solid var(--ring);
 }
 
+/* featured projects on / and /projects: cards in two columns */
+.page .featured {
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 32px;
+}
+
 @media (max-width: 639px) {
+  .page .featured {
+    grid-template-columns: 1fr;
+  }
   .page .item .top {
     flex-direction: column;
     gap: 2px;
