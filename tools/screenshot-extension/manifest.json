@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Project screenshot",
+  "version": "1.0",
+  "description": "Saves the current tab at 1366×768 and 2× for asaa.dev",
+  "permissions": ["activeTab", "debugger", "downloads"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Save a 1366×768 screenshot" },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+S" }
+    }
+  }
+}
