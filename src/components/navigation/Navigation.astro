@@ -9,18 +9,18 @@ const links = [
 
 <!-- one bar: floats at the top on desktop, at the bottom on phones -->
 <nav class="nav" aria-label="Main">
-  <a href="/" class="icon" aria-label="Home">
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-      <polyline points="9 22 9 12 15 12 15 22"></polyline>
+  <a
+    href="/"
+    class="icon home"
+    aria-label="Home"
+    aria-current={current === "/" ? "page" : undefined}
+  >
+    <!-- the logo from public/logo.svg, without its white hexagon -->
+    <svg class="logo" viewBox="28 14 194 222" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M30.788 82.512v99.338l31.343 18.064v-27.099l23.521 13.55v27.098l31.343 18.064v-99.333L30.788 82.512zm54.848 76.765l-23.521-13.539v-18.064l23.521 13.55v18.053zM39.409 67.76l85.588-49.287 23.349 13.476L86.094 67.76l7.783 4.475 62.246-35.812 54.468 31.337-85.594 49.235-23.342-13.429 62.293-35.832-7.825-4.453-62.246 35.811L39.41 67.76zM133.005 132.193v99.334l31.345-18.068v-27.094l23.516-13.55v27.094l31.346-18.063V82.512l-86.207 49.681zm54.856 13.523l-23.516 13.549v-18.041l23.516-13.55v18.042z"
+      ></path>
     </svg>
   </a>
   <div class="links">
@@ -80,11 +80,12 @@ const links = [
     translate: -50% 0;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem;
+    gap: 2px;
+    padding: 4px;
     border: 1px solid transparent;
-    border-radius: 9999px;
+    border-radius: 12px;
     background: white;
+    font-size: 15px;
     box-shadow:
       0 2px 3px -1px rgb(0 0 0 / 0.1),
       0 1px 0 0 rgb(25 28 33 / 0.02),
@@ -104,28 +105,44 @@ const links = [
   .links {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 2px;
   }
-  .links [aria-current="page"] {
-    font-weight: 700;
-  }
+  /* the other pages are gray, the current one is in full color */
+  .links a,
   .icon {
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 9999px;
-    color: oklch(0.269 0 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    border-radius: 8px;
+    color: var(--muted-foreground);
+    font-weight: 500;
     cursor: pointer;
   }
+  .links a {
+    padding: 0 12px;
+  }
+  .icon {
+    width: 36px;
+  }
+  .links a:hover,
   .icon:hover {
-    background: var(--accent);
-    color: var(--accent-foreground);
+    background: var(--soft);
+    color: var(--foreground);
   }
-  /* in dark mode the icon keeps its color on hover */
-  :global(.dark) .icon {
-    color: oklch(0.922 0 0);
+  :global(.dark) .links a:hover,
+  :global(.dark) .icon:hover {
+    background: rgb(255 255 255 / 0.08);
   }
+  .links [aria-current="page"] {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+  /* the logo is the site's mark, so it is never gray */
+  .home {
+    color: var(--foreground);
+  }
+  .links a:focus-visible,
   .icon:focus-visible {
     outline: none;
     box-shadow: 0 0 0 1px var(--ring);
@@ -133,6 +150,10 @@ const links = [
   .icon svg {
     width: 1.2rem;
     height: 1.2rem;
+  }
+  .icon .logo {
+    width: 22px;
+    height: 22px;
   }
   .moon,
   :global(.dark) .sun {
@@ -147,6 +168,37 @@ const links = [
   }
   .fade {
     display: none;
+  }
+  /* desktop: at the top of the page the bar spans the page text, with no box;
+     once the page scrolls it becomes the box. The logo and the theme icon line up
+     with the text edges: 4px padding plus the space around each icon, 11px a side */
+  @media (min-width: 768px) {
+    .nav {
+      interpolate-size: allow-keywords; /* lets the width animate to auto */
+    }
+    .nav:not(.boxed) {
+      width: calc(min(42rem, 100vw) - 48px + 22px);
+      border-color: transparent;
+      background: transparent;
+      box-shadow:
+        0 2px 3px -1px transparent,
+        0 1px 0 0 transparent,
+        0 0 0 1px transparent;
+    }
+    /* in the box there is no spare space, so this only matters while it shrinks:
+       the links stay at the right edge and the gap closes */
+    .home {
+      margin-right: auto;
+    }
+  }
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .nav[data-ready] {
+      transition:
+        width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+        background-color 0.35s,
+        border-color 0.35s,
+        box-shadow 0.35s;
+    }
   }
   @media (max-width: 767px) {
     .nav {
@@ -173,6 +225,15 @@ const links = [
 <script>
   // the theme was set before the page painted (see BaseLayout); the button flips it
   const root = document.documentElement;
+
+  // the box shows once the page has scrolled; no animation for the first state
+  const nav = document.querySelector<HTMLElement>(".nav")!;
+  const box = () => nav.classList.toggle("boxed", scrollY > 8);
+  box();
+  addEventListener("scroll", box, { passive: true });
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => (nav.dataset.ready = "")),
+  );
   let growing = false;
 
   const change = () => {
