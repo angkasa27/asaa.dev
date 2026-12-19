@@ -43,7 +43,8 @@ const main = async () => {
     browser ??= await chromium.launch();
     const page = await browser.newPage({
       viewport: { width: 1366, height: 768 },
-      deviceScaleFactor: 1,
+      // 2× pixels, like tools/screenshot-extension: 2732×1536 stays sharp in the dialog
+      deviceScaleFactor: 2,
     });
 
     try {
@@ -56,7 +57,7 @@ const main = async () => {
       await page.screenshot({
         path: filePath,
         type: "jpeg",
-        quality: 70,
+        quality: 90,
         fullPage: false,
       });
     } catch (error) {

@@ -1,49 +1,23 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
 /node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
 
-# testing
-/coverage
+# build output
+/dist
+.astro
 
-# next.js
-/.next/
-/out/
+# wrangler's local cache, made by `wrangler pages deploy`
+.wrangler
 
-# production
-/build
+# env files and keys
+.env*
+*.pem
 
 # misc
 .DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-# typescript
 *.tsbuildinfo
-next-env.d.ts
+*.log
 
-# cloudflare
-.open-next
-
-/dist
-
-# astro
-.astro
+# agent skills, local to each setup
+.agent
+.agents
+skills-lock.json
