@@ -21,3 +21,8 @@
 .agent
 .agents
 skills-lock.json
+
+# local tool caches and logs
+.claude/settings.local.json
+.fallow
+.playwright-mcp
