@@ -78,6 +78,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
           new URL(url).pathname.replace(/(.)\/$/, "$1")
         ] ?? 0;
       addEventListener("pagereveal", (event) => {
+        // Samsung Internet snapshots the new page at the wrong size, so it
+        // slides in squashed: there the page just appears
+        if (/SamsungBrowser/.test(navigator.userAgent)) {
+          event.viewTransition?.ready.catch(() => {}); // skipping rejects it
+          return event.viewTransition?.skipTransition();
+        }
         const from = window.navigation?.activation?.from?.url;
         if (!event.viewTransition || !from) return;
         const back = navOrder(location.href) < navOrder(from);
