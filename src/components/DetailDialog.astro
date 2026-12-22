@@ -157,9 +157,46 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
   const setHash = (hash: string) =>
     history.replaceState(null, "", location.pathname + location.search + hash);
 
+  // A closed dialog's images are lazy, so they load only when it opens. Instead,
+  // once the page has loaded, the image each dialog opens with and its
+  // thumbnails load one at a time whenever the browser is idle. Pointing at a
+  // card loads its dialog's images right away. Nothing preloads on Save-Data.
+  const load = (root: ParentNode, selector = "img[loading=lazy]") =>
+    root.querySelectorAll<HTMLImageElement>(selector).forEach((image) => {
+      image.loading = "eager";
+    });
+  const shown = "img[loading=lazy]:not([hidden])";
+  const saveData = (
+    navigator as Navigator & { connection?: { saveData?: boolean } }
+  ).connection?.saveData;
+
+  if (!saveData) {
+    const idle = window.requestIdleCallback ?? ((run) => setTimeout(run, 200));
+    const next = () =>
+      idle(() => {
+        const image = document.querySelector<HTMLImageElement>(
+          `dialog.detail-dialog ${shown}`,
+        );
+        if (!image) return;
+        image.addEventListener("load", next, { once: true });
+        image.addEventListener("error", next, { once: true });
+        image.loading = "eager";
+      });
+    addEventListener("load", next, { once: true });
+
+    document.addEventListener("pointerover", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const slug =
+        event.target.closest<HTMLElement>("[data-dialog]")?.dataset.dialog;
+      const dialog = slug && document.getElementById(slug);
+      if (dialog) load(dialog, shown);
+    });
+  }
+
   const open = (slug: string) => {
     const dialog = document.getElementById(slug);
     if (!(dialog instanceof HTMLDialogElement) || dialog.open) return;
+    load(dialog); // the other screenshots too, so stepping through them is instant
     dialog.showModal();
     dialog.focus(); // not the close button, which would show a focus ring
     setHash(`#${slug}`);
