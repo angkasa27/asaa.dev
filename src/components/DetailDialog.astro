@@ -18,8 +18,6 @@ interface Props {
   images?: ImageMetadata[];
   /** what the images are, for their alt text */
   imageName?: string;
-  /** shown whole on white, for dialogs without screenshots */
-  logo?: ImageMetadata;
   /** links without an href are left out; the last one is the primary button */
   links?: { label: string; href?: string }[];
 }
@@ -34,7 +32,6 @@ const {
   tags = [],
   images = [],
   imageName = "screenshot",
-  logo,
   links = [],
 } = Astro.props;
 const shownLinks = links.filter((link) => link.href);
@@ -72,17 +69,7 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
     <div class="body">
       <div class="view">
         <div class="main">
-          {logo && (
-            <Img
-              class="logo"
-              src={logo}
-              alt={`${title} logo`}
-              width={Math.min(logo.width, 1000)}
-              format="webp"
-              loading="lazy"
-            />
-          )}
-          {images.length === 0 && !logo && (
+          {images.length === 0 && (
             <img class="empty" src="/logo.svg" alt="" loading="lazy" />
           )}
           {images.map((shot, i) => (
@@ -394,12 +381,6 @@ const sentence = (text: string) => text.replace(/\.$/, "") + ".";
     object-fit: contain;
     object-position: center;
     background: #171717;
-  }
-  .view img.logo {
-    padding: 12%;
-    object-fit: contain;
-    object-position: center;
-    background: #fff;
   }
   .view img[hidden] {
     display: none;

@@ -13,7 +13,7 @@ export const findLogo = (file: string) =>
 /** The small logo that follows the mouse. */
 export const logoUrl = async (file: string) => {
   const src = findLogo(file);
-  return src && (await getImage({ src, format: "webp", width: 440 })).src;
+  return src && (await getImage({ src, format: "webp", width: 600 })).src;
 };
 
 export const range = (start: string, end: string) => `${start} - ${end}`;

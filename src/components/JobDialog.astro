@@ -22,9 +22,8 @@ const projects = PROJECTS.filter((project) =>
         class="logo"
         src={logo}
         alt={`${job.company} logo`}
-        width={400}
+        width={600}
         format="webp"
-        preview={false}
       />
     )}
     <h2 id={`${slug}-title`}>{job.company}</h2>
@@ -78,16 +77,13 @@ const projects = PROJECTS.filter((project) =>
   .job {
     padding: 24px;
   }
-  /* the logo whole, in a white 16:9 box so it reads in dark mode too */
-  /* the same white card as the logo that follows the mouse */
+  /* the same card as the logo that follows the mouse: the image has its own
+     white margin */
   .logo {
     width: 200px;
     height: 120px;
-    padding: 14px;
-    object-fit: contain;
     border: 1px solid var(--border);
     border-radius: 14px;
-    background: #fff;
   }
   h2 {
     margin-top: 16px;

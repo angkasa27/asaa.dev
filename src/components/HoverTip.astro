@@ -79,7 +79,7 @@
     height: 120px;
     border: 1px solid var(--border);
     border-radius: 14px;
-    background: #fff;
+    background: var(--soft);
     box-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.5);
     transform: translate(-50%, calc(-100% - 16px));
   }
@@ -97,20 +97,15 @@
   .hover-tip[hidden] {
     display: none;
   }
+  /* logos are 5:3 images with their own white margin, screenshots are 16:9 */
   .hover-tip img {
     width: 100%;
     height: 100%;
-    padding: 14px;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: top;
   }
   .hover-tip[data-kind="shot"] {
     width: 320px;
     height: 180px;
-    background: var(--soft);
-  }
-  .hover-tip[data-kind="shot"] img {
-    padding: 0;
-    object-fit: cover;
-    object-position: top;
   }
 </style>

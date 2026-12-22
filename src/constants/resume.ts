@@ -46,7 +46,7 @@ export interface RecognitionItem {
 export const EXPERIENCE: ExperienceItem[] = [
   {
     company: "GovTech Procurement",
-    logo: "govtech.png",
+    logo: "govtech.jpg",
     startDate: "Jul 2026",
     endDate: "Now",
     roles: [
@@ -90,7 +90,7 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
   {
     company: "Telkom Indonesia",
-    logo: "telkom.png",
+    logo: "telkom.jpg",
     startDate: "Jun 2020",
     endDate: "Mar 2025",
     roles: [
@@ -128,7 +128,7 @@ export const EXPERIENCE: ExperienceItem[] = [
 export const EDUCATION: EducationItem[] = [
   {
     school: "Binus University",
-    logo: "binus.png",
+    logo: "binus.jpg",
     degree: "Bachelor of Information Systems, online",
     startDate: "Aug 2021",
     endDate: "Aug 2025",
@@ -136,7 +136,7 @@ export const EDUCATION: EducationItem[] = [
   },
   {
     school: "SMK Telkom Malang",
-    logo: "moklet.png",
+    logo: "smk-telkom.jpg",
     degree: "Vocational high school, software engineering",
     startDate: "Jul 2018",
     endDate: "Jun 2021",
