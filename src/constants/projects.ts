@@ -214,6 +214,25 @@ export const PROJECTS: Project[] = [
     imageUrl: "/projects/visual-json-schema-editor.jpg",
   },
   {
+    title: "MyTEnS GoBeyond",
+    screenshots: [
+      "mytens-gobeyond-2.jpg",
+      "mytens-gobeyond-3.jpg",
+      "mytens-gobeyond-4.jpg",
+      "mytens-gobeyond-5.jpg",
+      "mytens-gobeyond-6.jpg",
+    ],
+    description:
+      "An internal sales app for Telkom Indonesia's enterprise business. Account managers use it to look after their corporate customers and follow each deal from lead to project.",
+    contribution:
+      "Each account manager at Telkom looks after a list of corporate customers. In GoBeyond, they see their sales funnel, schedule and progress against target on the dashboard. They also log their visits and meetings, and move each project through the stages of a sale on a kanban board. Each customer has a detail page with its business profile, ICT needs, competitors, active services and contracts. Managers follow the projects of corporate and regional units on the monitoring pages, and subsidiary companies get their own project pages. Many forms are built from JSON schemas that the backend sends, so a form can change without a new release. I was a frontend developer on the Next.js app from 2023 to 2025. I worked most on the dashboard, the activity log, the customer pages and the project pages for subsidiaries.",
+    tags: ["Sales CRM", "Internal Tool"],
+    year: "2023 - 2025",
+    role: "Work",
+    highlight: false,
+    imageUrl: "/projects/mytens-gobeyond.jpg",
+  },
+  {
     title: "neuCentrIX Corporate Website",
     screenshots: [
       "neucentrix-corporate-website-2.jpg",

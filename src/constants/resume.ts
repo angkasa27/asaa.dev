@@ -121,7 +121,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     ],
     summary:
       "Worked on MyTEnS, Telkom's internal app for tracking its sales funnel, and helped move it to Next.js and TypeScript, which cut local builds from **15 to under 3 minutes**.",
-    projects: ["neuCentrIX Corporate Website"],
+    projects: ["MyTEnS GoBeyond", "neuCentrIX Corporate Website"],
   },
 ];
 
