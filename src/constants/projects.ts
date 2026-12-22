@@ -153,7 +153,6 @@ export const PROJECTS: Project[] = [
     screenshots: [
       "moklet-dev-community-showcase-2.jpg",
       "moklet-dev-community-showcase-3.jpg",
-      "moklet-dev-community-showcase-4.jpg",
     ],
     description:
       "The website of MokletDev, the developer community of SMK Telkom Malang. It lists the projects that students, teachers and alumni publish on GitHub.",
