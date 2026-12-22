@@ -222,7 +222,7 @@ export const PROJECTS: Project[] = [
       "mytens-gobeyond-6.jpg",
     ],
     description:
-      "An internal sales app for Telkom Indonesia's enterprise business. Account managers use it to look after their corporate customers and follow each deal from lead to project.",
+      "The new version of MyTEnS, also called MyTEnS V2. It's an internal sales app for Telkom Indonesia's enterprise business, and account managers use it to look after their corporate customers and follow each deal from lead to project.",
     contribution:
       "Each account manager at Telkom looks after a list of corporate customers. In GoBeyond, they see their sales funnel, schedule and progress against target on the dashboard. They also log their visits and meetings, and move each project through the stages of a sale on a kanban board. Each customer has a detail page with its business profile, ICT needs, competitors, active services and contracts. Managers follow the projects of corporate and regional units on the monitoring pages, and subsidiary companies get their own project pages. Many forms are built from JSON schemas that the backend sends, so a form can change without a new release. I was a frontend developer on the Next.js app from 2023 to 2025. I worked most on the dashboard, the activity log, the customer pages and the project pages for subsidiaries.",
     tags: ["Sales CRM", "Internal Tool"],
@@ -230,6 +230,24 @@ export const PROJECTS: Project[] = [
     role: "Work",
     highlight: false,
     imageUrl: "/projects/mytens-gobeyond.jpg",
+  },
+  {
+    title: "MyTEnS Approval Management",
+    screenshots: [
+      "mytens-approval-management-2.jpg",
+      "mytens-approval-management-3.jpg",
+      "mytens-approval-management-4.jpg",
+      "mytens-approval-management-5.jpg",
+    ],
+    description:
+      "An admin tool for building approval flows without code. Telkom's internal teams use it to decide who approves each kind of request in MyTEnS GoBeyond, in what order and how fast.",
+    contribution:
+      "Before this tool, every approval in GoBeyond was written into the code, so changing who approves a request needed a developer and a new release. In Approval Management, an admin builds an approval process for a module instead. Rules decide when the process applies, such as a project worth more than Rp 1 billion or a customer in a certain segment. The process has steps, which run one after another or in parallel, and each step has its approvers. An approver can be one person or a workgroup, where either every member or any one member must approve. Each approver has its own time limit, called an SLA, and gets reminders by WhatsApp, email or in the app. Admins drag the steps to reorder them, and the detail page draws the whole flow from start to end. I built most of the frontend in Next.js, in 2023 and 2024. It was still in development when I left, but GoBeyond already used it for its sales funnel.",
+    tags: ["Approval Workflow", "Internal Tool"],
+    year: "2023 - 2024",
+    role: "Work",
+    highlight: false,
+    imageUrl: "/projects/mytens-approval-management.jpg",
   },
   {
     title: "neuCentrIX Corporate Website",

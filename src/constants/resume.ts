@@ -99,13 +99,11 @@ export const EXPERIENCE: ExperienceItem[] = [
         startDate: "Jul 2021",
         endDate: "Mar 2025",
         highlights: [
-          "MyTEnS is Telkom's internal app for tracking the sales funnel. Account managers use it, and so do the managers above them.",
-          "I was part of the team that moved MyTEnS V2 from React to Next.js and TypeScript. Local builds went from 15 minutes to under 3.",
-          "Built shared components and design patterns for MyTEnS V2, so new pages looked and worked the same.",
-          "Built an executive dashboard for sales staff, account managers and management. Settings in the backend decide what each role sees.",
-          "Built the customer management pages in MyTEnS V2, with lists and tabbed views. The business logic stays in the backend, and the frontend shows the data.",
-          "Kept the old MyTEnS V1 and the new V2 running while modules moved to V2.",
-          "I was the frontend developer of a central app for internal approvals. It was still in beta, and while I was there only MyTEnS used it.",
+          "I was part of the team that moved GoBeyond from React to Next.js and TypeScript. Local builds went from 15 minutes to under 3.",
+          "Built shared components and design patterns, so new pages looked and worked the same.",
+          "Built the dashboard, the activity log and the customer pages. Settings in the backend decide what each role sees on the dashboard.",
+          "Kept the old MyTEnS V1 and GoBeyond running side by side while modules moved over.",
+          "Built most of the frontend of MyTEnS Approval Management, where admins set up approval flows without code. It was still in development when I left, but GoBeyond already used it for its sales funnel.",
           "Built the frontend of the neuCentrIX website, Telkom's data center brand.",
         ],
       },
@@ -120,8 +118,12 @@ export const EXPERIENCE: ExperienceItem[] = [
       },
     ],
     summary:
-      "Worked on MyTEnS, Telkom's internal app for tracking its sales funnel, and helped move it to Next.js and TypeScript, which cut local builds from **15 to under 3 minutes**.",
-    projects: ["MyTEnS GoBeyond", "neuCentrIX Corporate Website"],
+      "Worked on MyTEnS GoBeyond, Telkom's internal sales app, and helped move it to Next.js and TypeScript, which cut local builds from **15 to under 3 minutes**.",
+    projects: [
+      "MyTEnS GoBeyond",
+      "MyTEnS Approval Management",
+      "neuCentrIX Corporate Website",
+    ],
   },
 ];
 
