@@ -100,6 +100,21 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/angkasa27/resummme",
     highlight: true,
   },
+  {
+    title: "Let's play!",
+    screenshots: ["lets-play-2.jpg", "lets-play-3.jpg", "lets-play-4.jpg"],
+    description:
+      "Small color games for a spare minute, in the browser. There's nothing to sign up for or install.",
+    contribution:
+      "Let's play! has three games so far, all about color. In Color Recall, you see a color for a few seconds, then find it again on a color wheel from memory. A game is 10 colors, or as many as you can in 60 seconds. In Spot the Difference, one tile in the grid is a slightly different color, and the difference shrinks after each find until it's close to what people can see. In Color Order, you swap shuffled tiles back into a smooth gradient between four fixed corners, and fewer swaps score higher. Each game has Easy, Medium and Hard levels. Colors are compared in OKLab, which follows how people see color differences more closely than RGB, so a score means the same for every hue. Scores stay in the browser. It's built with Astro and TypeScript, with plain CSS and no UI framework.",
+    tags: ["Browser Games", "Color"],
+    year: "2026",
+    role: "Personal",
+    projectUrl: "https://play.asaa.dev/",
+    githubUrl: "https://github.com/angkasa27/lets-play",
+    highlight: false,
+    imageUrl: "/projects/lets-play.jpg",
+  },
   // {
   //   title: "Email Operations Dashboard",
   //   description:
