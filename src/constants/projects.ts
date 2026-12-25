@@ -61,6 +61,39 @@ export const PROJECTS: Project[] = [
     highlight: true,
   },
   {
+    title: "Kufic Calligraphy Generator",
+    screenshots: [
+      "kufic-calligraphy-generator-2.jpg",
+      "kufic-calligraphy-generator-3.jpg",
+      "kufic-calligraphy-generator-4.jpg",
+    ],
+    description:
+      "Turns a name into square Kufic, the blocky style of Arabic calligraphy. You can type it in Latin or Arabic letters, edit it by hand, and save it as SVG or PNG.",
+    contribution:
+      "In square Kufic, every letter is made of straight strokes on a grid, so a name can fill a square, a column or a frame. The generator draws each letter from strokes on that grid, with its own shape at the start, middle or end of a word, and stretches letters so each layout fills its space. You can type a name in Latin letters, and it suggests Arabic spellings, based on Indonesian or English pronunciation, with other spellings to pick for each word. Common names and phrases come from a word list, and other words are spelled by rules. A wall of layouts shows the name in one line, several lines, stepped, as a four-way frame and more, and scrolling loads more. On the drawing sheet, you can drag lines, move letters, draw, erase and add a hamza, with undo and redo. The work stays in the browser, and the code is open under the MIT license.",
+    tags: ["Calligraphy", "Design Tool"],
+    year: "2026",
+    role: "Personal",
+    projectUrl: "https://kufic.asaa.dev/",
+    githubUrl: "https://github.com/angkasa27/kufic-generator",
+    highlight: false,
+  },
+  {
+    title: "Let's play!",
+    screenshots: ["lets-play-2.jpg", "lets-play-3.jpg", "lets-play-4.jpg"],
+    description:
+      "Small color games for a spare minute, in the browser. There's nothing to sign up for or install.",
+    contribution:
+      "Let's play! has three games so far, all about color. In Color Recall, you see a color for a few seconds, then find it again on a color wheel from memory. A game is 10 colors, or as many as you can in 60 seconds. In Spot the Difference, one tile in the grid is a slightly different color, and the difference shrinks after each find until it's close to what people can see. In Color Order, you swap shuffled tiles back into a smooth gradient between four fixed corners, and fewer swaps score higher. Each game has Easy, Medium and Hard levels. Colors are compared in OKLab, which follows how people see color differences more closely than RGB, so a score means the same for every hue. Scores stay in the browser. It's built with Astro and TypeScript, with plain CSS and no UI framework.",
+    tags: ["Browser Games", "Color"],
+    year: "2026",
+    role: "Personal",
+    projectUrl: "https://play.asaa.dev/",
+    githubUrl: "https://github.com/angkasa27/lets-play",
+    highlight: false,
+    imageUrl: "/projects/lets-play.jpg",
+  },
+  {
     title: "SUAL",
     screenshots: ["sual-2.jpg", "sual-3.jpg", "sual-4.jpg", "sual-5.jpg"],
     description:
@@ -99,39 +132,6 @@ export const PROJECTS: Project[] = [
     projectUrl: "https://resummme.asaa.dev/",
     githubUrl: "https://github.com/angkasa27/resummme",
     highlight: true,
-  },
-  {
-    title: "Let's play!",
-    screenshots: ["lets-play-2.jpg", "lets-play-3.jpg", "lets-play-4.jpg"],
-    description:
-      "Small color games for a spare minute, in the browser. There's nothing to sign up for or install.",
-    contribution:
-      "Let's play! has three games so far, all about color. In Color Recall, you see a color for a few seconds, then find it again on a color wheel from memory. A game is 10 colors, or as many as you can in 60 seconds. In Spot the Difference, one tile in the grid is a slightly different color, and the difference shrinks after each find until it's close to what people can see. In Color Order, you swap shuffled tiles back into a smooth gradient between four fixed corners, and fewer swaps score higher. Each game has Easy, Medium and Hard levels. Colors are compared in OKLab, which follows how people see color differences more closely than RGB, so a score means the same for every hue. Scores stay in the browser. It's built with Astro and TypeScript, with plain CSS and no UI framework.",
-    tags: ["Browser Games", "Color"],
-    year: "2026",
-    role: "Personal",
-    projectUrl: "https://play.asaa.dev/",
-    githubUrl: "https://github.com/angkasa27/lets-play",
-    highlight: false,
-    imageUrl: "/projects/lets-play.jpg",
-  },
-  {
-    title: "Kufic Calligraphy Generator",
-    screenshots: [
-      "kufic-calligraphy-generator-2.jpg",
-      "kufic-calligraphy-generator-3.jpg",
-      "kufic-calligraphy-generator-4.jpg",
-    ],
-    description:
-      "Turns a name into square Kufic, the blocky style of Arabic calligraphy. You can type it in Latin or Arabic letters, edit it by hand, and save it as SVG or PNG.",
-    contribution:
-      "In square Kufic, every letter is made of straight strokes on a grid, so a name can fill a square, a column or a frame. The generator draws each letter from strokes on that grid, with its own shape at the start, middle or end of a word, and stretches letters so each layout fills its space. You can type a name in Latin letters, and it suggests Arabic spellings, based on Indonesian or English pronunciation, with other spellings to pick for each word. Common names and phrases come from a word list, and other words are spelled by rules. A wall of layouts shows the name in one line, several lines, stepped, as a four-way frame and more, and scrolling loads more. On the drawing sheet, you can drag lines, move letters, draw, erase and add a hamza, with undo and redo. The work stays in the browser, and the code is open under the MIT license.",
-    tags: ["Calligraphy", "Design Tool"],
-    year: "2026",
-    role: "Personal",
-    projectUrl: "https://kufic.asaa.dev/",
-    githubUrl: "https://github.com/angkasa27/kufic-generator",
-    highlight: false,
   },
   // {
   //   title: "Email Operations Dashboard",
