@@ -115,6 +115,24 @@ export const PROJECTS: Project[] = [
     highlight: false,
     imageUrl: "/projects/lets-play.jpg",
   },
+  {
+    title: "Kufic Calligraphy Generator",
+    screenshots: [
+      "kufic-calligraphy-generator-2.jpg",
+      "kufic-calligraphy-generator-3.jpg",
+      "kufic-calligraphy-generator-4.jpg",
+    ],
+    description:
+      "Turns a name into square Kufic, the blocky style of Arabic calligraphy. You can type it in Latin or Arabic letters, edit it by hand, and save it as SVG or PNG.",
+    contribution:
+      "In square Kufic, every letter is made of straight strokes on a grid, so a name can fill a square, a column or a frame. The generator draws each letter from strokes on that grid, with its own shape at the start, middle or end of a word, and stretches letters so each layout fills its space. You can type a name in Latin letters, and it suggests Arabic spellings, based on Indonesian or English pronunciation, with other spellings to pick for each word. Common names and phrases come from a word list, and other words are spelled by rules. A wall of layouts shows the name in one line, several lines, stepped, as a four-way frame and more, and scrolling loads more. On the drawing sheet, you can drag lines, move letters, draw, erase and add a hamza, with undo and redo. The work stays in the browser, and the code is open under the MIT license.",
+    tags: ["Calligraphy", "Design Tool"],
+    year: "2026",
+    role: "Personal",
+    projectUrl: "https://kufic.asaa.dev/",
+    githubUrl: "https://github.com/angkasa27/kufic-generator",
+    highlight: false,
+  },
   // {
   //   title: "Email Operations Dashboard",
   //   description:
